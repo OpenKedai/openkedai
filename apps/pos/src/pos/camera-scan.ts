@@ -5,6 +5,15 @@ import { normalizeCode } from "@openkedai/core";
  * in view; it counts again once it has been out of view for `windowMs` (scanning again adds one
  * more), and a different code counts at once. By code, not by time alone (ADR 0038, plan 2.1).
  */
+/** The codes the camera is asked to read, in expo-camera's names (also the Android scanner's). */
+export type ScanType = "qr" | "ean13" | "ean8" | "upc_a" | "code128";
+
+/** The pairing QR code that joins a device to a hub (ADR 0019). */
+export const PAIRING_SCAN_TYPES: readonly ScanType[] = ["qr"];
+
+/** The barcodes shops' goods carry (ADR 0038), and receipts' Code 128 (ADR 0042). */
+export const GOODS_SCAN_TYPES: readonly ScanType[] = ["ean13", "ean8", "upc_a", "code128"];
+
 export type CameraScanState = { last: { code: string; at: number } | null };
 
 export const CAMERA_SCAN_WINDOW_MS = 1000;
