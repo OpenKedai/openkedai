@@ -37,10 +37,16 @@ name: Open and close a shift with a Z-report
 - takeScreenshot: 03-cash-out
 - tapOn:
     id: movement-record
-- extendedWaitUntil:
-    visible: ".*-12\\.50.*"
-    timeout: 15000
+# The movement is listed in the X-report's cash drawer, further down.
+- scrollUntilVisible:
+    element: ".*-12\\.50.*"
+    timeout: 20000
+- takeScreenshot: 03b-cash-drawer
 
+- scrollUntilVisible:
+    element:
+      id: close-shift
+    direction: UP
 - tapOn:
     id: close-shift
 - tapOn:

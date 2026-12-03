@@ -14,7 +14,7 @@ name: A table's order split equally and paid in two parts
 - tapOn:
     id: settings
 - extendedWaitUntil:
-    visible: "Outlet code \\(on receipts\\)"
+    visible: "Kind of register"
     timeout: 15000
 - tapOn: "Tables"
 - tapOn: "Add area"

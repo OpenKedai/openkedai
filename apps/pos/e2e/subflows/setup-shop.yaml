@@ -1,9 +1,7 @@
 # A new standalone shop (no hub), from a cleared app to the PIN pad. KIND is "restaurant" (the
 # default, with the sample café menu) or "retail" (sample goods).
+# (Defaults are written inline: a flow's own env block would override what the caller passes.)
 appId: com.openkedai.pos
-env:
-  KIND: restaurant
-  SHOP: Kedai Kopi Aminah
 ---
 - launchApp:
     clearState: true
@@ -12,7 +10,7 @@ env:
     timeout: 120000
 - tapOn:
     id: setup-outlet-name
-- inputText: ${SHOP}
+- inputText: ${SHOP || 'Kedai Kopi Aminah'}
 - tapOn:
     id: setup-owner-name
 - inputText: "Aminah"
@@ -31,9 +29,9 @@ env:
 - tapOn: "Set up your shop"
 - scrollUntilVisible:
     element:
-      id: setup-kind-${KIND}
+      id: setup-kind-${KIND || 'restaurant'}
 - tapOn:
-    id: setup-kind-${KIND}
+    id: setup-kind-${KIND || 'restaurant'}
 - scrollUntilVisible:
     element:
       id: setup-start

@@ -14,7 +14,7 @@ name: Dark theme
 - tapOn:
     id: settings
 - extendedWaitUntil:
-    visible: "Outlet code \\(on receipts\\)"
+    visible: "Kind of register"
     timeout: 15000
 # A phone shows Settings' sections as a row that scrolls sideways; a tablet shows them all.
 - runFlow:
