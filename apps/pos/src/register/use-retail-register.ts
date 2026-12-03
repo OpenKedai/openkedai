@@ -7,6 +7,7 @@ import {
   acceptCameraSighting,
   type CameraScanState,
   type CameraSighting,
+  cameraScanSwitched,
   NO_CAMERA_SCAN,
 } from "../pos/camera-scan";
 import type { PosContext } from "../pos/context";
@@ -371,7 +372,7 @@ export function useRetailRegister({
     chooseVariant: setVariantFor,
     scanning,
     setScanning: (on: boolean) => {
-      camera.current = NO_CAMERA_SCAN;
+      camera.current = cameraScanSwitched(camera.current, on);
       setScanning(on);
     },
   };

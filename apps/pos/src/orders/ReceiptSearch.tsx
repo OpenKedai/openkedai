@@ -7,6 +7,7 @@ import {
   acceptCameraSighting,
   type CameraScanState,
   type CameraSighting,
+  cameraScanSwitched,
   NO_CAMERA_SCAN,
 } from "../pos/camera-scan";
 import {
@@ -149,7 +150,7 @@ export function ReceiptSearch({ children }: { children: ReactNode }) {
           <ScanButton
             scanning={scanning}
             onScanning={(on) => {
-              camera.current = NO_CAMERA_SCAN;
+              camera.current = cameraScanSwitched(camera.current, on);
               setScanning(on);
             }}
             small={false}

@@ -51,6 +51,14 @@ export function acceptCameraSighting(
   return { accept: !seen, state: { last: { code, at, clock } } };
 }
 
+/**
+ * The scanner was switched on or off. On, a code already counted counts again. Off, the state is
+ * kept: sightings already on their way when Stop is tapped arrive after it and must not count.
+ */
+export function cameraScanSwitched(state: CameraScanState, on: boolean): CameraScanState {
+  return on ? NO_CAMERA_SCAN : state;
+}
+
 /** A sighting with no frame time, at `now` (ms). */
 export function acceptCameraScan(
   state: CameraScanState,

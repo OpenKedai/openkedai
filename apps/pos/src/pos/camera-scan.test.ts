@@ -4,6 +4,7 @@ import {
   acceptCameraSighting,
   type CameraScanState,
   type CameraSighting,
+  cameraScanSwitched,
   NO_CAMERA_SCAN,
 } from "./camera-scan";
 
@@ -122,5 +123,29 @@ describe("camera sightings with the frame's time (Android)", () => {
         [{ data: CODE, monotonicFrameMs: 5_200 }, 1_700_000_000_200],
       ]),
     ).toEqual([CODE]);
+  });
+
+  it("doesn't count sightings that arrive after the scanner is switched off", () => {
+    // Stop is tapped while the code is still in view; sightings already on their way arrive after.
+    let state = acceptCameraSighting(
+      NO_CAMERA_SCAN,
+      { data: CODE, monotonicFrameMs: 9_000 },
+      0,
+    ).state;
+    state = cameraScanSwitched(state, false);
+    const late = acceptCameraSighting(state, { data: CODE, monotonicFrameMs: 9_130 }, 300);
+    expect(late.accept).toBe(false);
+  });
+
+  it("counts the code again when the scanner is switched back on", () => {
+    let state = acceptCameraSighting(
+      NO_CAMERA_SCAN,
+      { data: CODE, monotonicFrameMs: 9_000 },
+      0,
+    ).state;
+    state = cameraScanSwitched(cameraScanSwitched(state, false), true);
+    expect(acceptCameraSighting(state, { data: CODE, monotonicFrameMs: 9_400 }, 400).accept).toBe(
+      true,
+    );
   });
 });
