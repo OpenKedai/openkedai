@@ -54,6 +54,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'apps/pos/app.json', 'apps/pos/package.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Prebuild
         working-directory: apps/pos
         run: npx expo prebuild --platform android --no-install
@@ -63,7 +72,12 @@ jobs:
         run: |
           mkdir -p "$E2E_OUT"
           set -o pipefail
-          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace 2>&1 | tee "$E2E_OUT/gradle.log"
+          build() {
+            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace 2>&1 | tee -a "$E2E_OUT/gradle.log"
+          }
+          # Maven repositories and the Gradle plugin portal sometimes refuse a burst of downloads;
+          # a second attempt starts from what the first one fetched. A real build error fails both.
+          build || { echo "::warning::The Gradle build failed; trying once more"; build; }
           # R8's renames, to read obfuscated class names in logcat.
           cp app/build/outputs/mapping/release/mapping.txt "$E2E_OUT/r8-mapping.txt" || true
 
@@ -106,6 +120,8 @@ jobs:
 
   ios:
     name: iOS simulator
+    # macOS 26 has the Xcode 26.4+ that Expo SDK 58 needs (macOS 15's stops at 26.3). Arm64 runners
+    # are sometimes not picked up for want of capacity; macos-26-intel is the other standard one.
     runs-on: macos-26
     timeout-minutes: 90
     env:
@@ -140,15 +156,23 @@ jobs:
         working-directory: apps/pos/ios
         run: |
           mkdir -p "$E2E_OUT"
-          # The full log is an artifact; on failure, print its errors here.
-          xcodebuild -workspace OpenKedai.xcworkspace -scheme OpenKedai \
-            -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            build >"$E2E_OUT/xcodebuild.log" 2>&1 || {
-              grep -E -B2 -A6 'error:|\*\* BUILD FAILED' "$E2E_OUT/xcodebuild.log" | head -300
-              exit 1
-            }
+          build() {
+            xcodebuild -workspace OpenKedai.xcworkspace -scheme OpenKedai \
+              -configuration Release -sdk iphonesimulator \
+              -destination 'generic/platform=iOS Simulator' ARCHS="$(uname -m)" \
+              -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+              build >>"$E2E_OUT/xcodebuild.log" 2>&1
+          }
+          # Expo's scan for module classes has a fixed 5-second limit, which a busy runner can
+          # miss; its error says to build again, which then reuses the first build's work.
+          build || {
+            grep -q "Scanning for @ExpoModule classes didn't complete" "$E2E_OUT/xcodebuild.log" &&
+              echo "::warning::Expo's module scan timed out; building again" && build
+          } || {
+            # The full log is an artifact; print its errors here.
+            grep -E -B2 -A6 'error:|\*\* BUILD FAILED' "$E2E_OUT/xcodebuild.log" | head -300
+            exit 1
+          }
           tail -5 "$E2E_OUT/xcodebuild.log"
 
       - name: Check the app asks for no microphone
