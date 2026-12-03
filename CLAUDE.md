@@ -30,7 +30,8 @@ have the maintainers' notes".
 apps/pos         Expo (React Native) POS app for tablets and phones (iOS and Android)
 apps/pos/modules Expo native modules: openkedai-printer (TCP 9100 on iOS/Android, Sunmi),
                  openkedai-discovery (mDNS browsing, to find and follow the hub), openkedai-keys
-                 (hardware key presses for keyboard barcode scanners, ADR 0038)
+                 (hardware key presses for keyboard barcode scanners, ADR 0038), openkedai-scanner
+                 (Android's camera view reading codes with CameraX and ZXing, ADR 0043)
 apps/pos/e2e     Maestro flows on an Android emulator and an iOS simulator (README.md: running them)
 apps/pos/src     pos/ (plain TS logic, tested in Node; pos/payments: integrated payments and their
                  attempt record, ADR 0027; search, scans, key-scanner, prices at the till and the
