@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- The camera permission comes from expo-camera, which asks for it at run time. -->
+</manifest>
