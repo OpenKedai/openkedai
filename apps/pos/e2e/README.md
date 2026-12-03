@@ -16,14 +16,24 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 - `tables-split.yaml`: a table added in Settings, its order split equally, two cash parts.
 - `dark-theme.yaml`: the app's dark theme chosen in Settings, then a sale in dark.
 - `languages.yaml`: the set-up screen in Malay and Chinese.
+- `camera-scan.yaml` (tag `camera`, Android): the shop register's camera scanner, asking for the
+  camera, reading a sample item's EAN-13 and adding it, then Stop. The emulator's back camera shows
+  `fixtures/ean-0400000000022.png` (`-camera-back imagefile:<absolute path>`).
+- `join-scan.yaml` (tag `camera`, Android): the pairing screen's QR scanner opens and cancels.
 - `hub.yaml` (tag `hub`): the shop moved to a real hub with its set-up code. It needs a hub:
   `scripts/hub.sh` builds and starts this repository's server on port 8080, and the scripts below
   run the flow only when `E2E_HUB_URL` says how the device reaches it (`http://10.0.2.2:8080` from
   an Android emulator, `http://localhost:8080` from an iOS simulator) with `E2E_HUB_SETUP_CODE`
   (`E2EH-2345` by default in `hub.sh`).
 
-Not covered, because a simulator can't do it: the camera (pairing QR, barcode scans), a hub found
-over mDNS on a shop's network, printing to a real printer, card readers and haptics.
+Not covered, because a simulator can't do it: the camera on iOS (the `camera` flows are left out
+there), a hub found over mDNS on a shop's network, printing to a real printer, card readers and
+haptics.
+
+The Android job also runs the scanner module's JVM tests and checks the release APK (R8, the build
+the flows drive): it must ask for the camera and not the microphone or the overlay, and its dex
+files must have no class from Google Play services, ML Kit or Firebase (`apkanalyzer` with R8's
+mapping, so renamed classes count too). A debug build carries more classes and isn't checked.
 
 ## Running them locally
 

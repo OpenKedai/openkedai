@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs the release APK on the running emulator, runs the Maestro flows, and keeps the
-# screenshots, a screen recording, logcat and Maestro's debug output in $E2E_OUT.
+# screenshots, a screen recording, logcat and Maestro's debug output in $E2E_OUT. The camera
+# flows want the emulator started with -camera-back imagefile:<path to e2e/fixtures/ean-*.png>.
 #
 #   E2E_OUT=/tmp/e2e bash apps/pos/e2e/scripts/android.sh [path/to/app.apk]
 set -euo pipefail

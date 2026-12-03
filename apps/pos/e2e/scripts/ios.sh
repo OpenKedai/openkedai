@@ -28,10 +28,11 @@ xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/video.mp4" &
 recorder=$!
 sleep 2
 
-# The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE.
-hub=(--exclude-tags hub)
+# The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE. The
+# camera flows need a camera, which a simulator doesn't have.
+hub=(--exclude-tags hub,camera)
 if [ -n "${E2E_HUB_URL:-}" ]; then
-  hub=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+  hub=(--exclude-tags camera -e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
 fi
 
 status=0

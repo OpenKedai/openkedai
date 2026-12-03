@@ -68,7 +68,7 @@ export default function Join() {
         <Text style={shared.title}>{t("join.title")}</Text>
         <Text style={shared.subtitle}>{t("join.intro")}</Text>
         {scanning ? (
-          <View style={styles.camera}>
+          <View style={styles.camera} testID="join-camera">
             <CodeScanner
               style={StyleSheet.absoluteFill}
               types={PAIRING_SCAN_TYPES}

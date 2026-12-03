@@ -85,13 +85,36 @@ jobs:
           # R8's renames, to read obfuscated class names in logcat.
           cp app/build/outputs/mapping/release/mapping.txt "$E2E_OUT/r8-mapping.txt" || true
 
-      - name: Check the APK asks for no microphone or overlay
+      - name: Test the camera scanner module (JVM)
         working-directory: apps/pos/android
         run: |
+          set -o pipefail
+          ./gradlew :openkedai-scanner:testDebugUnitTest --no-daemon 2>&1 | tee -a "$E2E_OUT/gradle-scanner-tests.log"
+          mkdir -p "$E2E_OUT/scanner-tests"
+          find ../modules/openkedai-scanner -path '*/test-results/testDebugUnitTest/*.xml' -exec cp {} "$E2E_OUT/scanner-tests/" \;
+          ls "$E2E_OUT/scanner-tests"
+
+      - name: Check the APK's permissions and that it carries no Google Play services or ML Kit
+        working-directory: apps/pos/android
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
           aapt2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
-          "$aapt2" dump permissions app/build/outputs/apk/release/app-release.apk | tee "$E2E_OUT/permissions.txt"
+          "$aapt2" dump permissions "$apk" | tee "$E2E_OUT/permissions.txt"
           if grep -E "RECORD_AUDIO|SYSTEM_ALERT_WINDOW" "$E2E_OUT/permissions.txt"; then
             echo "::error::The release APK asks for a permission it shouldn't"
+            exit 1
+          fi
+          if ! grep -q "android.permission.CAMERA" "$E2E_OUT/permissions.txt"; then
+            echo "::error::The release APK no longer asks for the camera, which scanning needs"
+            exit 1
+          fi
+          # The classes in the APK's dex files, by their names before R8 renamed them (ADR 0043:
+          # the camera scanner decodes with ZXing, without Play services, ML Kit or Firebase).
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" dex packages --defined-only \
+            --proguard-mappings app/build/outputs/mapping/release/mapping.txt "$apk" >"$E2E_OUT/dex-packages.txt"
+          grep -c '^C ' "$E2E_OUT/dex-packages.txt"
+          if grep -E '^C .*[[:space:]]com\.google\.(android\.gms|mlkit|android\.datatransport|firebase)\.' "$E2E_OUT/dex-packages.txt" | head -20 | grep .; then
+            echo "::error::The release APK carries Google Play services, ML Kit or Firebase classes"
             exit 1
           fi
 
@@ -113,7 +136,10 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          # The back camera shows a sample item's barcode, for the camera flows.
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+            -camera-back imagefile:${{ github.workspace }}/apps/pos/e2e/fixtures/ean-0400000000022.png
           script: bash apps/pos/e2e/scripts/android.sh
 
       - name: Upload results
