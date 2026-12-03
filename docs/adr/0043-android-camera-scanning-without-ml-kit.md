@@ -36,9 +36,16 @@ Keyboard barcode scanners (USB, Bluetooth) don't use the camera and were never a
   and decodes CameraX's frames with ZXing's core decoders (`com.google.zxing:core`, Apache-2.0,
   pure Java: no native code, no model, no network). It reads only the types the screen asks for,
   on a background thread, keeping only the newest frame; it tries the frame the way up the person
-  sees it, then turned a quarter (bars read only across, and ZXing's QR finder sometimes misreads
-  a code one way up that it reads the other). It holds the camera only while the view is in a
-  window and the app is in front.
+  sees it, then turned a quarter (bars read only across, and ZXing's QR detector occasionally
+  misreads a symbol one way up that it reads the other), each way with ZXing's local-threshold
+  binarizer and then its global one. It holds the camera only while the view is in a window and
+  the app is in front.
+- Each sighting carries when the view received the frame, on Android's monotonic
+  elapsed-realtime clock, and the count-once rule uses that time instead of when the screen's
+  JavaScript handled it: a JavaScript stall of more than a second (measured at 1.4 s on an
+  emulator, right after an item was added) otherwise made a code held in view count twice.
+  CameraX's own frame timestamp isn't used, because its clock differs between camera drivers and
+  on the emulator's it hardly moved. iOS and the web count by arrival time, as before.
 - Every frame with a code sends `onCode` with the text and type, in expo-camera's names, as
   `onBarcodeScanned` did. The screens use one component, `src/ui/CodeScanner`, which is
   expo-camera's `CameraView` on iOS and the web build and the new view on Android
@@ -68,7 +75,13 @@ rejected: a fork of a dependency to carry on every Expo upgrade.
 - ZXing reads damaged, crumpled, small or poorly lit codes less well than ML Kit, and needs the
   code flatter and better framed. QR codes on a screen and printed barcodes on goods and receipts
   are what the app reads, and suit it; a shop with many worn labels may prefer a keyboard
-  scanner, which usually reads them better than a phone camera.
+  scanner, which usually reads them better than a phone camera. On synthetic 720p frames, the
+  settings read the app's own pairing QR upright at 3 to 8 pixels a module, and QR, EAN-13 and
+  Code 128 codes blurred by a pixel, with noise, turned 4° or slightly tilted. They don't read
+  3-pixel QR modules blurred by 2 pixels, or barcodes with no quiet zone. ZXing's `TRY_HARDER`
+  read nothing more on those frames and doubled the time spent on a frame with no code, so it is
+  off; the global binarizer read two more of the small blurred QR cases at no measurable cost.
+  A frame with no code costs about 1 ms for goods and 5 ms for QR on a desktop JVM (both ways up).
 - Android and iOS now scan with different code. A change to what the camera reads (a new barcode
   type) is made in `src/pos/camera-scan.ts` and must be supported by both; ZXing reads every type
   expo-camera names.
