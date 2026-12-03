@@ -67,6 +67,16 @@ jobs:
           # R8's renames, to read obfuscated class names in logcat.
           cp app/build/outputs/mapping/release/mapping.txt "$E2E_OUT/r8-mapping.txt" || true
 
+      - name: Check the APK asks for no microphone or overlay
+        working-directory: apps/pos/android
+        run: |
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+          "$aapt2" dump permissions app/build/outputs/apk/release/app-release.apk | tee "$E2E_OUT/permissions.txt"
+          if grep -E "RECORD_AUDIO|SYSTEM_ALERT_WINDOW" "$E2E_OUT/permissions.txt"; then
+            echo "::error::The release APK asks for a permission it shouldn't"
+            exit 1
+          fi
+
       - name: Install Maestro
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
@@ -140,6 +150,15 @@ jobs:
               exit 1
             }
           tail -5 "$E2E_OUT/xcodebuild.log"
+
+      - name: Check the app asks for no microphone
+        working-directory: apps/pos/ios/build/Build/Products/Release-iphonesimulator/OpenKedai.app
+        run: |
+          plutil -convert xml1 -o "$E2E_OUT/Info.plist" Info.plist
+          if /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" Info.plist; then
+            echo "::error::The app's Info.plist asks for the microphone"
+            exit 1
+          fi
 
       - name: Install Maestro
         run: |
