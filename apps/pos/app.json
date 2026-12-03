@@ -63,6 +63,13 @@
           "recordAudioAndroid": false
         }
       ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OpenKedai opens your photos so you can choose your shop's DuitNow QR image.",
+          "microphonePermission": false
+        }
+      ],
       "./release-signing.js",
       [
         "expo-build-properties",
