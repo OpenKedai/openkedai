@@ -19,6 +19,11 @@ name: Set up a shop and sell for cash
 - tapOn:
     id: setup-pin
 - inputText: "1234"
+# The number pad covers the fields below, as on a phone: put it away and scroll down.
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: setup-sst
 - tapOn:
     id: setup-sst
 - inputText: "W10-1808-32000123"
