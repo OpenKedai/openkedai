@@ -77,10 +77,16 @@ const useStyles = makeStyles((c) => ({
     backgroundColor: c.primary,
     opacity: 0.9,
   },
+  // On its own dark pill: straight on the picture, light text is lost over a light subject.
   hint: {
     position: "absolute",
     bottom: space.sm,
     fontSize: font.small,
     color: c.onCamera,
+    backgroundColor: c.camera,
+    borderRadius: radius.md,
+    overflow: "hidden",
+    paddingHorizontal: space.sm,
+    paddingVertical: space.xs,
   },
 }));
