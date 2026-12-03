@@ -31,6 +31,7 @@ apps/pos         Expo (React Native) POS app for tablets and phones (iOS and And
 apps/pos/modules Expo native modules: openkedai-printer (TCP 9100 on iOS/Android, Sunmi),
                  openkedai-discovery (mDNS browsing, to find and follow the hub), openkedai-keys
                  (hardware key presses for keyboard barcode scanners, ADR 0038)
+apps/pos/e2e     Maestro flows on an Android emulator and an iOS simulator (README.md: running them)
 apps/pos/src     pos/ (plain TS logic, tested in Node; pos/payments: integrated payments and their
                  attempt record, ADR 0027; search, scans, key-scanner, prices at the till and the
                  kind of register, ADR 0038; weight, scale labels, ADR 0039; stock, stock takes,
@@ -105,7 +106,8 @@ apps/server/src/backoffice  Back office API (ADR 0020): accounts, sessions, setu
 apps/server/src/security-headers.ts  CSP and the other security headers on everything the hub serves
                          (OPENKEDAI_SECURITY_HEADERS)
 .github/workflows  ci.yml (main and by hand), release.yml (v* tags: images, budget, stress, compat),
-                 docs-site.yml (public docs changed on main: check the export, rebuild the site)
+                 docs-site.yml (public docs changed on main: check the export, rebuild the site),
+                 mobile-e2e.yml (the app built and driven by apps/pos/e2e on hosted runners)
 docs/adr         Architecture decision records
 docs/self-hosting  Guides per deploy channel, backups, HTTPS, every setting (configuration.md)
 docs/site.json   The pages published at docs.openkedai.com, in sidebar order (ADR 0024)
@@ -255,3 +257,5 @@ node packages/escpos/scripts/build-cjk-font.ts unifont.hex  # rebuild the Chines
 - Keep `ci.yml` lean: one job, no matrix, no scheduled runs. Anything heavier (multi-arch Docker
   images, the resource budget, the stress test, the compatibility test) belongs in
   `release.yml`, which runs on release tags or by hand, not on every push to `main`.
+- `mobile-e2e.yml` builds the POS app for an emulator and a simulator and runs the Maestro flows;
+  it runs by hand, or on a push to a `claude/**` branch that touches the app. Keep it out of `ci.yml`.

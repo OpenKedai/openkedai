@@ -1,0 +1,150 @@
+name: Mobile E2E
+
+# Builds the POS app for an Android emulator and an iOS simulator, with the JS bundle embedded,
+# and drives it through the Maestro flows in apps/pos/e2e/flows (a new standalone shop and a
+# cash sale). Screenshots, screen recordings, device logs and build logs come back as artifacts.
+#
+# Runs on GitHub-hosted runners only, by hand, or on a push to a claude/** branch that touches the
+# app: the push trigger lets the workflow run from a working branch before it is on main. It is
+# heavy (an emulator, a macOS runner), so it must not be added to ci.yml, which stays lean.
+# Nothing here signs for a store or publishes an app: the APK is a test build signed with the
+# debug key and only lives inside the run.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/mobile-e2e.yml"
+      - "apps/pos/**"
+      - "packages/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CI: "1"
+      E2E_OUT: ${{ github.workspace }}/e2e-out
+      MAESTRO_VERSION: 2.13.0
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pnpm install --frozen-lockfile
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Prebuild
+        working-directory: apps/pos
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build the release APK (x86_64, debug-signed)
+        working-directory: apps/pos/android
+        run: |
+          mkdir -p "$E2E_OUT"
+          set -o pipefail
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace 2>&1 | tee "$E2E_OUT/gradle.log"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run the flows on an emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash apps/pos/e2e/scripts/android.sh
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-e2e
+          path: e2e-out
+          retention-days: 7
+          if-no-files-found: warn
+
+  ios:
+    name: iOS simulator
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      CI: "1"
+      E2E_OUT: ${{ github.workspace }}/e2e-out
+      MAESTRO_VERSION: 2.13.0
+      # Expo SDK 58 needs Xcode 26.4 or later.
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: xcodebuild -version && pod --version
+
+      - name: Prebuild
+        working-directory: apps/pos
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Install pods
+        working-directory: apps/pos/ios
+        run: pod install
+
+      - name: Build for the simulator (Release, no signing)
+        working-directory: apps/pos/ios
+        run: |
+          mkdir -p "$E2E_OUT"
+          # The full log is an artifact; on failure, print its errors here.
+          xcodebuild -workspace OpenKedai.xcworkspace -scheme OpenKedai \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            build >"$E2E_OUT/xcodebuild.log" 2>&1 || {
+              grep -E -B2 -A6 'error:|\*\* BUILD FAILED' "$E2E_OUT/xcodebuild.log" | head -300
+              exit 1
+            }
+          tail -5 "$E2E_OUT/xcodebuild.log"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Run the flows on a simulator
+        run: bash apps/pos/e2e/scripts/ios.sh
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-e2e
+          path: e2e-out
+          retention-days: 7
+          if-no-files-found: warn

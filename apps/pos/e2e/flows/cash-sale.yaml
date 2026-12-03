@@ -1,0 +1,107 @@
+# A new standalone shop (no hub), then a cash sale: the same path as the browser smoke
+# (scripts/web-smoke.mjs). Works on a phone or a tablet: the phone's cart opens from its bar.
+appId: com.openkedai.pos
+name: Set up a shop and sell for cash
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 120000
+- takeScreenshot: 01-setup
+
+- tapOn:
+    id: setup-outlet-name
+- inputText: "Kedai Kopi Aminah"
+- tapOn:
+    id: setup-owner-name
+- inputText: "Aminah"
+- tapOn:
+    id: setup-pin
+- inputText: "1234"
+- tapOn:
+    id: setup-sst
+- inputText: "W10-1808-32000123"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: setup-start
+- takeScreenshot: 02-setup-filled
+- tapOn:
+    id: setup-start
+
+- extendedWaitUntil:
+    visible: "Enter your PIN"
+    timeout: 30000
+- takeScreenshot: 03-pin
+- tapOn:
+    id: pin-1
+- tapOn:
+    id: pin-2
+- tapOn:
+    id: pin-3
+- tapOn:
+    id: pin-4
+
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 30000
+- takeScreenshot: 04-register
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn: "Kurang manis"
+- takeScreenshot: 05-item
+- tapOn:
+    id: item-add
+- runFlow:
+    when:
+      visible:
+        id: view-cart
+    commands:
+      - tapOn:
+          id: view-cart
+- takeScreenshot: 06-order
+- tapOn:
+    id: charge
+
+# No shift yet: checkout asks for one before it offers a way to pay.
+- extendedWaitUntil:
+    visible:
+      id: checkout-open-shift
+    timeout: 15000
+- assertNotVisible: "Exact .*"
+- takeScreenshot: 07-checkout-no-shift
+- tapOn:
+    id: checkout-open-shift
+- tapOn:
+    id: opening-float
+- inputText: "200"
+- hideKeyboard
+- takeScreenshot: 08-open-shift
+- tapOn:
+    id: open-shift
+- extendedWaitUntil:
+    visible:
+      id: close-shift
+    timeout: 15000
+- tapOn:
+    id: shift-done
+
+- extendedWaitUntil:
+    visible: "Cash due \\(rounded\\)"
+    timeout: 15000
+- takeScreenshot: 09-checkout
+- tapOn: "Exact .*"
+
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*K1-T1-0001.*"
+- assertVisible: ".*RM18\\.70.*"
+- takeScreenshot: 10-receipt
