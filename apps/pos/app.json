@@ -71,6 +71,7 @@
           "microphonePermission": false
         }
       ],
+      "./camera-scanners.js",
       "./release-signing.js",
       [
         "expo-build-properties",
