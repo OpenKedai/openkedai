@@ -12,7 +12,8 @@ export function CodeScanner({ types, onCode, style }: CodeScannerProps) {
       style={style}
       facing="back"
       barcodeScannerSettings={{ barcodeTypes: [...types] }}
-      onBarcodeScanned={({ data }) => onCode(data)}
+      // expo-camera gives no frame time: the screens count by arrival time here.
+      onBarcodeScanned={({ data }) => onCode({ data })}
     />
   );
 }

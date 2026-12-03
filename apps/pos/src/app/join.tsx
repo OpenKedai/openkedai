@@ -72,7 +72,7 @@ export default function Join() {
             <CodeScanner
               style={StyleSheet.absoluteFill}
               types={PAIRING_SCAN_TYPES}
-              onCode={scanned}
+              onCode={({ data }) => scanned(data)}
             />
           </View>
         ) : null}

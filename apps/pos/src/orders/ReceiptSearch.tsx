@@ -3,7 +3,12 @@ import { INTL_TAGS } from "@openkedai/i18n";
 import { useRouter } from "expo-router";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Platform, View } from "react-native";
-import { acceptCameraScan, type CameraScanState, NO_CAMERA_SCAN } from "../pos/camera-scan";
+import {
+  acceptCameraSighting,
+  type CameraScanState,
+  type CameraSighting,
+  NO_CAMERA_SCAN,
+} from "../pos/camera-scan";
 import {
   findReceiptByCode,
   RECEIPT_SEARCH_DAYS,
@@ -92,10 +97,11 @@ export function ReceiptSearch({ children }: { children: ReactNode }) {
   });
 
   const cameraCode = useCallback(
-    (raw: string) => {
-      const seen = acceptCameraScan(camera.current, raw, Date.now());
+    (sighting: CameraSighting) => {
+      // The frame's time where the scanner gives one (Android), so a late burst counts once.
+      const seen = acceptCameraSighting(camera.current, sighting, Date.now());
       camera.current = seen.state;
-      if (seen.accept) void openCode(raw);
+      if (seen.accept) void openCode(sighting.data);
     },
     [openCode],
   );
@@ -104,9 +110,10 @@ export function ReceiptSearch({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (Platform.OS !== "web") return;
     const target = globalThis as { openkedaiCameraScan?: (code: string) => void };
-    target.openkedaiCameraScan = cameraCode;
+    const scanned = (code: string) => cameraCode({ data: code });
+    target.openkedaiCameraScan = scanned;
     return () => {
-      if (target.openkedaiCameraScan === cameraCode) delete target.openkedaiCameraScan;
+      if (target.openkedaiCameraScan === scanned) delete target.openkedaiCameraScan;
     };
   }, [cameraCode]);
 

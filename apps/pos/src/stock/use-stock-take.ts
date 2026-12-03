@@ -2,7 +2,7 @@ import type { Product } from "@openkedai/db";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { acceptCameraScan, NO_CAMERA_SCAN } from "../pos/camera-scan";
+import { acceptCameraSighting, type CameraSighting, NO_CAMERA_SCAN } from "../pos/camera-scan";
 import {
   type CountScan,
   countProduct,
@@ -114,10 +114,11 @@ export function useStockTake(onProblem: (message: string | null) => void) {
   };
 
   const cameraCode = useCallback(
-    (raw: string) => {
-      const seen = acceptCameraScan(camera.current, raw, Date.now());
+    (sighting: CameraSighting) => {
+      // The frame's time where the scanner gives one (Android), so a late burst counts once.
+      const seen = acceptCameraSighting(camera.current, sighting, Date.now());
       camera.current = seen.state;
-      if (seen.accept) void scan(raw);
+      if (seen.accept) void scan(sighting.data);
     },
     [scan],
   );
@@ -125,9 +126,10 @@ export function useStockTake(onProblem: (message: string | null) => void) {
   useEffect(() => {
     if (Platform.OS !== "web") return;
     const target = globalThis as { openkedaiCameraScan?: (code: string) => void };
-    target.openkedaiCameraScan = cameraCode;
+    const scanned = (code: string) => cameraCode({ data: code });
+    target.openkedaiCameraScan = scanned;
     return () => {
-      if (target.openkedaiCameraScan === cameraCode) delete target.openkedaiCameraScan;
+      if (target.openkedaiCameraScan === scanned) delete target.openkedaiCameraScan;
     };
   }, [cameraCode]);
 

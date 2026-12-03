@@ -1,6 +1,6 @@
 import { useCameraPermissions } from "expo-camera";
 import { StyleSheet, View } from "react-native";
-import { GOODS_SCAN_TYPES } from "../pos/camera-scan";
+import { type CameraSighting, GOODS_SCAN_TYPES } from "../pos/camera-scan";
 import { usePos } from "../state/pos-provider";
 import { CodeScanner } from "../ui/CodeScanner";
 import { Button } from "../ui/components";
@@ -10,14 +10,14 @@ import { makeStyles } from "../ui/use-theme";
 
 /**
  * The rear camera reading barcodes, as a strip over the products. Every frame with a code calls
- * `onCode`; `acceptCameraScan` (through the register's hook) counts each sighting once. Never
+ * `onCode`; `acceptCameraSighting` (through the screen's hook) counts each sighting once. Never
  * rendered on the web build, which has no camera here.
  */
 export function CameraScanner({
   onCode,
   height,
 }: {
-  onCode: (code: string) => void;
+  onCode: (sighting: CameraSighting) => void;
   height: number;
 }) {
   const styles = useStyles();

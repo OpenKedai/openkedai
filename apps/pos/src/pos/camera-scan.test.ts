@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { acceptCameraScan, type CameraScanState, NO_CAMERA_SCAN } from "./camera-scan";
+import {
+  acceptCameraScan,
+  acceptCameraSighting,
+  type CameraScanState,
+  type CameraSighting,
+  NO_CAMERA_SCAN,
+} from "./camera-scan";
 
 /** Feeds sightings `[code, ms]` in order and returns the codes accepted. */
 function run(sightings: [string, number][], windowMs?: number): string[] {
@@ -61,5 +67,60 @@ describe("camera scans", () => {
         200,
       ),
     ).toEqual(["ABC-1", "ABC-1"]);
+  });
+});
+
+/** Feeds sightings that arrive at `arrivedAt` ms and returns the codes accepted. */
+function runSightings(sightings: [CameraSighting, number][]): string[] {
+  let state: CameraScanState = NO_CAMERA_SCAN;
+  const accepted: string[] = [];
+  for (const [sighting, arrivedAt] of sightings) {
+    const result = acceptCameraSighting(state, sighting, arrivedAt);
+    state = result.state;
+    if (result.accept) accepted.push(sighting.data);
+  }
+  return accepted;
+}
+
+describe("camera sightings with the frame's time (Android)", () => {
+  const CODE = "9556001234567";
+
+  it("counts once when frames 200 ms apart arrive late in a burst", () => {
+    // The screen's JavaScript was busy for 2.5 s: eleven frames' sightings arrive together.
+    const sightings: [CameraSighting, number][] = [[{ data: CODE, monotonicFrameMs: 50_000 }, 0]];
+    for (let i = 1; i <= 10; i++) {
+      sightings.push([{ data: CODE, monotonicFrameMs: 50_000 + i * 200 }, 2_500 + i]);
+    }
+    expect(runSightings(sightings)).toEqual([CODE]);
+  });
+
+  it("counts again when the frames show the code was out of view for the window", () => {
+    expect(
+      runSightings([
+        [{ data: CODE, monotonicFrameMs: 10_000 }, 0],
+        [{ data: CODE, monotonicFrameMs: 11_200 }, 100],
+      ]),
+    ).toEqual([CODE, CODE]);
+  });
+
+  it("uses the arrival time when there is no frame time (iOS, web)", () => {
+    expect(
+      runSightings([
+        [{ data: CODE }, 0],
+        [{ data: CODE }, 500],
+        [{ data: CODE }, 1_600],
+      ]),
+    ).toEqual([CODE, CODE]);
+  });
+
+  it("never compares a frame time with an arrival time", () => {
+    // Monotonic frame times and wall-clock arrivals are far apart; a switch must not count twice.
+    expect(
+      runSightings([
+        [{ data: CODE, monotonicFrameMs: 5_000 }, 1_700_000_000_000],
+        [{ data: CODE }, 1_700_000_000_100],
+        [{ data: CODE, monotonicFrameMs: 5_200 }, 1_700_000_000_200],
+      ]),
+    ).toEqual([CODE]);
   });
 });

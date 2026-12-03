@@ -2,6 +2,7 @@ package org.openkedai.scanner
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.SystemClock
 import android.util.Log
 import android.util.Size
 import androidx.camera.core.CameraSelector
@@ -25,15 +26,17 @@ import java.util.concurrent.Executors
 
 /**
  * The back camera's preview, reading the codes of the types asked for with [FrameDecoder] on a
- * background thread. Every frame with a code sends `onCode` ({ data, type }); counting a sighting
- * once is the app's TypeScript, as with expo-camera. The camera is held only while the view is in
+ * background thread. Every frame with a code sends `onCode` ({ data, type, monotonicFrameMs }:
+ * when this view received the frame, on Android's monotonic elapsed-realtime clock in
+ * milliseconds, not wall-clock time); counting a sighting once is the app's TypeScript, by those
+ * times, so sightings it handles late in a burst still count once. The camera is held only while the view is in
  * a window and the app is in the foreground: each attachment gets its own lifecycle, which follows
  * the activity's and ends when the view is detached, and CameraX lets the camera go with it.
  */
 class ScannerView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   override val shouldUseAndroidLayout = true
 
-  private val onCode by EventDispatcher<Map<String, String>>(
+  private val onCode by EventDispatcher<Map<String, Any>>(
     // Two different codes waiting to be sent must not be merged into one.
     coalescingKey = { event -> ((event["data"]?.hashCode() ?: 0) % Short.MAX_VALUE).toShort() },
   )
@@ -132,6 +135,10 @@ class ScannerView(context: Context, appContext: AppContext) : ExpoView(context, 
 
   /** On the analysis thread. CameraX drops frames that arrive while one is being read. */
   private fun analyze(image: ImageProxy) {
+    // Not imageInfo.timestamp: its clock differs between camera drivers (boot time or uptime),
+    // and on the emulator's it barely moved in 40 s. Frames reach here within a frame or two of
+    // capture, since only the newest is kept.
+    val monotonicFrameMs = SystemClock.elapsedRealtimeNanos() / 1_000_000.0
     image.use {
       val decoder = decoder ?: return
       val plane = it.planes[0]
@@ -146,7 +153,9 @@ class ScannerView(context: Context, appContext: AppContext) : ExpoView(context, 
         null
       } ?: return
       ContextCompat.getMainExecutor(context).execute {
-        if (isAttachedToWindow && session != null) onCode(mapOf("data" to found.data, "type" to found.type))
+        if (isAttachedToWindow && session != null) {
+          onCode(mapOf("data" to found.data, "type" to found.type, "monotonicFrameMs" to monotonicFrameMs))
+        }
       }
     }
   }

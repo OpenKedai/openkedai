@@ -11,7 +11,7 @@ export function CodeScanner({ types, onCode, style }: CodeScannerProps) {
     <ScannerView
       style={style}
       barcodeTypes={types}
-      onCode={(event) => onCode(event.nativeEvent.data)}
+      onCode={({ nativeEvent: { data, monotonicFrameMs } }) => onCode({ data, monotonicFrameMs })}
     />
   );
 }

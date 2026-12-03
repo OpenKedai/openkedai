@@ -2,8 +2,12 @@ import { requireNativeView } from "expo";
 import type { ComponentType } from "react";
 import type { NativeSyntheticEvent, ViewProps } from "react-native";
 
-/** A code the camera read: its text and its type, in expo-camera's names ("qr", "ean13", …). */
-export type ScannedCode = { data: string; type: string };
+/**
+ * A code the camera read: its text, its type in expo-camera's names ("qr", "ean13", …), and when
+ * the view received the frame, on Android's monotonic elapsed-realtime clock in milliseconds. Not
+ * wall-clock time: only differences between two sightings mean anything.
+ */
+export type ScannedCode = { data: string; type: string; monotonicFrameMs: number };
 
 export type ScannerViewProps = ViewProps & {
   /** The types to read; others are ignored. */
