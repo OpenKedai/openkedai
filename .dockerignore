@@ -1,0 +1,15 @@
+# The image builds the server and the back office from source (deploy/Dockerfile).
+**/node_modules
+**/dist
+**/.smoke
+**/.expo
+coverage
+data
+.git
+.github
+docs
+apps/pos/ios
+apps/pos/android
+*.log
+.env
+.env.*

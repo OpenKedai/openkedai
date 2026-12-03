@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Expo
+.expo/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+apps/pos/ios/
+apps/pos/android/
+
+# signing material and secrets
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+.env
+.env.*
+!.env.example
+
+# local server data
+/data/
+apps/server/data/
+
+# logs and OS files
+*.log
+npm-debug.*
+.DS_Store
+apps/pos/.smoke/
+apps/web/.smoke/
+
+# docs screenshots: the POS web export and pictures of failed steps (scripts/docs-shots.ts)
+.docs-shots/
+
+# the maintainers' notes: a private repository cloned (or linked) into this path, never committed here
+/docs/internal

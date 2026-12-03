@@ -1,0 +1,54 @@
+{
+  "$comment": "The pages published at docs.openkedai.com, in sidebar order. Only pages listed here are published; the maintainers' notes in docs/internal/ (git-ignored, only in a maintainer's checkout) never are. Paths are relative to docs/. Checked by scripts/docs-site.test.ts; exported by scripts/docs-export.ts (ADR 0024).",
+  "title": "OpenKedai",
+  "summary": "A free, open-source, offline-first point of sale for Malaysian cafés, restaurants, kiosks and small retail: a POS app for tablets and phones, an optional self-hosted hub, and a web back office.",
+  "sections": [
+    {
+      "label": {
+        "en": "Using OpenKedai",
+        "ms": "Menggunakan OpenKedai",
+        "zh-Hans": "使用 OpenKedai"
+      },
+      "pages": [
+        "hub.md",
+        "tables-and-split-bills.md",
+        "retail.md",
+        "stock.md",
+        "importing.md",
+        "kitchen-display.md",
+        "customer-display.md",
+        "payments.md",
+        "qr-ordering.md",
+        "e-invoicing.md",
+        "back-office.md",
+        "staff-hours.md",
+        "printing.md"
+      ]
+    },
+    {
+      "label": { "en": "Self-hosting", "ms": "Hos sendiri", "zh-Hans": "自行托管" },
+      "pages": [
+        "self-hosting/README.md",
+        "self-hosting/docker.md",
+        "self-hosting/linux.md",
+        "self-hosting/lan-hub.md",
+        "self-hosting/fly.md",
+        "self-hosting/render.md",
+        "self-hosting/railway.md",
+        "self-hosting/digitalocean.md",
+        "self-hosting/backups.md",
+        "self-hosting/https.md",
+        "self-hosting/configuration.md"
+      ]
+    },
+    {
+      "label": { "en": "Extending", "ms": "Memperluas", "zh-Hans": "扩展" },
+      "pages": ["plugins.md"]
+    },
+    {
+      "label": { "en": "Design decisions", "ms": "Keputusan reka bentuk", "zh-Hans": "设计决策" },
+      "collapsed": true,
+      "pages": ["adr/README.md", "adr/0*.md"]
+    }
+  ]
+}

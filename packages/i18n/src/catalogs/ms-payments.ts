@@ -1,0 +1,55 @@
+import type { PaymentsKey } from "./en";
+
+/** Malay messages for payments (M12, ADR 0027). */
+export const msPayments: Record<PaymentsKey, string> = {
+  "office.nav.payments": "Bayaran",
+  "office.payments.title": "Jenis bayaran",
+  "office.payments.hint":
+    "Tunai, kad dan DuitNow QR sentiasa ada. Tambah terminal dan kod QR yang kedai anda guna, supaya resit dan laporan menamakannya: contohnya Kad Maybank atau DuitNow (QR Maybank).",
+  "office.payments.empty": "Belum ada jenis bayaran sendiri.",
+  "office.payments.add": "Tambah jenis bayaran",
+  "office.payments.name": "Nama",
+  "office.payments.nameHint": "Seperti yang juruwang lihat, contohnya Kad Maybank.",
+  "office.payments.method": "Dikira sebagai",
+  "office.payments.reference": "Kod lulus",
+  "office.payments.last4": "4 digit terakhir kad",
+  "office.payments.ask.none": "Jangan tanya",
+  "office.payments.ask.optional": "Tanya",
+  "office.payments.ask.required": "Wajib",
+  "office.payments.asks": "Kod lulus: {reference} · 4 digit terakhir: {last4}",
+  "office.payments.integratedTitle": "Pembaca kad dan kod QR untuk jumlah tepat",
+  "office.payments.integratedSteps":
+    "Pembaca kad Stripe dan DuitNow QR HitPay disediakan dalam Plugin, dengan kunci akaun anda sendiri. POS kemudian menerima bayaran sendiri, melalui hab ini.",
+  "office.payments.plugins": "Buka Plugin",
+  "pay.start": "Terima bayaran",
+  "pay.waitingCard": "Minta pelanggan ketik atau masukkan kad pada pembaca.",
+  "pay.waitingQr": "Minta pelanggan imbas kod QR ini dengan aplikasi bank atau e-dompet.",
+  "pay.waiting": "Menunggu bayaran…",
+  "pay.unknown": "Belum ada jawapan: {reason}. Masih menyemak.",
+  "pay.declined": "Tidak dibayar: {reason}",
+  "pay.declinedNoReason": "Tidak dibayar.",
+  "pay.cancelled": "Bayaran dibatalkan.",
+  "pay.cancel": "Batal bayaran",
+  "pay.tryAnother": "Pilih cara bayar lain",
+  "pay.needsHub": "Bayaran ini perlukan hab, yang tidak bersambung sekarang.",
+  "pay.inProgress": "Satu bayaran untuk pesanan ini masih menunggu jawapan.",
+  "pay.resolveTitle": "Selesaikan secara manual",
+  "pay.resolveHint":
+    "Hanya jika jawapan tidak sampai: semak papan pemuka penyedia atau resit pelanggan dahulu.",
+  "pay.resolveReference": "Rujukan penyedia",
+  "pay.resolvePaid": "Pelanggan sudah bayar",
+  "pay.resolveNotPaid": "Tidak dibayar",
+  "pay.last4": "4 digit terakhir kad",
+  "pay.last4Required": "4 digit terakhir kad (wajib)",
+  "pay.problem.referenceRequired": "Masukkan kod lulus.",
+  "pay.problem.referenceTooLong": "Kod lulus terlalu panjang.",
+  "pay.problem.last4Required": "Masukkan 4 digit terakhir kad.",
+  "pay.problem.last4Invalid": "Masukkan tepat 4 digit.",
+  "settings.payments": "Bayaran",
+  "settings.paymentTypes": "Jenis bayaran",
+  "settings.paymentTypesHint":
+    "Terminal dan kod QR yang kedai anda guna, supaya resit dan laporan menamakannya.",
+  "settings.paymentTypeAdd": "Tambah jenis bayaran",
+  "settings.paymentTypesEmpty":
+    "Belum ada. Tunai, kad dan DuitNow QR sentiasa ditawarkan semasa pembayaran.",
+};

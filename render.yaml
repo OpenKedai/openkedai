@@ -1,0 +1,19 @@
+# Render Blueprint for an OpenKedai hub. Guide: docs/self-hosting/render.md
+# A persistent disk needs a paid instance; on a free one every restart would erase the shops.
+services:
+  - type: web
+    name: openkedai
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OPENKEDAI_DATA_DIR
+        value: /data
+      - key: OPENKEDAI_HUB_NAME
+        value: OpenKedai hub
+    disk:
+      name: openkedai-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,3020 @@
+{
+  "source": "consolidatedInvoice() as built before the package's API was tidied (2026-10-29), for the inputs in src/golden.testkit.ts",
+  "documents": {
+    "two days, service charge and rounding": {
+      "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+      "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+      "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+      "Invoice": [
+        {
+          "ID": [
+            {
+              "_": "KL1-CON-202610-1"
+            }
+          ],
+          "IssueDate": [
+            {
+              "_": "2026-11-03"
+            }
+          ],
+          "IssueTime": [
+            {
+              "_": "01:30:05Z"
+            }
+          ],
+          "InvoiceTypeCode": [
+            {
+              "_": "01",
+              "listVersionID": "1.0"
+            }
+          ],
+          "DocumentCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "TaxCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "InvoicePeriod": [
+            {
+              "StartDate": [
+                {
+                  "_": "2026-10-01"
+                }
+              ],
+              "EndDate": [
+                {
+                  "_": "2026-10-31"
+                }
+              ],
+              "Description": [
+                {
+                  "_": "Monthly"
+                }
+              ]
+            }
+          ],
+          "AccountingSupplierParty": [
+            {
+              "Party": [
+                {
+                  "IndustryClassificationCode": [
+                    {
+                      "_": "56302",
+                      "name": "Coffee shops"
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "C12345678900",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "202001234567",
+                          "schemeID": "BRN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "W10-1808-32000123",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "Kuala Lumpur"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": "50250"
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "14"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "12 Jalan Bunga Raya"
+                            }
+                          ]
+                        },
+                        {
+                          "Line": [
+                            {
+                              "_": "Taman Melati"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "Kedai Kopi Aminah Sdn. Bhd."
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "+60312345678"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "AccountingCustomerParty": [
+            {
+              "Party": [
+                {
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": ""
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "17"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "NA"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "General Public"
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "EI00000000010",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "BRN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "ElectronicMail": [
+                        {
+                          "_": "NA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "AllowanceCharge": [
+            {
+              "ChargeIndicator": [
+                {
+                  "_": true
+                }
+              ],
+              "AllowanceChargeReason": [
+                {
+                  "_": "Service charge"
+                }
+              ],
+              "Amount": [
+                {
+                  "_": 322,
+                  "currencyID": "MYR"
+                }
+              ]
+            }
+          ],
+          "TaxTotal": [
+            {
+              "TaxAmount": [
+                {
+                  "_": 193.2,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxSubtotal": [
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 10,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "06"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 3220,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 193.2,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "02"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 24,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "E"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "LegalMonetaryTotal": [
+            {
+              "LineExtensionAmount": [
+                {
+                  "_": 3254,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxExclusiveAmount": [
+                {
+                  "_": 3576,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxInclusiveAmount": [
+                {
+                  "_": 3769.2,
+                  "currencyID": "MYR"
+                }
+              ],
+              "ChargeTotalAmount": [
+                {
+                  "_": 322,
+                  "currencyID": "MYR"
+                }
+              ],
+              "PayableRoundingAmount": [
+                {
+                  "_": -0.06,
+                  "currencyID": "MYR"
+                }
+              ],
+              "PayableAmount": [
+                {
+                  "_": 3769.14,
+                  "currencyID": "MYR"
+                }
+              ]
+            }
+          ],
+          "InvoiceLine": [
+            {
+              "ID": [
+                {
+                  "_": "1"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 5,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 5,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "06"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, NT"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "2"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 1610,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 96.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 1610,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 96.6,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 6
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "02"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, SR6"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "3"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 12,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 12,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "E"
+                            }
+                          ],
+                          "TaxExemptionReason": [
+                            {
+                              "_": "Zero-rated supply"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, ZR"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "4"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 5,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 5,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "06"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-02, NT"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "5"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 1610,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 96.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 1610,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 96.6,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 6
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "02"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-02, SR6"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "6"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 12,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 12,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "E"
+                            }
+                          ],
+                          "TaxExemptionReason": [
+                            {
+                              "_": "Zero-rated supply"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-02, ZR"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "no service charge or rounding, email, no SST number, SR6 as sales tax": {
+      "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+      "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+      "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+      "Invoice": [
+        {
+          "ID": [
+            {
+              "_": "KL1-CON-202610-1"
+            }
+          ],
+          "IssueDate": [
+            {
+              "_": "2026-11-03"
+            }
+          ],
+          "IssueTime": [
+            {
+              "_": "01:30:05Z"
+            }
+          ],
+          "InvoiceTypeCode": [
+            {
+              "_": "01",
+              "listVersionID": "1.0"
+            }
+          ],
+          "DocumentCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "TaxCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "InvoicePeriod": [
+            {
+              "StartDate": [
+                {
+                  "_": "2026-10-01"
+                }
+              ],
+              "EndDate": [
+                {
+                  "_": "2026-10-31"
+                }
+              ],
+              "Description": [
+                {
+                  "_": "Monthly"
+                }
+              ]
+            }
+          ],
+          "AccountingSupplierParty": [
+            {
+              "Party": [
+                {
+                  "IndustryClassificationCode": [
+                    {
+                      "_": "56302",
+                      "name": "Coffee shops"
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "C12345678900",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "202001234567",
+                          "schemeID": "BRN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "Kuala Lumpur"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": "50250"
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "14"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "12 Jalan Bunga Raya"
+                            }
+                          ]
+                        },
+                        {
+                          "Line": [
+                            {
+                              "_": "Taman Melati"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "Kedai Kopi Aminah Sdn. Bhd."
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "+60312345678"
+                        }
+                      ],
+                      "ElectronicMail": [
+                        {
+                          "_": "owner@example.my"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "AccountingCustomerParty": [
+            {
+              "Party": [
+                {
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": ""
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "17"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "NA"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "General Public"
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "EI00000000010",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "BRN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "ElectronicMail": [
+                        {
+                          "_": "NA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "TaxTotal": [
+            {
+              "TaxAmount": [
+                {
+                  "_": 96.6,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxSubtotal": [
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "06"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 96.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "01"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "E"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "LegalMonetaryTotal": [
+            {
+              "LineExtensionAmount": [
+                {
+                  "_": 1627,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxExclusiveAmount": [
+                {
+                  "_": 1627,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxInclusiveAmount": [
+                {
+                  "_": 1723.6,
+                  "currencyID": "MYR"
+                }
+              ],
+              "PayableAmount": [
+                {
+                  "_": 1723.6,
+                  "currencyID": "MYR"
+                }
+              ]
+            }
+          ],
+          "InvoiceLine": [
+            {
+              "ID": [
+                {
+                  "_": "1"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 5,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 5,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "06"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, NT"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "2"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 1610,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 96.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 1610,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 96.6,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 6
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "01"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, SR6"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 1610,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "3"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 12,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 12,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "E"
+                            }
+                          ],
+                          "TaxExemptionReason": [
+                            {
+                              "_": "Zero-rated supply"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T1-0001 to KL1-T1-0153 (153), 2026-10-01, ZR"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 12,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "SR8, EX, an unknown code, overrides to E and an unknown type, refunds netted": {
+      "_D": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+      "_A": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+      "_B": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+      "Invoice": [
+        {
+          "ID": [
+            {
+              "_": "KL1-CON-202609-1-2"
+            }
+          ],
+          "IssueDate": [
+            {
+              "_": "2026-10-05"
+            }
+          ],
+          "IssueTime": [
+            {
+              "_": "23:59:59Z"
+            }
+          ],
+          "InvoiceTypeCode": [
+            {
+              "_": "01",
+              "listVersionID": "1.0"
+            }
+          ],
+          "DocumentCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "TaxCurrencyCode": [
+            {
+              "_": "MYR"
+            }
+          ],
+          "InvoicePeriod": [
+            {
+              "StartDate": [
+                {
+                  "_": "2026-09-01"
+                }
+              ],
+              "EndDate": [
+                {
+                  "_": "2026-09-30"
+                }
+              ],
+              "Description": [
+                {
+                  "_": "Monthly"
+                }
+              ]
+            }
+          ],
+          "AccountingSupplierParty": [
+            {
+              "Party": [
+                {
+                  "IndustryClassificationCode": [
+                    {
+                      "_": "56302",
+                      "name": "Coffee shops"
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "IG12345678901",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "900101145678",
+                          "schemeID": "NRIC"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "Shah Alam"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": "40000"
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "10"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "Lot 3, Jalan Satu"
+                            }
+                          ]
+                        },
+                        {
+                          "Line": [
+                            {
+                              "_": "Kampung Baru"
+                            }
+                          ]
+                        },
+                        {
+                          "Line": [
+                            {
+                              "_": "Seksyen 7"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "Kedai Kopi Aminah Sdn. Bhd."
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "+60123456789"
+                        }
+                      ],
+                      "ElectronicMail": [
+                        {
+                          "_": "kedai@example.my"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "AccountingCustomerParty": [
+            {
+              "Party": [
+                {
+                  "PostalAddress": [
+                    {
+                      "CityName": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "PostalZone": [
+                        {
+                          "_": ""
+                        }
+                      ],
+                      "CountrySubentityCode": [
+                        {
+                          "_": "17"
+                        }
+                      ],
+                      "AddressLine": [
+                        {
+                          "Line": [
+                            {
+                              "_": "NA"
+                            }
+                          ]
+                        }
+                      ],
+                      "Country": [
+                        {
+                          "IdentificationCode": [
+                            {
+                              "_": "MYS",
+                              "listID": "ISO3166-1",
+                              "listAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyLegalEntity": [
+                    {
+                      "RegistrationName": [
+                        {
+                          "_": "General Public"
+                        }
+                      ]
+                    }
+                  ],
+                  "PartyIdentification": [
+                    {
+                      "ID": [
+                        {
+                          "_": "EI00000000010",
+                          "schemeID": "TIN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "BRN"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "SST"
+                        }
+                      ]
+                    },
+                    {
+                      "ID": [
+                        {
+                          "_": "NA",
+                          "schemeID": "TTX"
+                        }
+                      ]
+                    }
+                  ],
+                  "Contact": [
+                    {
+                      "Telephone": [
+                        {
+                          "_": "NA"
+                        }
+                      ],
+                      "ElectronicMail": [
+                        {
+                          "_": "NA"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "AllowanceCharge": [
+            {
+              "ChargeIndicator": [
+                {
+                  "_": true
+                }
+              ],
+              "AllowanceChargeReason": [
+                {
+                  "_": "Service charge"
+                }
+              ],
+              "Amount": [
+                {
+                  "_": 160.65,
+                  "currencyID": "MYR"
+                }
+              ]
+            }
+          ],
+          "TaxTotal": [
+            {
+              "TaxAmount": [
+                {
+                  "_": 1.7,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxSubtotal": [
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": -2.45,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "E"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 0.99,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 0.1,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "06"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "TaxableAmount": [
+                    {
+                      "_": 19.99,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxAmount": [
+                    {
+                      "_": 1.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxCategory": [
+                    {
+                      "ID": [
+                        {
+                          "_": "02"
+                        }
+                      ],
+                      "TaxScheme": [
+                        {
+                          "ID": [
+                            {
+                              "_": "OTH",
+                              "schemeID": "UN/ECE 5153",
+                              "schemeAgencyID": "6"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "LegalMonetaryTotal": [
+            {
+              "LineExtensionAmount": [
+                {
+                  "_": 18.53,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxExclusiveAmount": [
+                {
+                  "_": 179.18,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxInclusiveAmount": [
+                {
+                  "_": 180.88,
+                  "currencyID": "MYR"
+                }
+              ],
+              "ChargeTotalAmount": [
+                {
+                  "_": 160.65,
+                  "currencyID": "MYR"
+                }
+              ],
+              "PayableRoundingAmount": [
+                {
+                  "_": -0.01,
+                  "currencyID": "MYR"
+                }
+              ],
+              "PayableAmount": [
+                {
+                  "_": 180.87,
+                  "currencyID": "MYR"
+                }
+              ]
+            }
+          ],
+          "InvoiceLine": [
+            {
+              "ID": [
+                {
+                  "_": "1"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 19.99,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 1.6,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 19.99,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 1.6,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 8
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "02"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T2-0007 to KL1-T2-0007 (1), 2026-09-30, SR8"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 19.99,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 19.99,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "2"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": -2.5,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": -2.5,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "E"
+                            }
+                          ],
+                          "TaxExemptionReason": [
+                            {
+                              "_": "Exempt supply"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T2-0007 to KL1-T2-0007 (1), 2026-09-30, EX"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": -2.5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": -2.5,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "3"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 1,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0.1,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 1,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0.1,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 10
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "06"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T2-0007 to KL1-T2-0007 (1), 2026-09-30, XX"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 1,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 1,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "4"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": 0.05,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": 0.05,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 0
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "E"
+                            }
+                          ],
+                          "TaxExemptionReason": [
+                            {
+                              "_": "Exempt supply"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T2-0007 to KL1-T2-0007 (1), 2026-09-30, NT"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": 0.05,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": 0.05,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ID": [
+                {
+                  "_": "5"
+                }
+              ],
+              "InvoicedQuantity": [
+                {
+                  "_": 1,
+                  "unitCode": "C62"
+                }
+              ],
+              "LineExtensionAmount": [
+                {
+                  "_": -0.01,
+                  "currencyID": "MYR"
+                }
+              ],
+              "TaxTotal": [
+                {
+                  "TaxAmount": [
+                    {
+                      "_": 0,
+                      "currencyID": "MYR"
+                    }
+                  ],
+                  "TaxSubtotal": [
+                    {
+                      "TaxableAmount": [
+                        {
+                          "_": -0.01,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "TaxAmount": [
+                        {
+                          "_": 0,
+                          "currencyID": "MYR"
+                        }
+                      ],
+                      "Percent": [
+                        {
+                          "_": 6
+                        }
+                      ],
+                      "TaxCategory": [
+                        {
+                          "ID": [
+                            {
+                              "_": "06"
+                            }
+                          ],
+                          "TaxScheme": [
+                            {
+                              "ID": [
+                                {
+                                  "_": "OTH",
+                                  "schemeID": "UN/ECE 5153",
+                                  "schemeAgencyID": "6"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Item": [
+                {
+                  "CommodityClassification": [
+                    {
+                      "ItemClassificationCode": [
+                        {
+                          "_": "004",
+                          "listID": "CLASS"
+                        }
+                      ]
+                    }
+                  ],
+                  "Description": [
+                    {
+                      "_": "Receipts KL1-T2-0007 to KL1-T2-0007 (1), 2026-09-30, SR6"
+                    }
+                  ],
+                  "OriginCountry": [
+                    {
+                      "IdentificationCode": [
+                        {
+                          "_": "MYS"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Price": [
+                {
+                  "PriceAmount": [
+                    {
+                      "_": -0.01,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ],
+              "ItemPriceExtension": [
+                {
+                  "Amount": [
+                    {
+                      "_": -0.01,
+                      "currencyID": "MYR"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

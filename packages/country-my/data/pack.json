@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/country-pack.schema.json",
+  "country": "MY",
+  "name": "Malaysia",
+  "currency": { "code": "MYR", "symbol": "RM", "minorUnits": 2 },
+  "taxCodes": [
+    {
+      "code": "SR6",
+      "kind": "standard",
+      "rateBasisPoints": 600,
+      "name": "Sales and Service Tax 6%",
+      "names": { "ms": "Cukai Jualan dan Perkhidmatan 6%", "zh-Hans": "销售与服务税 6%" },
+      "description": "Food and drink served by a registered F&B outlet, including takeaway and packaging charges"
+    },
+    {
+      "code": "SR8",
+      "kind": "standard",
+      "rateBasisPoints": 800,
+      "name": "Sales and Service Tax 8%",
+      "names": { "ms": "Cukai Jualan dan Perkhidmatan 8%", "zh-Hans": "销售与服务税 8%" },
+      "description": "Alcohol, tobacco and vape, canned or bottled drinks sold as goods, entertainment, facility rental"
+    },
+    {
+      "code": "ZR",
+      "kind": "zero",
+      "rateBasisPoints": 0,
+      "name": "Zero-rated",
+      "names": { "ms": "Kadar sifar", "zh-Hans": "零税率" },
+      "description": "Zero-rated supplies"
+    },
+    {
+      "code": "EX",
+      "kind": "exempt",
+      "rateBasisPoints": 0,
+      "name": "Exempt",
+      "names": { "ms": "Dikecualikan", "zh-Hans": "免税" },
+      "description": "Exempt supplies"
+    },
+    {
+      "code": "NT",
+      "kind": "not_taxable",
+      "rateBasisPoints": 0,
+      "name": "Not taxable",
+      "names": { "ms": "Tidak dikenakan cukai", "zh-Hans": "不征税" },
+      "description": "Not taxable, or the outlet is not registered for SST"
+    }
+  ],
+  "unregisteredTaxCode": "NT",
+  "serviceCharge": {
+    "defaultRateBasisPoints": 1000,
+    "taxable": false,
+    "base": "before_tax",
+    "channels": ["dine_in"]
+  },
+  "cashRounding": { "increment": 5 },
+  "productDefaults": { "restaurant": { "taxCode": "SR6" }, "retail": { "taxCode": "NT" } },
+  "receipt": {
+    "requiredFields": [
+      "outletName",
+      "outletAddress",
+      "taxRegistrationNumber",
+      "receiptNumber",
+      "issuedAt",
+      "staffName",
+      "lineItems",
+      "taxSummary",
+      "serviceCharge",
+      "roundingAdjustment",
+      "total",
+      "tenders",
+      "change"
+    ],
+    "taxRegistrationLabel": "SST No."
+  }
+}

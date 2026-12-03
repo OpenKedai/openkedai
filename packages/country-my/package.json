@@ -1,0 +1,24 @@
+{
+  "name": "@openkedai/country-my",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Malaysia country pack: tax codes, rates, rounding rules and receipt fields as data, MyInvois codes, plus test vectors.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./pack.json": "./data/pack.json",
+    "./schema.json": "./schema/country-pack.schema.json",
+    "./vectors.json": "./fixtures/vectors.json",
+    "./myinvois.json": "./data/myinvois.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openkedai/core": "workspace:*"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

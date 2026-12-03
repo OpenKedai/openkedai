@@ -1,0 +1,80 @@
+import type { StaffKey } from "./en";
+
+/** Simplified Chinese messages for staff hours and sales by staff; keys match `enStaff`. */
+export const zhStaff: Record<StaffKey, string> = {
+  "login.clock": "上班或下班打卡",
+  "login.clockTitle": "输入 PIN 打卡上班或下班",
+  "login.signIn": "改为登录",
+  "login.clockedIn": "{name} 于 {time} 上班打卡。",
+  "login.clockedOut": "{name} 于 {time} 下班打卡。",
+
+  "register.clockIn": "上班打卡",
+  "register.clockedIn": "{time} 起上班",
+
+  "attendance.title": "工时",
+  "attendance.in": "{name}，你从 {time} 起已上班打卡。",
+  "attendance.out": "{name}，你还没有上班打卡。",
+  "attendance.clockIn": "上班打卡",
+  "attendance.clockOut": "下班打卡",
+  "attendance.required": "请先上班打卡，才能在此设备上销售。",
+  "attendance.previous": "前一天",
+  "attendance.next": "后一天",
+  "attendance.empty": "这一天没有人打卡。",
+  "attendance.duration": "{hours} 小时 {minutes} 分钟",
+  "attendance.status.open": "上班中",
+  "attendance.status.missing_out": "没有下班打卡",
+  "attendance.status.missing_in": "没有上班打卡",
+  "attendance.fix": "更正",
+  "attendance.time": "时间（时:分）",
+  "attendance.reason": "原因",
+  "attendance.save": "保存",
+  "attendance.badTime": "请输入时间，例如 17:30。",
+  "attendance.corrected": "{name} 更正：{reason}",
+  "attendance.fixHint":
+    "漏打的时间不会自动补上。请补上正确的时间，或删除错误的时间；更正会连同你的名字和原因一起保存。",
+
+  "settings.clockInRequired": "员工须先上班打卡才能在此设备上销售",
+  "settings.clockInRequiredHint":
+    "员工在 PIN 键盘或工时页面打卡上下班。工时和按员工的销售额在后台查看。",
+
+  "item.soldBy": "销售员",
+  "item.soldByLocked": "只有店主或经理可以更改别人添加的商品的销售员。",
+  "cart.soldBy": "销售员：{name}",
+
+  "office.nav.attendance": "员工工时",
+  "office.attendance.title": "员工工时",
+  "office.attendance.intro":
+    "POS 上的上下班打卡，按员工和日期列出。缺少的时间会标出，不会猜测：请在这里更正。",
+  "office.attendance.date": "日期",
+  "office.attendance.times": "时间",
+  "office.attendance.hours": "工时",
+  "office.attendance.total": "合计",
+  "office.attendance.open": "仍在上班",
+  "office.attendance.missingIn": "没有上班打卡",
+  "office.attendance.missingOut": "没有下班打卡",
+  "office.attendance.empty": "这段时间没有人打卡。",
+  "office.attendance.export": "下载工时（CSV）",
+  "office.attendance.fix": "更正",
+  "office.attendance.fixTitle": "更正 {name} 在 {date} 的工时",
+  "office.attendance.addIn": "上班",
+  "office.attendance.addOut": "下班",
+  "office.attendance.remove": "删除 {time}",
+  "office.attendance.time": "时间",
+  "office.attendance.reason": "原因",
+  "office.attendance.corrected": "已更正",
+  "office.attendance.removed": "已删除的打卡时间",
+  "office.attendance.removedBy": "{time}，由 {name} 删除：{reason}",
+  "office.attendance.newTime": "补上漏打的上班或下班时间",
+  "office.attendance.member": "员工",
+  "office.attendance.kind": "上班或下班",
+  "office.attendance.note": "工时按上班到下班的整分钟计算，计入该段工作开始的那一天。",
+
+  "office.reports.byStaff": "按员工的销售额",
+  "office.reports.staffNote":
+    "每项商品计入销售它的员工：即添加它的人，除非在 POS 上更改过。整单折扣按商品分摊；退款从被退商品的销售员中扣除。服务费不计入。",
+  "office.reports.staff": "员工",
+  "office.reports.refunded": "已退款",
+  "office.reports.staffSales": "销售额",
+  "office.reports.salesExTax": "不含 SST 的销售额",
+  "office.reports.export.staff": "按员工的销售额",
+};

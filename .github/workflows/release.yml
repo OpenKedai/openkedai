@@ -1,0 +1,228 @@
+name: Release
+
+# On a version tag (v0.9.0): build the server image for amd64 and arm64 on native runners,
+# check the resource budget, run the stress test and the compatibility test with the previous
+# release, then publish the multi-arch image to GitHub Container Registry (and Docker Hub when
+# configured) and a GitHub release with the installer's tarballs. By hand: the same build and
+# checks, without publishing. Which image tags a release gets, and whether its GitHub release is a
+# pre-release or the latest, comes from scripts/release-channel.ts (ADR 0023).
+#
+# Runners come from repository variables, so a different provider (e.g. Blacksmith) is a
+# settings change: LINUX_RUNNER (default ubuntu-24.04), ARM_RUNNER (default ubuntu-24.04-arm).
+# Docker Hub: set the DOCKERHUB_IMAGE variable (e.g. openkedai/openkedai) and the
+# DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      stress_minutes:
+        description: Stress test length in minutes (the full run is 30)
+        default: "6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PUBLISH: ${{ startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  image:
+    name: Image (${{ matrix.arch }})
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && (vars.ARM_RUNNER || 'ubuntu-24.04-arm') || (vars.LINUX_RUNNER || 'ubuntu-24.04') }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Version and image names
+        id: meta
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then version="${GITHUB_REF_NAME#v}"; else version="0.0.0-dev.${GITHUB_SHA::7}"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          images="ghcr.io/${GITHUB_REPOSITORY,,}"
+          if [[ -n "${{ vars.DOCKERHUB_IMAGE }}" ]]; then images="$images,docker.io/${{ vars.DOCKERHUB_IMAGE }}"; fi
+          echo "images=$images" >> "$GITHUB_OUTPUT"
+          echo "nodearch=$([[ "${{ matrix.arch }}" == arm64 ]] && echo arm64 || echo x64)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          build-args: VERSION=${{ steps.meta.outputs.version }}
+          tags: openkedai:ci
+          load: true
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Resource budget
+        run: pnpm budget --image openkedai:ci --json budget-${{ matrix.arch }}.json
+      - name: Installer tarball
+        run: |
+          id="$(docker create openkedai:ci)"
+          docker cp "$id:/app" openkedai
+          docker rm "$id"
+          tar -czf "openkedai-server-linux-${{ steps.meta.outputs.nodearch }}.tar.gz" openkedai
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.arch }}
+          path: |
+            openkedai-server-linux-*.tar.gz
+            budget-*.json
+      - name: Log in to GitHub Container Registry
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log in to Docker Hub
+        if: env.PUBLISH == 'true' && vars.DOCKERHUB_IMAGE != ''
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Push by digest
+        if: env.PUBLISH == 'true'
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          build-args: VERSION=${{ steps.meta.outputs.version }}
+          outputs: type=image,"name=${{ steps.meta.outputs.images }}",push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.arch }}
+      - name: Save the digest
+        if: env.PUBLISH == 'true'
+        run: |
+          mkdir -p digests
+          touch "digests/${DIGEST#sha256:}"
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+      - uses: actions/upload-artifact@v4
+        if: env.PUBLISH == 'true'
+        with:
+          name: digest-${{ matrix.arch }}
+          path: digests/*
+
+  stress:
+    name: Stress test
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @openkedai/server build
+      - run: pnpm stress --minutes "${{ inputs.stress_minutes || '6' }}"
+
+  # The previous release's devices with this hub, and this release's devices with the previous
+  # hub (ADR 0036). Passes with "skipped" while no release at or above the floor exists.
+  compat:
+    name: Compatibility with the previous release
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the v* tags and their commits, to check out the previous release
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm compat
+
+  publish:
+    name: Publish
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [image, stress, compat]
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # every v* tag: whether a final release exists decides the channel
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          # The script uses Node built-ins only: install nothing, and don't let setup-node look
+          # for pnpm (named in package.json's packageManager) to set up its cache.
+          package-manager-cache: false
+      - name: Release channel
+        id: channel
+        run: node scripts/release-channel.ts "$GITHUB_REF_NAME"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          path: digests
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log in to Docker Hub
+        if: vars.DOCKERHUB_IMAGE != ''
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Multi-arch tags
+        working-directory: digests
+        run: |
+          version="${{ steps.channel.outputs.version }}"
+          images="ghcr.io/${GITHUB_REPOSITORY,,}"
+          if [[ -n "${{ vars.DOCKERHUB_IMAGE }}" ]]; then images="$images docker.io/${{ vars.DOCKERHUB_IMAGE }}"; fi
+          for image in $images; do
+            # scripts/release-channel.ts: a final release also gets its minor tag and :latest; a
+            # pre-release gets :latest only while no final release exists.
+            tags=()
+            for tag in ${{ steps.channel.outputs.image_tags }}; do tags+=(-t "$image:$tag"); done
+            docker buildx imagetools create "${tags[@]}" $(printf "$image@sha256:%s " *)
+            docker buildx imagetools inspect "$image:$version"
+          done
+      - name: GitHub release with the installer's tarballs
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NOTICE: ${{ steps.channel.outputs.notice }}
+        run: |
+          sha256sum openkedai-server-linux-*.tar.gz > SHA256SUMS
+          flags=()
+          if [[ "${{ steps.channel.outputs.prerelease }}" == true ]]; then flags+=(--prerelease); fi
+          # A pre-release published while no final release exists: a normal release made the
+          # latest, whose notes open with the notice (the generated notes follow it).
+          if [[ -n "$NOTICE" ]]; then flags+=(--latest --notes "$NOTICE"); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes "${flags[@]}" \
+            openkedai-server-linux-*.tar.gz SHA256SUMS budget-*.json

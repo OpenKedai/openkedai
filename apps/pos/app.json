@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "OpenKedai",
+    "slug": "openkedai",
+    "version": "0.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.openkedai.pos",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "OpenKedai finds and connects to your shop's hub and to receipt and kitchen printers on your shop's network.",
+        "NSBonjourServices": ["_openkedai._tcp"],
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.openkedai.pos",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF8EB",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF8EB",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 88,
+          "dark": {
+            "backgroundColor": "#1C130D",
+            "image": "./assets/splash-icon-dark.png"
+          },
+          "ios": {
+            "image": "./assets/splash-logo.png",
+            "imageWidth": 260,
+            "dark": {
+              "backgroundColor": "#1C130D",
+              "image": "./assets/splash-logo-dark.png"
+            }
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "OpenKedai uses the camera to scan the QR code that pairs this device with your shop's hub, and product barcodes at the register.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "./release-signing.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "scheme": "openkedai",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

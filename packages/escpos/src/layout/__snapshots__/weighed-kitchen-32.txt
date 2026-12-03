@@ -1,0 +1,8 @@
+[INIT][FS .][BOLD][SIZE 2x2]Meja 4
+[/SIZE][/BOLD]Pesanan AB12  02/12/2026 19:05
+Mei Ling
+================================
+[BOLD][SIZE 1x2]0.850 kg Ikan siakap stim limau
+[/SIZE][/BOLD]  - Pedas
+[BOLD][SIZE 1x2]2 x Teh tarik
+[/SIZE][/BOLD][ALIGN left][FEED 4]

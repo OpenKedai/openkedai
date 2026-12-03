@@ -1,0 +1,15 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x2]Pasar Mini
+Aminah
+[/SIZE][/BOLD]12 Jalan Bunga Raya, Kuala
+Lumpur
+[ALIGN left]--------------------------------
+[IMAGE 384x24][IMAGE 384x24]--------------------------------
+Udang harimau segar (Tiger  4.46
+[IMAGE 384x24]  0.346 kg x RM12.90/kg
+Ayam                        2.50
+  0.250 kg x RM9.98/kg
+2 x Roti                   13.00
+--------------------------------
+[IMAGE 384x24][BOLD][SIZE 1x2][IMAGE 384x48][/SIZE][/BOLD][IMAGE 384x24][IMAGE 384x24][IMAGE 384x24]--------------------------------
+[IMAGE 384x24][IMAGE 384x24]--------------------------------
+[ALIGN center][IMAGE 384x24][ALIGN left][FEED 4]

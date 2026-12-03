@@ -1,0 +1,22 @@
+{
+  "name": "@openkedai/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repository scripts: packaging, the resource budget, the stress test, a virtual printer.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openkedai/api-client": "workspace:*",
+    "@openkedai/core": "workspace:*",
+    "@openkedai/country-my": "workspace:*",
+    "@openkedai/db": "workspace:*",
+    "@openkedai/escpos": "workspace:*",
+    "@openkedai/events": "workspace:*",
+    "@openkedai/i18n": "workspace:*",
+    "@openkedai/printer": "workspace:*",
+    "@openkedai/sync": "workspace:*"
+  }
+}

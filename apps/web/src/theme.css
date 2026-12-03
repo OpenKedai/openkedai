@@ -1,0 +1,286 @@
+/*
+ * The four pages' colour tokens. Light by default;
+ * dark when the device asks for it and nobody chose Light here (data-theme="light"), or when
+ * someone chose Dark (data-theme="dark", set by public/theme.js before the first frame). Printing
+ * is always light: the dark values apply on screens only.
+ *
+ * The two dark blocks must stay the same (src/theme.test.ts checks it, and every pair's contrast).
+ * The values follow the website's and the docs site's "Kopi amber" tokens; the light reds, ambers
+ * and blues are Tailwind's own (oklch), as the pages used before the tokens.
+ */
+
+:root {
+  color-scheme: light;
+  /* Surfaces: page, then cards, then what floats over them. Dark steps up with each layer. */
+  --ok-surface: #fff8eb; /* the page */
+  --ok-raised: #ffffff; /* cards, tables' boxes, fields, secondary buttons */
+  --ok-overlay: #ffffff; /* dialogs, sheets, menus, the save bar */
+  --ok-subtle: #fffcf7; /* the sidebar, quiet panels inside a card */
+  --ok-sunken: #fff8eb; /* chips, code and disabled fields inside a card */
+  --ok-hover: #fffcf7; /* a row or button under the pointer */
+  --ok-hover-strong: #fff8eb; /* the same on a dialog or menu */
+  --ok-fill: #fff8eb; /* a pill or round button's resting fill (guest page) */
+  --ok-selected: #ffffff; /* the chosen segment of a segmented control */
+  --ok-chip: #eadbc4; /* neutral chips, the chosen toggle; /60 and /70 for ghost hovers */
+  --ok-scrim: #2b1a10; /* behind a dialog, always with an opacity (/40) */
+  /* Lines. */
+  --ok-border: #eadbc4; /* card edges, dividers, table rules */
+  --ok-border-soft: #fff8eb; /* dividers between rows */
+  --ok-control: #d9c4a6; /* the edge of a field or a secondary button */
+  /* Text, strongest first. */
+  --ok-ink: #2b1a10; /* body text and headings */
+  --ok-label: #3d2b1f; /* form labels */
+  --ok-ink-soft: #533f31; /* secondary text that still reads as text */
+  --ok-muted: #6b5444; /* hints, captions */
+  --ok-quiet: #7d6553; /* table headings, small print (not on chip) */
+  --ok-faint: #a8927c; /* disabled and decorative only, never text that must be read */
+  /* The brand's amber. */
+  --ok-primary: #b45309; /* main buttons, links, the mark */
+  --ok-primary-strong: #92400e; /* hover and pressed, text on primary-soft and primary-tint */
+  --ok-on-primary: #ffffff; /* text on primary */
+  --ok-focus: #d97706; /* focus rings, a focused field's edge */
+  --ok-primary-soft: #fffbeb; /* information notices */
+  --ok-primary-tint: #fef3c7; /* the current page in the menu, highlights */
+  /* Signals: the same meaning in both themes. */
+  --ok-danger: oklch(50.5% 0.213 27.518); /* errors, Delete */
+  --ok-danger-ink: oklch(44.4% 0.177 26.899); /* text on danger-soft */
+  --ok-danger-deep: oklch(39.6% 0.141 25.723); /* text on danger-tint */
+  --ok-danger-soft: oklch(97.1% 0.013 17.38); /* error notices, a danger button's hover */
+  --ok-danger-tint: oklch(93.6% 0.032 17.717); /* rejected and expired chips */
+  --ok-danger-line: oklch(88.5% 0.062 18.334); /* an error notice's edge */
+  --ok-danger-edge: oklch(80.8% 0.114 19.571); /* a danger button's edge */
+  --ok-danger-solid: oklch(57.7% 0.245 27.325); /* a late ticket, offline */
+  --ok-on-danger: #ffffff; /* text on danger-solid */
+  --ok-success: #2f7d4f; /* Saved, paid, discounts */
+  --ok-success-ink: #255f3d; /* text on success-soft */
+  --ok-success-deep: #173d27; /* text on success-tint */
+  --ok-success-soft: #eef7f1; /* success notices */
+  --ok-success-tint: #dcefe3; /* accepted chips */
+  --ok-success-line: #bfe0cb; /* a success notice's edge */
+  --ok-success-solid: #2f7d4f; /* Bump, live, the thank-you tick */
+  --ok-success-solid-strong: #255f3d; /* its hover */
+  --ok-on-success: #ffffff; /* text on success-solid */
+  --ok-warn: oklch(47.3% 0.137 46.201); /* a warning in text */
+  --ok-warn-deep: oklch(41.4% 0.112 45.904); /* text on warn-tint */
+  --ok-warn-tint: oklch(96.2% 0.059 95.617); /* waiting and paused notes */
+  --ok-warn-solid: oklch(82.8% 0.189 84.429); /* a ticket waiting too long */
+  --ok-on-warn: #1c130d; /* text on warn-solid */
+  --ok-info-deep: oklch(39.1% 0.09 240.876); /* text on info-tint */
+  --ok-info-tint: oklch(95.1% 0.026 236.824); /* a ticket moved from another table */
+  /* The customer display's dark band (totals, change): dark coffee in light, a lifted panel in dark. */
+  --ok-deep: #2b1a10; /* the band */
+  --ok-deep-line: #533f31; /* a rule inside it */
+  --ok-on-deep: #fffcf7; /* text on it */
+  --ok-on-deep-muted: #eadbc4; /* its labels */
+  --ok-on-deep-faint: #d9c4a6; /* its small print */
+  --ok-on-deep-accent: #fef3c7; /* the total */
+  --ok-on-deep-success: #bfe0cb; /* a discount */
+  /* Inverse: a small chosen chip or a strong button, dark on light and light on dark. */
+  --ok-inverse: #2b1a10; /* the chosen category or language */
+  --ok-inverse-hover: #3d2b1f; /* its hover */
+  --ok-on-inverse: #fffcf7; /* text on it */
+  /* Paper stays light in both themes: QR codes need their light quiet zone to scan. */
+  --ok-paper: #ffffff; /* behind a QR code */
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ok-surface: #1c130d;
+    --ok-raised: #2a1d14;
+    --ok-overlay: #34261b;
+    --ok-subtle: #231811;
+    --ok-sunken: #1f150e;
+    --ok-hover: #3a2a1e;
+    --ok-hover-strong: #433122;
+    --ok-fill: #433122;
+    --ok-selected: #4a3626;
+    --ok-chip: #3d2b1f;
+    --ok-scrim: #000000;
+    --ok-border: #3d2b1f;
+    --ok-border-soft: #33241a;
+    --ok-control: #8a7461;
+    --ok-ink: #f5ebdd;
+    --ok-label: #ebdecb;
+    --ok-ink-soft: #dccbb6;
+    --ok-muted: #c4b09b;
+    --ok-quiet: #b3a08b;
+    --ok-faint: #85705e;
+    --ok-primary: #f59e0b;
+    --ok-primary-strong: #fbbf24;
+    --ok-on-primary: #1c130d;
+    --ok-focus: #f59e0b;
+    --ok-primary-soft: #352210;
+    --ok-primary-tint: #4a2e10;
+    --ok-danger: #f87f7f;
+    --ok-danger-ink: #fca5a5;
+    --ok-danger-deep: #fecaca;
+    --ok-danger-soft: #3a1614;
+    --ok-danger-tint: #4a1c19;
+    --ok-danger-line: #6e2420;
+    --ok-danger-edge: #d4544b;
+    --ok-danger-solid: #b91c1c;
+    --ok-on-danger: #ffffff;
+    --ok-success: #4ade80;
+    --ok-success-ink: #86efac;
+    --ok-success-deep: #bbf7d0;
+    --ok-success-soft: #13281a;
+    --ok-success-tint: #1a3a25;
+    --ok-success-line: #245a3a;
+    --ok-success-solid: #2f7d4f;
+    --ok-success-solid-strong: #255f3d;
+    --ok-on-success: #ffffff;
+    --ok-warn: #fbbf24;
+    --ok-warn-deep: #fde68a;
+    --ok-warn-tint: #45300d;
+    --ok-warn-solid: #f59e0b;
+    --ok-on-warn: #1c130d;
+    --ok-info-deep: #bae6fd;
+    --ok-info-tint: #0f3a52;
+    --ok-deep: #34261b;
+    --ok-deep-line: #4d3a2b;
+    --ok-on-deep: #f5ebdd;
+    --ok-on-deep-muted: #dccbb6;
+    --ok-on-deep-faint: #b8a48f;
+    --ok-on-deep-accent: #fde68a;
+    --ok-on-deep-success: #86efac;
+    --ok-inverse: #f5ebdd;
+    --ok-inverse-hover: #e3d3bd;
+    --ok-on-inverse: #1c130d;
+    --ok-paper: #ffffff;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ok-surface: #1c130d;
+    --ok-raised: #2a1d14;
+    --ok-overlay: #34261b;
+    --ok-subtle: #231811;
+    --ok-sunken: #1f150e;
+    --ok-hover: #3a2a1e;
+    --ok-hover-strong: #433122;
+    --ok-fill: #433122;
+    --ok-selected: #4a3626;
+    --ok-chip: #3d2b1f;
+    --ok-scrim: #000000;
+    --ok-border: #3d2b1f;
+    --ok-border-soft: #33241a;
+    --ok-control: #8a7461;
+    --ok-ink: #f5ebdd;
+    --ok-label: #ebdecb;
+    --ok-ink-soft: #dccbb6;
+    --ok-muted: #c4b09b;
+    --ok-quiet: #b3a08b;
+    --ok-faint: #85705e;
+    --ok-primary: #f59e0b;
+    --ok-primary-strong: #fbbf24;
+    --ok-on-primary: #1c130d;
+    --ok-focus: #f59e0b;
+    --ok-primary-soft: #352210;
+    --ok-primary-tint: #4a2e10;
+    --ok-danger: #f87f7f;
+    --ok-danger-ink: #fca5a5;
+    --ok-danger-deep: #fecaca;
+    --ok-danger-soft: #3a1614;
+    --ok-danger-tint: #4a1c19;
+    --ok-danger-line: #6e2420;
+    --ok-danger-edge: #d4544b;
+    --ok-danger-solid: #b91c1c;
+    --ok-on-danger: #ffffff;
+    --ok-success: #4ade80;
+    --ok-success-ink: #86efac;
+    --ok-success-deep: #bbf7d0;
+    --ok-success-soft: #13281a;
+    --ok-success-tint: #1a3a25;
+    --ok-success-line: #245a3a;
+    --ok-success-solid: #2f7d4f;
+    --ok-success-solid-strong: #255f3d;
+    --ok-on-success: #ffffff;
+    --ok-warn: #fbbf24;
+    --ok-warn-deep: #fde68a;
+    --ok-warn-tint: #45300d;
+    --ok-warn-solid: #f59e0b;
+    --ok-on-warn: #1c130d;
+    --ok-info-deep: #bae6fd;
+    --ok-info-tint: #0f3a52;
+    --ok-deep: #34261b;
+    --ok-deep-line: #4d3a2b;
+    --ok-on-deep: #f5ebdd;
+    --ok-on-deep-muted: #dccbb6;
+    --ok-on-deep-faint: #b8a48f;
+    --ok-on-deep-accent: #fde68a;
+    --ok-on-deep-success: #86efac;
+    --ok-inverse: #f5ebdd;
+    --ok-inverse-hover: #e3d3bd;
+    --ok-on-inverse: #1c130d;
+    --ok-paper: #ffffff;
+  }
+}
+
+/* Tailwind classes for each token: bg-raised, text-muted, border-control, ring-focus, … */
+@theme inline {
+  --color-surface: var(--ok-surface);
+  --color-raised: var(--ok-raised);
+  --color-overlay: var(--ok-overlay);
+  --color-subtle: var(--ok-subtle);
+  --color-sunken: var(--ok-sunken);
+  --color-hover: var(--ok-hover);
+  --color-hover-strong: var(--ok-hover-strong);
+  --color-fill: var(--ok-fill);
+  --color-selected: var(--ok-selected);
+  --color-chip: var(--ok-chip);
+  --color-scrim: var(--ok-scrim);
+  --color-border: var(--ok-border);
+  --color-border-soft: var(--ok-border-soft);
+  --color-control: var(--ok-control);
+  --color-ink: var(--ok-ink);
+  --color-label: var(--ok-label);
+  --color-ink-soft: var(--ok-ink-soft);
+  --color-muted: var(--ok-muted);
+  --color-quiet: var(--ok-quiet);
+  --color-faint: var(--ok-faint);
+  --color-primary: var(--ok-primary);
+  --color-primary-strong: var(--ok-primary-strong);
+  --color-on-primary: var(--ok-on-primary);
+  --color-focus: var(--ok-focus);
+  --color-primary-soft: var(--ok-primary-soft);
+  --color-primary-tint: var(--ok-primary-tint);
+  --color-danger: var(--ok-danger);
+  --color-danger-ink: var(--ok-danger-ink);
+  --color-danger-deep: var(--ok-danger-deep);
+  --color-danger-soft: var(--ok-danger-soft);
+  --color-danger-tint: var(--ok-danger-tint);
+  --color-danger-line: var(--ok-danger-line);
+  --color-danger-edge: var(--ok-danger-edge);
+  --color-danger-solid: var(--ok-danger-solid);
+  --color-on-danger: var(--ok-on-danger);
+  --color-success: var(--ok-success);
+  --color-success-ink: var(--ok-success-ink);
+  --color-success-deep: var(--ok-success-deep);
+  --color-success-soft: var(--ok-success-soft);
+  --color-success-tint: var(--ok-success-tint);
+  --color-success-line: var(--ok-success-line);
+  --color-success-solid: var(--ok-success-solid);
+  --color-success-solid-strong: var(--ok-success-solid-strong);
+  --color-on-success: var(--ok-on-success);
+  --color-warn: var(--ok-warn);
+  --color-warn-deep: var(--ok-warn-deep);
+  --color-warn-tint: var(--ok-warn-tint);
+  --color-warn-solid: var(--ok-warn-solid);
+  --color-on-warn: var(--ok-on-warn);
+  --color-info-deep: var(--ok-info-deep);
+  --color-info-tint: var(--ok-info-tint);
+  --color-deep: var(--ok-deep);
+  --color-deep-line: var(--ok-deep-line);
+  --color-on-deep: var(--ok-on-deep);
+  --color-on-deep-muted: var(--ok-on-deep-muted);
+  --color-on-deep-faint: var(--ok-on-deep-faint);
+  --color-on-deep-accent: var(--ok-on-deep-accent);
+  --color-on-deep-success: var(--ok-on-deep-success);
+  --color-inverse: var(--ok-inverse);
+  --color-inverse-hover: var(--ok-inverse-hover);
+  --color-on-inverse: var(--ok-on-inverse);
+  --color-paper: var(--ok-paper);
+}

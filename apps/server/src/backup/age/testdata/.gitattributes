@@ -1,0 +1,2 @@
+# Byte-exact test vectors: never convert line endings.
+* -text

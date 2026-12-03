@@ -1,0 +1,24 @@
+{
+  "name": "@openkedai/sync",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Outbox, batching and device pairing protocol shared by the POS app and the server.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./version": "./src/version.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@openkedai/core": "workspace:*",
+    "@openkedai/i18n": "workspace:*",
+    "@openkedai/db": "workspace:*",
+    "@openkedai/events": "workspace:*",
+    "fflate": "0.8.2",
+    "zod": "4.6.7"
+  }
+}

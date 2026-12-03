@@ -1,0 +1,36 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x2]Z-REPORT
+[/SIZE][/BOLD][ALIGN left][ALIGN center]Kedai Kopi Aminah
+[ALIGN left]Device Counter (T1)                    Shift #12
+------------------------------------------------
+Opened                  27/10/2026 08:00  Aminah
+Closed                  27/10/2026 22:05  Aminah
+------------------------------------------------
+[BOLD]SALES
+[/BOLD]Orders                                         3
+Gross sales                                48.60
+Discounts (2)                              -4.25
+Net sales                                  44.35
+Service charge                              3.31
+SR6 6% on 42.10                             2.53
+SR8 8% on 2.25                              0.18
+[BOLD]Total sales                              RM50.37
+[/BOLD]Rounding adj.                               0.02
+------------------------------------------------
+[BOLD]PAYMENTS
+[/BOLD]Cash (2)                                   28.70
+Card (1)                                   11.97
+DuitNow QR (1)                              9.72
+[BOLD]Total collected                          RM50.39
+[/BOLD]------------------------------------------------
+Voided items (1)                            4.50
+------------------------------------------------
+[BOLD]CASH DRAWER
+[/BOLD]Opening float                             200.00
+Cash sales                                 28.70
+Cash in                                    50.00
+Cash out                                  -12.50
+[BOLD]Expected cash                             266.20
+[/BOLD]Counted cash                              266.00
+[BOLD]Over (+) / short (-)                       -0.20
+[/BOLD][FEED 2]Counted by: ____________________________________
+[ALIGN left][FEED 4][CUT partial]

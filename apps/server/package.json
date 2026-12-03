@@ -1,0 +1,36 @@
+{
+  "name": "@openkedai/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenKedai hub and self-hosted server: API, WebSocket and back office on one port.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/main.js --external:better-sqlite3 --sourcemap --metafile=dist/meta.json --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.3.4",
+    "@openkedai/core": "workspace:*",
+    "@openkedai/country-my": "workspace:*",
+    "@openkedai/db": "workspace:*",
+    "@openkedai/events": "workspace:*",
+    "@openkedai/i18n": "workspace:*",
+    "@openkedai/myinvois": "workspace:*",
+    "@openkedai/plugin-sdk": "workspace:*",
+    "@openkedai/sync": "workspace:*",
+    "better-sqlite3": "13.0.3",
+    "bonjour-service": "1.3.0",
+    "drizzle-orm": "0.45.4",
+    "fastify": "^5.12.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@openkedai/api-client": "workspace:*",
+    "@types/better-sqlite3": "9.6.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
+  }
+}

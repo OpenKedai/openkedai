@@ -1,0 +1,1 @@
+ALTER TABLE `kitchen_stations` ADD `clear_when_paid` integer DEFAULT false NOT NULL;

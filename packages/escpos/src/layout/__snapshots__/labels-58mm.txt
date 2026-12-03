@@ -1,0 +1,18 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x1]Beras Wangi Cap
+Rambutan 5kg
+[SIZE 2x2]RM26.90
+[/SIZE][/BOLD]
+[IMAGE 384x80]0400100000014
+BRS-5
+--------------------------------
+[FEED 2][BOLD][SIZE 2x1][IMAGE 384x24]candy
+[SIZE 2x2]RM12.90 / kg
+[/SIZE][/BOLD]Incl. SST
+--------------------------------
+[FEED 2][BOLD][SIZE 2x1]Kopi O kampung
+[SIZE 2x2]RM8.50
+[/SIZE][/BOLD]Incl. SST
+
+[IMAGE 384x80]KOPI-O-250
+--------------------------------
+[FEED 2][ALIGN left]

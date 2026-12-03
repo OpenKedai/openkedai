@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Android 11+ package visibility: lets the app find Sunmi's built-in print service. -->
+  <queries>
+    <package android:name="woyou.aidlservice.jiuiv5" />
+  </queries>
+</manifest>

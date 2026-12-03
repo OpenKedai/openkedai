@@ -1,0 +1,17 @@
+{
+  "name": "@openkedai/example-plugin-daily-tally",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example OpenKedai server plugin: counts closed orders per day, adds a feedback QR to receipts.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@openkedai/plugin-sdk": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

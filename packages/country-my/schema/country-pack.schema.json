@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKedai/openkedai/packages/country-my/schema/country-pack.schema.json",
+  "title": "OpenKedai country pack",
+  "description": "Country rules as data: currency, tax codes and rates, service charge, cash rounding and receipt fields. Rates are integer basis points (600 = 6%); amounts are integer minor units.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "country",
+    "name",
+    "currency",
+    "taxCodes",
+    "unregisteredTaxCode",
+    "serviceCharge",
+    "cashRounding",
+    "productDefaults",
+    "receipt"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "currency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "symbol", "minorUnits"],
+      "properties": {
+        "code": { "description": "ISO 4217 code", "type": "string", "pattern": "^[A-Z]{3}$" },
+        "symbol": { "type": "string", "minLength": 1 },
+        "minorUnits": { "type": "integer", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "taxCodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/taxCode" }
+    },
+    "unregisteredTaxCode": {
+      "description": "Tax code used for every item when the outlet is not registered for tax",
+      "type": "string",
+      "minLength": 1
+    },
+    "serviceCharge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultRateBasisPoints", "taxable", "base", "channels"],
+      "properties": {
+        "defaultRateBasisPoints": { "$ref": "#/$defs/basisPoints" },
+        "taxable": {
+          "description": "Whether service charge is itself taxed. Only false is supported so far.",
+          "const": false
+        },
+        "base": {
+          "description": "Default for what service charge is calculated on: the price before tax or after tax. Outlets can override it.",
+          "enum": ["before_tax", "after_tax"]
+        },
+        "channels": {
+          "description": "Sales channels service charge applies to by default",
+          "type": "array",
+          "items": { "$ref": "#/$defs/channel" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "cashRounding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["increment"],
+      "properties": {
+        "increment": {
+          "description": "Cash amounts are rounded to the nearest multiple of this many minor units (half up). 1 means no rounding.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "productDefaults": {
+      "description": "What a new product starts with, by the outlet's kind of register (ADR 0038). Each taxCode must be one of taxCodes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["restaurant", "retail"],
+      "properties": {
+        "restaurant": { "$ref": "#/$defs/productDefault" },
+        "retail": { "$ref": "#/$defs/productDefault" }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredFields", "taxRegistrationLabel"],
+      "properties": {
+        "requiredFields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "taxRegistrationLabel": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "basisPoints": {
+      "description": "A rate in basis points: 100 = 1%",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "channel": { "enum": ["dine_in", "takeaway", "delivery", "retail"] },
+    "productDefault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taxCode"],
+      "properties": { "taxCode": { "type": "string", "pattern": "^[A-Z0-9_]{1,16}$" } }
+    },
+    "taxCode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "kind", "rateBasisPoints", "name"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_]{1,16}$" },
+        "kind": { "enum": ["standard", "zero", "exempt", "not_taxable"] },
+        "rateBasisPoints": { "$ref": "#/$defs/basisPoints" },
+        "name": {
+          "description": "The name in the pack's own language (English for Malaysia), and the fallback",
+          "type": "string",
+          "minLength": 1
+        },
+        "names": {
+          "description": "The name in other languages, keyed by language tag (ms, zh-Hans), for screens",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "description": { "type": "string" }
+      },
+      "if": { "properties": { "kind": { "const": "standard" } } },
+      "then": { "properties": { "rateBasisPoints": { "minimum": 1 } } },
+      "else": { "properties": { "rateBasisPoints": { "const": 0 } } }
+    }
+  }
+}

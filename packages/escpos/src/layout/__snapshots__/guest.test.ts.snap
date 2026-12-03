@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a table's QR slip (ADR 0028) > prints the table, the code and what to do 1`] = `
+"[INIT][FS .][ALIGN center][BOLD]Kedai Kopi Aminah
+[SIZE 2x2]Table Patio 12
+[/SIZE]
+Scan to order
+[/BOLD][IMAGE 576x128][IMAGE 576x118]Choose on your phone and send. Staff confirm it.
+Pay at the counter.
+
+This code is for your party only.
+28/10/2026 19:05
+[ALIGN left][FEED 4][CUT partial]"
+`;

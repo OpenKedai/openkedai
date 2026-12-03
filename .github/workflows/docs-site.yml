@@ -1,0 +1,46 @@
+name: Docs site
+
+# Rebuilds docs.openkedai.com when the public docs change on main (ADR 0024). The site is the
+# OpenKedai/docs repo on Cloudflare Pages; its build runs scripts/docs-export.ts on a clone of
+# this repo. This job checks the export first, then calls the Pages deploy hook kept in the
+# DOCS_DEPLOY_HOOK secret, and skips that call while the secret isn't set.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "!docs/internal/**"
+      - "scripts/docs-*.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Check the docs, rebuild the site
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          # The export uses Node built-ins only: install nothing, and don't let setup-node
+          # look for pnpm (named in package.json's packageManager) to set up its cache.
+          package-manager-cache: false
+      - name: Export the docs (fails on a broken link or an unlisted page)
+        run: node scripts/docs-export.ts "$RUNNER_TEMP/docs-export"
+      - name: Call the Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.DOCS_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "DOCS_DEPLOY_HOOK isn't set, so the site isn't rebuilt."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null

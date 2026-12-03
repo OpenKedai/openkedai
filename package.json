@@ -1,0 +1,36 @@
+{
+  "name": "openkedai",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline-first, self-hostable point of sale for Malaysian cafés, restaurants, kiosks and small retail",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --parallel typecheck",
+    "typecheck:fast": "node scripts/typecheck-fast.ts",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "build": "pnpm -r build",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "check:full": "pnpm check && pnpm --filter @openkedai/pos bundle",
+    "budget": "tsx scripts/budget.ts",
+    "stress": "tsx scripts/stress.ts",
+    "compat": "tsx scripts/compat.ts",
+    "docs-shots": "tsx scripts/docs-shots.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.3",
+    "@types/node": "^22.20.5",
+    "@vitest/coverage-v8": "5.0.5",
+    "tsrs": "0.20.0-ts7.1.0-beta",
+    "typescript": "~7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

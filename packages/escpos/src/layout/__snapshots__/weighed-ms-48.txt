@@ -1,0 +1,22 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x2]Pasar Mini Aminah
+[/SIZE][/BOLD]12 Jalan Bunga Raya, Kuala Lumpur
+[ALIGN left]------------------------------------------------
+Resit K1-T1-0003                02/12/2026 10:15
+Dilayan oleh Aminah
+------------------------------------------------
+[IMAGE 576x24]  0.346 kg x RM12.90/kg
+Ayam                                        2.50
+  0.250 kg x RM9.98/kg
+2 x Roti                                   13.00
+------------------------------------------------
+Jumlah kecil                               19.96
+[BOLD][SIZE 1x2]Jumlah                                   RM19.96
+[/SIZE][/BOLD]Pembundaran                                -0.01
+Tunai                                      20.00
+Baki                                        0.05
+------------------------------------------------
+Ringkasan SST
+NT 0% atas 19.96                            0.00
+------------------------------------------------
+[ALIGN center]Terima kasih!
+[ALIGN left][FEED 4][CUT partial]

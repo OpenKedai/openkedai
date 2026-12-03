@@ -1,0 +1,50 @@
+name: CLA
+
+# Asks the authors of a pull request to accept the contributor licence agreement (CLA.md,
+# ADR 0037) by posting a comment, and records who accepted in signatures/version1/cla.json on the
+# cla-signatures branch. It runs only once the repository is public: until then, only the
+# maintainer contributes. The action never checks out or runs the pull request's code, which is
+# what makes pull_request_target safe here.
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, closed, synchronize]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    name: Contributor licence agreement
+    if: >-
+      !github.event.repository.private &&
+      (github.event_name == 'pull_request_target' ||
+      github.event.comment.body == 'recheck' ||
+      github.event.comment.body == 'I have read the OpenKedai CLA and I accept it')
+    # GitHub's runner on purpose: a public repo must never start a job on a self-hosted runner from a stranger's pull request.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # v2.6.1
+      - uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-document: https://github.com/OpenKedai/openkedai/blob/main/CLA.md
+          path-to-signatures: signatures/version1/cla.json
+          branch: cla-signatures
+          allowlist: KaiHongTan,dependabot[bot],renovate[bot]
+          custom-pr-sign-comment: I have read the OpenKedai CLA and I accept it
+          custom-notsigned-prcomment: >-
+            Thanks for your pull request. Before we can merge it, each author needs to accept
+            the [OpenKedai contributor licence agreement](https://github.com/OpenKedai/openkedai/blob/main/CLA.md):
+            you keep your copyright, and the project promises to keep OpenKedai available under
+            the AGPL-3.0. To accept, post a comment with exactly the line below. If you
+            contribute for an employer, see the
+            [entity agreement](https://github.com/OpenKedai/openkedai/blob/main/CLA-entity.md).
+          custom-allsigned-prcomment: Every author has accepted the CLA. Thank you.
+          lock-pullrequest-aftermerge: false

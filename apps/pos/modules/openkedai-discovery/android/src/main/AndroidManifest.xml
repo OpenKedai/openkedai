@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- NsdManager browses through the system's mDNS service; it needs no other permission. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

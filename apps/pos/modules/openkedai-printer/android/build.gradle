@@ -1,0 +1,22 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'org.openkedai.printer'
+version = '0.0.0'
+
+android {
+  namespace "org.openkedai.printer"
+  defaultConfig {
+    versionCode 1
+    versionName "0.0.0"
+  }
+}
+
+dependencies {
+  // Sunmi built-in printers. Both Apache-2.0 (per their POMs), binary only, on Maven Central:
+  // the classic print service SDK, and PrinterX for newer devices (e.g. P-series).
+  implementation 'com.sunmi:printerlibrary:1.0.24'
+  implementation 'com.sunmi:printerx:1.0.20'
+}

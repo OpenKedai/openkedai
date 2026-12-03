@@ -1,0 +1,1 @@
+ALTER TABLE `parties` ADD `other_order_ids` text DEFAULT '[]' NOT NULL;

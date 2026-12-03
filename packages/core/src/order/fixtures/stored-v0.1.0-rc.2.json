@@ -1,0 +1,4334 @@
+[
+  {
+    "id": "01M8VXS2WJHC9P04BF1QKJKA7H",
+    "type": "shift.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "deviceSeq": 1,
+    "occurredAt": "2026-12-02T17:45:30.258+00:00",
+    "payload": { "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64", "number": 1, "openingFloat": 20000 }
+  },
+  {
+    "id": "01M8VXS2WS72WX0GG064QGHH04",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 2,
+    "occurredAt": "2026-12-02T17:45:30.265+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "3",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2WYCY1BNSCTE5WW5DCD",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 3,
+    "occurredAt": "2026-12-02T17:45:30.270+00:00",
+    "payload": {
+      "lineId": "01M8VXS2WWT1SMCM0GNR63M71D",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2X2C91KKF9EQVERPCRT",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 4,
+    "occurredAt": "2026-12-02T17:45:30.274+00:00",
+    "payload": {
+      "lineId": "01M8VXS2X2SQXZJ849C7108QFR",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2X4S1HWTKXF3PG2ZS46",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 5,
+    "occurredAt": "2026-12-02T17:45:30.276+00:00",
+    "payload": {
+      "lineId": "01M8VXS2X45BCSD3A76M6KN70Y",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2XBR3QKM130V4B1R1SV",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 6,
+    "occurredAt": "2026-12-02T17:45:30.283+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2XAFA5V787B0FQ98BQ5",
+      "method": "cash",
+      "amount": 4990,
+      "rounding": 2,
+      "tendered": 4990,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2XJ8QGA2T79X28Y3SGJ",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2WRWN31J9CDCMATW4YK",
+    "deviceSeq": 7,
+    "occurredAt": "2026-12-02T17:45:30.290+00:00",
+    "payload": { "receiptNumber": "K1-T1-0001", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS2XNGQMGP03HDHGD5BPF",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 8,
+    "occurredAt": "2026-12-02T17:45:30.293+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2XQTWEWZ5QCRK13RVJ2",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 9,
+    "occurredAt": "2026-12-02T17:45:30.295+00:00",
+    "payload": {
+      "lineId": "01M8VXS2XQ6T5WBGEN667D3T4N",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2XT0PTSEC8YTRG0JXT9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 10,
+    "occurredAt": "2026-12-02T17:45:30.298+00:00",
+    "payload": {
+      "lineId": "01M8VXS2XSEW2BCB5CKADGMX17",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2XX70MK3DDFQS3QTP31",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 11,
+    "occurredAt": "2026-12-02T17:45:30.301+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS2XQ6T5WBGEN667D3T4N" },
+      "discount": { "type": "percent", "basisPoints": 1000 }
+    }
+  },
+  {
+    "id": "01M8VXS2XYG3F9ADVXDAYKH8TC",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 12,
+    "occurredAt": "2026-12-02T17:45:30.302+00:00",
+    "payload": { "target": { "kind": "bill" }, "discount": { "type": "amount", "amount": 200 } }
+  },
+  {
+    "id": "01M8VXS2Y178XJ1DZH7Z44MDHT",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 13,
+    "occurredAt": "2026-12-02T17:45:30.305+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2Y1W31G42TY8GKA08AZ",
+      "method": "card",
+      "amount": 2184,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2Y2QA57D8PWDC3S5YE4",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2XNNN44KK67AKSWWRGC",
+    "deviceSeq": 14,
+    "occurredAt": "2026-12-02T17:45:30.306+00:00",
+    "payload": { "receiptNumber": "K1-T1-0002", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS2Y43G0HB9Y26W7AYVFB",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 15,
+    "occurredAt": "2026-12-02T17:45:30.308+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "5",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2Y586WB2JA3PJ6H21GN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 16,
+    "occurredAt": "2026-12-02T17:45:30.309+00:00",
+    "payload": {
+      "lineId": "01M8VXS2Y4STG6C8E9WRY82QQM",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2Y692P46P6CG5K3X931",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 17,
+    "occurredAt": "2026-12-02T17:45:30.310+00:00",
+    "payload": {
+      "lineId": "01M8VXS2Y54VVVNPN0KFW64V1M",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2Y692P46P6CG5K3X932",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 18,
+    "occurredAt": "2026-12-02T17:45:30.310+00:00",
+    "payload": {
+      "target": { "kind": "bill" },
+      "discount": { "type": "percent", "basisPoints": 500 }
+    }
+  },
+  {
+    "id": "01M8VXS2Y8G1TG6GNPJ20HRMT7",
+    "type": "order.split_set",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 19,
+    "occurredAt": "2026-12-02T17:45:30.312+00:00",
+    "payload": {
+      "split": {
+        "by": "equal",
+        "parts": [
+          { "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7W" },
+          { "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7X" },
+          { "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7Y" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "01M8VXS2YCS4NE51RQX19HK56J",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 20,
+    "occurredAt": "2026-12-02T17:45:30.316+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2YCFF66MFE1J3WGZRN1",
+      "method": "cash",
+      "amount": 1470,
+      "rounding": 0,
+      "tendered": 2470,
+      "change": 1000,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7W"
+    }
+  },
+  {
+    "id": "01M8VXS2YEW90JKX4RTZD0Z88M",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 21,
+    "occurredAt": "2026-12-02T17:45:30.318+00:00",
+    "payload": {
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7W",
+      "receiptNumber": "K1-T1-0003",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2YH172Q9NBJ74VCPB77",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 22,
+    "occurredAt": "2026-12-02T17:45:30.321+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2YHM3R68XXSF56TCZSA",
+      "method": "card",
+      "amount": 1469,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7X"
+    }
+  },
+  {
+    "id": "01M8VXS2YJ4RHSYMX655PNAD5N",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 23,
+    "occurredAt": "2026-12-02T17:45:30.322+00:00",
+    "payload": {
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7X",
+      "receiptNumber": "K1-T1-0003",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2YMWS187TT5XMM48N7R",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 24,
+    "occurredAt": "2026-12-02T17:45:30.324+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2YM4HC3A2WX2592BJ97",
+      "method": "cash",
+      "amount": 1470,
+      "rounding": 1,
+      "tendered": 2469,
+      "change": 999,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7Y"
+    }
+  },
+  {
+    "id": "01M8VXS2YN5QM11HRNKNFTJYQG",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 25,
+    "occurredAt": "2026-12-02T17:45:30.325+00:00",
+    "payload": {
+      "partId": "01M8VXS2Y7R3YKWYHSQ66XAF7Y",
+      "receiptNumber": "K1-T1-0003",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2YPYY63WGTP7RMTGJCZ",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Y3YQKTNQACD34FF9CV",
+    "deviceSeq": 26,
+    "occurredAt": "2026-12-02T17:45:30.326+00:00",
+    "payload": { "receiptNumber": "K1-T1-0003", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS2YQRJKEQT7E6JGK5FD0",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 27,
+    "occurredAt": "2026-12-02T17:45:30.327+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "7",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2YR75JANFERFJJ7NVPW",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 28,
+    "occurredAt": "2026-12-02T17:45:30.328+00:00",
+    "payload": {
+      "lineId": "01M8VXS2YR3484ENSZHKW1VR2F",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2YSPDX0HNP0GSFY4C20",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 29,
+    "occurredAt": "2026-12-02T17:45:30.329+00:00",
+    "payload": {
+      "lineId": "01M8VXS2YSX26VVS4TSJ022FJ5",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2YT8E52X3YDXB4GV1HD",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 30,
+    "occurredAt": "2026-12-02T17:45:30.330+00:00",
+    "payload": {
+      "lineId": "01M8VXS2YT3J6YCWCPXKYSEWX7",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2YW9XKZMG2ABW3AG2FA",
+    "type": "order.split_set",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 31,
+    "occurredAt": "2026-12-02T17:45:30.332+00:00",
+    "payload": {
+      "split": {
+        "by": "items",
+        "parts": [
+          {
+            "partId": "01M8VXS2YVTYDM86ZGKJSTMVBG",
+            "lines": [
+              { "lineId": "01M8VXS2YR3484ENSZHKW1VR2F", "units": 1, "of": 3 },
+              { "lineId": "01M8VXS2YSX26VVS4TSJ022FJ5", "units": 1, "of": 2 },
+              { "lineId": "01M8VXS2YT3J6YCWCPXKYSEWX7", "units": 1, "of": 2 }
+            ]
+          },
+          {
+            "partId": "01M8VXS2YVTYDM86ZGKJSTMVBH",
+            "lines": [
+              { "lineId": "01M8VXS2YR3484ENSZHKW1VR2F", "units": 2, "of": 3 },
+              { "lineId": "01M8VXS2YSX26VVS4TSJ022FJ5", "units": 1, "of": 2 },
+              { "lineId": "01M8VXS2YT3J6YCWCPXKYSEWX7", "units": 1, "of": 2 }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "01M8VXS2Z0M9G061ESE25FNP0Z",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 32,
+    "occurredAt": "2026-12-02T17:45:30.336+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2Z0PXWS5GRRTZ03S3HR",
+      "method": "cash",
+      "amount": 2545,
+      "rounding": -1,
+      "tendered": 3546,
+      "change": 1001,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2YVTYDM86ZGKJSTMVBG"
+    }
+  },
+  {
+    "id": "01M8VXS2Z2D20KQ34HNE3YZ0A0",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 33,
+    "occurredAt": "2026-12-02T17:45:30.338+00:00",
+    "payload": {
+      "partId": "01M8VXS2YVTYDM86ZGKJSTMVBG",
+      "receiptNumber": "K1-T1-0004",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2Z45VVF0NWX2M9CJ4KV",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 34,
+    "occurredAt": "2026-12-02T17:45:30.340+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2Z4E5ZQJE3F0R3HD4F9",
+      "method": "card",
+      "amount": 4215,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2YVTYDM86ZGKJSTMVBH"
+    }
+  },
+  {
+    "id": "01M8VXS2Z5E7XK0GGM47B685AH",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 35,
+    "occurredAt": "2026-12-02T17:45:30.341+00:00",
+    "payload": {
+      "partId": "01M8VXS2YVTYDM86ZGKJSTMVBH",
+      "receiptNumber": "K1-T1-0004",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2Z5E7XK0GGM47B685AJ",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2YQ0HEZD1YKW38TKGTR",
+    "deviceSeq": 36,
+    "occurredAt": "2026-12-02T17:45:30.341+00:00",
+    "payload": { "receiptNumber": "K1-T1-0004", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS2Z7DXKXHYB09QBM0H1T",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 37,
+    "occurredAt": "2026-12-02T17:45:30.343+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2Z8DA52VME5AY34Q1EA",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 38,
+    "occurredAt": "2026-12-02T17:45:30.344+00:00",
+    "payload": {
+      "lineId": "01M8VXS2Z8R5JMWGXRKBHVQ25Y",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 4,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2Z9EECQ5R9E21ZGBWYK",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 39,
+    "occurredAt": "2026-12-02T17:45:30.345+00:00",
+    "payload": {
+      "lineId": "01M8VXS2Z9CSTHSMCRWXFT0V2E",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS2ZAZ0VC14440YQBG28Z",
+    "type": "order.split_set",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 40,
+    "occurredAt": "2026-12-02T17:45:30.346+00:00",
+    "payload": {
+      "split": {
+        "by": "amount",
+        "parts": [
+          { "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GT", "amount": 371 },
+          { "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GV" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "01M8VXS2ZDK7NXC2VEQK4ZC6XQ",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 41,
+    "occurredAt": "2026-12-02T17:45:30.349+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2ZCG9THYGHXM26PXXGJ",
+      "method": "cash",
+      "amount": 370,
+      "rounding": -1,
+      "tendered": 1371,
+      "change": 1001,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GT"
+    }
+  },
+  {
+    "id": "01M8VXS2ZEQEW9K0WS7YDP6WH4",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 42,
+    "occurredAt": "2026-12-02T17:45:30.350+00:00",
+    "payload": {
+      "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GT",
+      "receiptNumber": "K1-T1-0005",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2ZG1MEB5XM0TQ7M42MP",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 43,
+    "occurredAt": "2026-12-02T17:45:30.352+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2ZGEJ7J2498Q9WT2WR4",
+      "method": "card",
+      "amount": 742,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64",
+      "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GV"
+    }
+  },
+  {
+    "id": "01M8VXS2ZHBSTVSK6C7Q9186E6",
+    "type": "order.part_closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 44,
+    "occurredAt": "2026-12-02T17:45:30.353+00:00",
+    "payload": {
+      "partId": "01M8VXS2ZA9S9MXKV7DHMQ24GV",
+      "receiptNumber": "K1-T1-0005",
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS2ZJCRKZ47XEW1QBR3R6",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2Z6BJFSYKW3ZMT6XQPD",
+    "deviceSeq": 45,
+    "occurredAt": "2026-12-02T17:45:30.354+00:00",
+    "payload": { "receiptNumber": "K1-T1-0005", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS2ZK82ABR4SWVM777BN2",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 46,
+    "occurredAt": "2026-12-02T17:45:30.355+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "9",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2ZM2151EQ58Y3SAZKJ9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 47,
+    "occurredAt": "2026-12-02T17:45:30.356+00:00",
+    "payload": {
+      "lineId": "01M8VXS2ZM82G7R6158KWGMV99",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2ZN9PJJPFB03KA93GGV",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 48,
+    "occurredAt": "2026-12-02T17:45:30.357+00:00",
+    "payload": {
+      "lineId": "01M8VXS2ZNTTAH3F4VA8Y0NSTX",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2ZRF7ABSAH35G2PJ29S",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+    "deviceSeq": 49,
+    "occurredAt": "2026-12-02T17:45:30.360+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "10",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS2ZS0NVW6VH9K4GPXCBB",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+    "deviceSeq": 50,
+    "occurredAt": "2026-12-02T17:45:30.361+00:00",
+    "payload": {
+      "lineId": "01M8VXS2ZSVHSJFXE593GZ23C1",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS2ZT7H0490SJHBE48HJM",
+    "type": "order.items_moved_out",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 51,
+    "occurredAt": "2026-12-02T17:45:30.362+00:00",
+    "payload": {
+      "moveId": "01M8VXS2ZTEV5HM6W07X6PW9NX",
+      "toOrderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+      "lines": [
+        { "lineId": "01M8VXS2ZM82G7R6158KWGMV99", "quantity": 2 },
+        { "lineId": "01M8VXS2ZNTTAH3F4VA8Y0NSTX", "quantity": 2 }
+      ]
+    }
+  },
+  {
+    "id": "01M8VXS2ZWM3A8G3NVSG5FVH0E",
+    "type": "order.items_moved_in",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+    "deviceSeq": 52,
+    "occurredAt": "2026-12-02T17:45:30.364+00:00",
+    "payload": {
+      "moveId": "01M8VXS2ZTEV5HM6W07X6PW9NX",
+      "fromOrderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+      "lines": [
+        {
+          "lineId": "01M8VXS2ZTEV5HM6W07X6PW9NV",
+          "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+          "name": "Mee Goreng Mamak",
+          "unitPrice": 1050,
+          "quantity": 2,
+          "modifiers": [
+            { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+          ],
+          "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+          "serviceCharge": true,
+          "fromLineId": "01M8VXS2ZM82G7R6158KWGMV99"
+        },
+        {
+          "lineId": "01M8VXS2ZTEV5HM6W07X6PW9NW",
+          "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+          "name": "Kopi O",
+          "unitPrice": 220,
+          "quantity": 2,
+          "modifiers": [],
+          "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+          "serviceCharge": true,
+          "fromLineId": "01M8VXS2ZNTTAH3F4VA8Y0NSTX"
+        }
+      ]
+    }
+  },
+  {
+    "id": "01M8VXS2ZZZ93A26MZW3MYVNAF",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 53,
+    "occurredAt": "2026-12-02T17:45:30.367+00:00",
+    "payload": {
+      "paymentId": "01M8VXS2ZYQKAS8J2NQYRZJ22C",
+      "method": "cash",
+      "amount": 1390,
+      "rounding": -2,
+      "tendered": 1390,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS30029YPAYFGECYJNE4E",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZK51XYS9NF3BZXX84N",
+    "deviceSeq": 54,
+    "occurredAt": "2026-12-02T17:45:30.368+00:00",
+    "payload": { "receiptNumber": "K1-T1-0006", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS302G786JKS871H9KPF0",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+    "deviceSeq": 55,
+    "occurredAt": "2026-12-02T17:45:30.370+00:00",
+    "payload": {
+      "paymentId": "01M8VXS302R1NJP2CBRW4RJQ2Z",
+      "method": "card",
+      "amount": 3816,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS303E84GD0Z8YAF0S4CR",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS2ZR2NMM0R82S29KNMGK",
+    "deviceSeq": 56,
+    "occurredAt": "2026-12-02T17:45:30.371+00:00",
+    "payload": { "receiptNumber": "K1-T1-0007", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS304BZH1R9TYYV6BM5RE",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 57,
+    "occurredAt": "2026-12-02T17:45:30.372+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "12",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS305TTYX8SYPDNMCTFMT",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 58,
+    "occurredAt": "2026-12-02T17:45:30.373+00:00",
+    "payload": {
+      "lineId": "01M8VXS305WRDTJ300DH2225DD",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS306HAEVFR4ESD5KNM57",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 59,
+    "occurredAt": "2026-12-02T17:45:30.374+00:00",
+    "payload": {
+      "lineId": "01M8VXS3067DBGWH7VNFV5Q2DW",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS307WKN02C53Z9T3Y4HF",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 60,
+    "occurredAt": "2026-12-02T17:45:30.375+00:00",
+    "payload": {
+      "lineId": "01M8VXS307YGCWX0YY5AFEV99J",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 5,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS308GFEKPFVDJJZY23ZJ",
+    "type": "order.item_voided",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 61,
+    "occurredAt": "2026-12-02T17:45:30.376+00:00",
+    "payload": { "lineId": "01M8VXS3067DBGWH7VNFV5Q2DW", "reason": "Wrong item" }
+  },
+  {
+    "id": "01M8VXS30989X3MMA7Q5DZMDXA",
+    "type": "order.item_changed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 62,
+    "occurredAt": "2026-12-02T17:45:30.377+00:00",
+    "payload": { "lineId": "01M8VXS307YGCWX0YY5AFEV99J", "quantity": 4 }
+  },
+  {
+    "id": "01M8VXS30AHV9F54WCX35R2P6K",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 63,
+    "occurredAt": "2026-12-02T17:45:30.378+00:00",
+    "payload": { "target": { "kind": "bill" }, "discount": { "type": "amount", "amount": 150 } }
+  },
+  {
+    "id": "01M8VXS30CC2RCEM6PKVBPNBZQ",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 64,
+    "occurredAt": "2026-12-02T17:45:30.380+00:00",
+    "payload": {
+      "paymentId": "01M8VXS30C06CP4DX6NX8M58FZ",
+      "method": "cash",
+      "amount": 7805,
+      "rounding": -2,
+      "tendered": 7805,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS30D8KQVM0P7SX7EB636",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 65,
+    "occurredAt": "2026-12-02T17:45:30.381+00:00",
+    "payload": { "receiptNumber": "K1-T1-0008", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS30GYXZ5AVK8RMMEKN0F",
+    "type": "order.refunded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 66,
+    "occurredAt": "2026-12-02T17:45:30.384+00:00",
+    "payload": {
+      "refundId": "01M8VXS30FXPR8WY28PV9YFWB4",
+      "method": "cash",
+      "amount": 2770,
+      "reason": "Spilt",
+      "lines": [
+        {
+          "lineId": "01M8VXS305WRDTJ300DH2225DD",
+          "quantity": 1,
+          "net": 1409,
+          "tax": 85,
+          "serviceCharge": 141
+        },
+        {
+          "lineId": "01M8VXS307YGCWX0YY5AFEV99J",
+          "quantity": 1,
+          "net": 978,
+          "tax": 59,
+          "serviceCharge": 98
+        }
+      ],
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS30KH40NPQH03PWF4DQC",
+    "type": "order.refunded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS304ZRQT27AD8DKAV0ZA",
+    "deviceSeq": 67,
+    "occurredAt": "2026-12-02T17:45:30.387+00:00",
+    "payload": {
+      "refundId": "01M8VXS30J3DX63X5M6797XP8X",
+      "method": "card",
+      "amount": 3404,
+      "reason": "Cold",
+      "lines": [
+        {
+          "lineId": "01M8VXS307YGCWX0YY5AFEV99J",
+          "quantity": 3,
+          "net": 2934,
+          "tax": 176,
+          "serviceCharge": 294
+        }
+      ],
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS30M04N0YP94R2929MJN",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 68,
+    "occurredAt": "2026-12-02T17:45:30.388+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS30NKC3M9CN8KRF8WZ2Z",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 69,
+    "occurredAt": "2026-12-02T17:45:30.389+00:00",
+    "payload": {
+      "lineId": "01M8VXS30NM3M1C81RD9HBT8E5",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 3,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS30PZTB7GTG71ATSW6F9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 70,
+    "occurredAt": "2026-12-02T17:45:30.390+00:00",
+    "payload": {
+      "lineId": "01M8VXS30PFZGR78RPCRE29Q0G",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS30QKW7G10RCTX8R7CWJ",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 71,
+    "occurredAt": "2026-12-02T17:45:30.391+00:00",
+    "payload": {
+      "lineId": "01M8VXS30QQWEW4TNRAW996P3E",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS30RFQ1YFBXFFJKDQEFM",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 72,
+    "occurredAt": "2026-12-02T17:45:30.392+00:00",
+    "payload": {
+      "lineId": "01M8VXS30RGMCNYGR5WRYQ6SJJ",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS30TJEG4QH4NGKP8ZVN8",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 73,
+    "occurredAt": "2026-12-02T17:45:30.394+00:00",
+    "payload": {
+      "paymentId": "01M8VXS30S15WCE22SDM69BAQ3",
+      "method": "card",
+      "amount": 5724,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS30VYV3VBKBDCSNRBJD2",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30MEGCHMK6NNS0CQ65S",
+    "deviceSeq": 74,
+    "occurredAt": "2026-12-02T17:45:30.395+00:00",
+    "payload": { "receiptNumber": "K1-T1-0009", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS30WH2MWCH113V8G03Q9",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 75,
+    "occurredAt": "2026-12-02T17:45:30.396+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS30XXQZ4NQZJKGR6R0JF",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 76,
+    "occurredAt": "2026-12-02T17:45:30.397+00:00",
+    "payload": {
+      "lineId": "01M8VXS30XVC5WCXAWC1D065Y5",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS30YJQ18XSDRSVT9G264",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 77,
+    "occurredAt": "2026-12-02T17:45:30.398+00:00",
+    "payload": {
+      "lineId": "01M8VXS30Y9Q378ED6QWVDH12J",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS30ZMYD4372BSTG002F0",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 78,
+    "occurredAt": "2026-12-02T17:45:30.399+00:00",
+    "payload": {
+      "lineId": "01M8VXS30ZQ10KT968442F63HG",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS310CB91VD2T2HBS8NKD",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 79,
+    "occurredAt": "2026-12-02T17:45:30.400+00:00",
+    "payload": {
+      "paymentId": "01M8VXS31007GV7YW7Q7QRWCZY",
+      "method": "card",
+      "amount": 5364,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS3111K8SV0JRS9WPWX7P",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS30WDZBP0MBX71G4SDAK",
+    "deviceSeq": 80,
+    "occurredAt": "2026-12-02T17:45:30.401+00:00",
+    "payload": { "receiptNumber": "K1-T1-0010", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS312SYDY10DPQ2ESNDVX",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 81,
+    "occurredAt": "2026-12-02T17:45:30.402+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "14",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS313FZQV7TTQ7K297DE0",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 82,
+    "occurredAt": "2026-12-02T17:45:30.403+00:00",
+    "payload": {
+      "lineId": "01M8VXS313FW2DXZ4W9B1W5H6Q",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS314TPNFCRT3JZJ23G3S",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 83,
+    "occurredAt": "2026-12-02T17:45:30.404+00:00",
+    "payload": {
+      "lineId": "01M8VXS314JE8ZF72SZVWXYGF4",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS315YTCZDRF8FF9J76YJ",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 84,
+    "occurredAt": "2026-12-02T17:45:30.405+00:00",
+    "payload": {
+      "lineId": "01M8VXS315P3DWS9WDTZTM2YE6",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS317GEEJ3GZGQHTPB11V",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 85,
+    "occurredAt": "2026-12-02T17:45:30.407+00:00",
+    "payload": {
+      "paymentId": "01M8VXS316DJGEC02WMHFKTFNN",
+      "method": "card",
+      "amount": 2890,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS3180KDY492VFWM2B9BY",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS312HHDNPHJ0NZRKDNF8",
+    "deviceSeq": 86,
+    "occurredAt": "2026-12-02T17:45:30.408+00:00",
+    "payload": { "receiptNumber": "K1-T1-0011", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS3192SEQ7BT4H3Y59V1Z",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 87,
+    "occurredAt": "2026-12-02T17:45:30.409+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS3192SEQ7BT4H3Y59V20",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 88,
+    "occurredAt": "2026-12-02T17:45:30.409+00:00",
+    "payload": {
+      "lineId": "01M8VXS3195JYAB7TXSWQH3WBG",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31AZJQN1XQK7Y9DCAVW",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 89,
+    "occurredAt": "2026-12-02T17:45:30.410+00:00",
+    "payload": {
+      "lineId": "01M8VXS31A3448YYC6BYT6541B",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 3,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31BDZPDBZ0Q9CZMD60G",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 90,
+    "occurredAt": "2026-12-02T17:45:30.411+00:00",
+    "payload": {
+      "lineId": "01M8VXS31BVA3TX373QG6M0SAM",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31CQPJWXN2YQFFFHZC4",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 91,
+    "occurredAt": "2026-12-02T17:45:30.412+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS3195JYAB7TXSWQH3WBG" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS31DTDT80J14GR8Y9G14",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 92,
+    "occurredAt": "2026-12-02T17:45:30.413+00:00",
+    "payload": {
+      "paymentId": "01M8VXS31D6D0PDQMRXGPZAFX8",
+      "method": "card",
+      "amount": 5405,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS31HA961FG0XHG2B04ZQ",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS3195JYAB7TXSWQH3WBF",
+    "deviceSeq": 93,
+    "occurredAt": "2026-12-02T17:45:30.417+00:00",
+    "payload": { "receiptNumber": "K1-T1-0012", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS31JF5W4YX5HX0K4JT91",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 94,
+    "occurredAt": "2026-12-02T17:45:30.418+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "2",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS31JF5W4YX5HX0K4JT92",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 95,
+    "occurredAt": "2026-12-02T17:45:30.418+00:00",
+    "payload": {
+      "lineId": "01M8VXS31J69HP3ZJTJV3GH3WP",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31KA9H92GMSYSCR17YA",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 96,
+    "occurredAt": "2026-12-02T17:45:30.419+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS31J69HP3ZJTJV3GH3WP" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS31M9ETXSW7MK70KSPXN",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 97,
+    "occurredAt": "2026-12-02T17:45:30.420+00:00",
+    "payload": { "target": { "kind": "bill" }, "discount": { "type": "amount", "amount": 100 } }
+  },
+  {
+    "id": "01M8VXS31NRM96PV51FYY4CMN1",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 98,
+    "occurredAt": "2026-12-02T17:45:30.421+00:00",
+    "payload": {
+      "paymentId": "01M8VXS31NHSWEYF0F1QRRW5W6",
+      "method": "card",
+      "amount": 378,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS31P83S9PHDZBPYHNN29",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31HQXB761PR53WE3RB9",
+    "deviceSeq": 99,
+    "occurredAt": "2026-12-02T17:45:30.422+00:00",
+    "payload": { "receiptNumber": "K1-T1-0013", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS31QN7JMZZVWXEE6YG67",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 100,
+    "occurredAt": "2026-12-02T17:45:30.423+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "14",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS31RNW6YRZ4NHG3PJZC4",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 101,
+    "occurredAt": "2026-12-02T17:45:30.424+00:00",
+    "payload": {
+      "lineId": "01M8VXS31R60GDWZKR55QVANV5",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31S7JYZH2QVNNE1YAGV",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 102,
+    "occurredAt": "2026-12-02T17:45:30.425+00:00",
+    "payload": {
+      "lineId": "01M8VXS31SPP4MZ1WD8AH9QVH5",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31TVCVQ0ZJ8133KNWF5",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 103,
+    "occurredAt": "2026-12-02T17:45:30.426+00:00",
+    "payload": {
+      "lineId": "01M8VXS31TY8BYKVEAS1GTYGKC",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31V074H0R8VTG9CY3Z9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 104,
+    "occurredAt": "2026-12-02T17:45:30.427+00:00",
+    "payload": {
+      "lineId": "01M8VXS31V3SQZWT9ZD7FVF762",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS31XW06KX5VKCQ3KB78D",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 105,
+    "occurredAt": "2026-12-02T17:45:30.429+00:00",
+    "payload": {
+      "paymentId": "01M8VXS31XDDB2QRXJEJXM7PMK",
+      "method": "card",
+      "amount": 4784,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS31YXNF1GB0661M9RQQ1",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31QV64GNXH6PS5Q1KMT",
+    "deviceSeq": 106,
+    "occurredAt": "2026-12-02T17:45:30.430+00:00",
+    "payload": { "receiptNumber": "K1-T1-0014", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS31ZP0W4ZTNVJMBVTDYD",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31Z8ACY4KBR8H99DA54",
+    "deviceSeq": 107,
+    "occurredAt": "2026-12-02T17:45:30.431+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS31ZP0W4ZTNVJMBVTDYE",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31Z8ACY4KBR8H99DA54",
+    "deviceSeq": 108,
+    "occurredAt": "2026-12-02T17:45:30.431+00:00",
+    "payload": {
+      "lineId": "01M8VXS31Z8ACY4KBR8H99DA55",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS32097DQRD9222AQRC65",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31Z8ACY4KBR8H99DA54",
+    "deviceSeq": 109,
+    "occurredAt": "2026-12-02T17:45:30.432+00:00",
+    "payload": {
+      "lineId": "01M8VXS320BG69V7T66V9BA9VW",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS3221W412P1BD93F2TAJ",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31Z8ACY4KBR8H99DA54",
+    "deviceSeq": 110,
+    "occurredAt": "2026-12-02T17:45:30.434+00:00",
+    "payload": {
+      "paymentId": "01M8VXS3228K313479Z8V01JR1",
+      "method": "cash",
+      "amount": 1115,
+      "rounding": 2,
+      "tendered": 1115,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS323D15801JHH6PHYN1R",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS31Z8ACY4KBR8H99DA54",
+    "deviceSeq": 111,
+    "occurredAt": "2026-12-02T17:45:30.435+00:00",
+    "payload": { "receiptNumber": "K1-T1-0015", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS324Z6HJ862ZS7GRP27C",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS324PK792GE248ZH791K",
+    "deviceSeq": 112,
+    "occurredAt": "2026-12-02T17:45:30.436+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "20",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS325N3Y41T7BN77JATET",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS324PK792GE248ZH791K",
+    "deviceSeq": 113,
+    "occurredAt": "2026-12-02T17:45:30.437+00:00",
+    "payload": {
+      "lineId": "01M8VXS3252HHY1K1Q9Q7B7R6K",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS325N3Y41T7BN77JATEV",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS324PK792GE248ZH791K",
+    "deviceSeq": 114,
+    "occurredAt": "2026-12-02T17:45:30.437+00:00",
+    "payload": {
+      "lineId": "01M8VXS3252HHY1K1Q9Q7B7R6M",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS327GADDBY3941W6CRJN",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS324PK792GE248ZH791K",
+    "deviceSeq": 115,
+    "occurredAt": "2026-12-02T17:45:30.439+00:00",
+    "payload": {
+      "paymentId": "01M8VXS327V9YA4PEHS3K9YJ51",
+      "method": "card",
+      "amount": 2045,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS32HTWJGP66DJW1C5W6F",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS324PK792GE248ZH791K",
+    "deviceSeq": 116,
+    "occurredAt": "2026-12-02T17:45:30.449+00:00",
+    "payload": { "receiptNumber": "K1-T1-0016", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS32JE367330JS7K8TR7F",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 117,
+    "occurredAt": "2026-12-02T17:45:30.450+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "20",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS32KKGX99ZM0PCE0352P",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 118,
+    "occurredAt": "2026-12-02T17:45:30.451+00:00",
+    "payload": {
+      "lineId": "01M8VXS32K2EDEMR44VT1K17GF",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS32MFEPNANXAHGR9XZRX",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 119,
+    "occurredAt": "2026-12-02T17:45:30.452+00:00",
+    "payload": {
+      "lineId": "01M8VXS32M0Y88GNC75Z5B5VR6",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS32N6SRHDYMB4RD7NE28",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 120,
+    "occurredAt": "2026-12-02T17:45:30.453+00:00",
+    "payload": {
+      "lineId": "01M8VXS32N14YPQMB859RA11GW",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS32PN8ME72V76AE2JYY1",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 121,
+    "occurredAt": "2026-12-02T17:45:30.454+00:00",
+    "payload": {
+      "paymentId": "01M8VXS32P5R1EANM1NJNG9JNE",
+      "method": "card",
+      "amount": 8057,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS32QC9DMEF62330V3AQE",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32JA7DS690FM4Y7TA91",
+    "deviceSeq": 122,
+    "occurredAt": "2026-12-02T17:45:30.455+00:00",
+    "payload": { "receiptNumber": "K1-T1-0017", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS32RB3R5Z5MJEH9D1YC6",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 123,
+    "occurredAt": "2026-12-02T17:45:30.456+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "11",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS32SK7PEXRA2JBXQ6Y2C",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 124,
+    "occurredAt": "2026-12-02T17:45:30.457+00:00",
+    "payload": {
+      "lineId": "01M8VXS32SE6YXPTCBZWYPVWBX",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS32T6YF3WX77WXRRJXJH",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 125,
+    "occurredAt": "2026-12-02T17:45:30.458+00:00",
+    "payload": {
+      "lineId": "01M8VXS32TDGZBYAM1PJWY4HPD",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS32VPVDZSG3A2BXSV2SS",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 126,
+    "occurredAt": "2026-12-02T17:45:30.459+00:00",
+    "payload": {
+      "lineId": "01M8VXS32VJWNG3AEWWP86RG35",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS32VPVDZSG3A2BXSV2ST",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 127,
+    "occurredAt": "2026-12-02T17:45:30.459+00:00",
+    "payload": { "target": { "kind": "bill" }, "discount": { "type": "amount", "amount": 100 } }
+  },
+  {
+    "id": "01M8VXS32XXZ9CN868Y4764HGZ",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 128,
+    "occurredAt": "2026-12-02T17:45:30.461+00:00",
+    "payload": {
+      "paymentId": "01M8VXS32XME70MH7M7A4ZN9XG",
+      "method": "card",
+      "amount": 2686,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS32YKDR7GCA0PSXW4HHS",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32R0258557QB4KMW7JX",
+    "deviceSeq": 129,
+    "occurredAt": "2026-12-02T17:45:30.462+00:00",
+    "payload": { "receiptNumber": "K1-T1-0018", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS32ZS8Q61E9JWR8RYMMC",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 130,
+    "occurredAt": "2026-12-02T17:45:30.463+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS330S142M7PXER47T8P8",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 131,
+    "occurredAt": "2026-12-02T17:45:30.464+00:00",
+    "payload": {
+      "lineId": "01M8VXS330DJ8M2XMBRACD4K77",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 1,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS331J0X5V45W2D79G7AY",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 132,
+    "occurredAt": "2026-12-02T17:45:30.465+00:00",
+    "payload": {
+      "lineId": "01M8VXS33170DTFTJ5N9FPQTAY",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS332065BZ7N7HDF6NXZK",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 133,
+    "occurredAt": "2026-12-02T17:45:30.466+00:00",
+    "payload": {
+      "lineId": "01M8VXS33170DTFTJ5N9FPQTAZ",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS332065BZ7N7HDF6NXZM",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 134,
+    "occurredAt": "2026-12-02T17:45:30.466+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS330DJ8M2XMBRACD4K77" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS3337YJQV3TS0Q2GKMT2",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 135,
+    "occurredAt": "2026-12-02T17:45:30.467+00:00",
+    "payload": { "target": { "kind": "bill" }, "discount": { "type": "amount", "amount": 100 } }
+  },
+  {
+    "id": "01M8VXS335B3326D3TVG3A1VCH",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 136,
+    "occurredAt": "2026-12-02T17:45:30.469+00:00",
+    "payload": {
+      "paymentId": "01M8VXS335HB6KEQW75NXKPJKA",
+      "method": "cash",
+      "amount": 2875,
+      "rounding": 2,
+      "tendered": 2875,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS3364VW65KH8VVSS5AST",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS32ZAN252E1ARA1DRBNG",
+    "deviceSeq": 137,
+    "occurredAt": "2026-12-02T17:45:30.470+00:00",
+    "payload": { "receiptNumber": "K1-T1-0019", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS3372NTBZ9AARK4K53N1",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 138,
+    "occurredAt": "2026-12-02T17:45:30.471+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "19",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS3372NTBZ9AARK4K53N2",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 139,
+    "occurredAt": "2026-12-02T17:45:30.471+00:00",
+    "payload": {
+      "lineId": "01M8VXS337NSRS7HFK8AG4S135",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 1,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS338FB3ZGC77SM141611",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 140,
+    "occurredAt": "2026-12-02T17:45:30.472+00:00",
+    "payload": {
+      "lineId": "01M8VXS3384WFQRXQKCA5C3R19",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33991GDE8WKK53ZK13D",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 141,
+    "occurredAt": "2026-12-02T17:45:30.473+00:00",
+    "payload": {
+      "lineId": "01M8VXS339WH0SDMB428Q3TCWK",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33AANGP77SE6XQW7088",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 142,
+    "occurredAt": "2026-12-02T17:45:30.474+00:00",
+    "payload": {
+      "lineId": "01M8VXS33AS14NJJZV6PFXT0PW",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33EE9KD7AD2WN55YAYE",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 143,
+    "occurredAt": "2026-12-02T17:45:30.478+00:00",
+    "payload": {
+      "paymentId": "01M8VXS33E5GNW4G9HR3NF3Q62",
+      "method": "cash",
+      "amount": 4520,
+      "rounding": -2,
+      "tendered": 4520,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS33FYJ5K4ZARQ950TJ2S",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS337NSRS7HFK8AG4S134",
+    "deviceSeq": 144,
+    "occurredAt": "2026-12-02T17:45:30.479+00:00",
+    "payload": { "receiptNumber": "K1-T1-0020", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS33GQF0XGGSEAY4HE693",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 145,
+    "occurredAt": "2026-12-02T17:45:30.480+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS33HV1VZ7EZ33MS9XMM1",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 146,
+    "occurredAt": "2026-12-02T17:45:30.481+00:00",
+    "payload": {
+      "lineId": "01M8VXS33HS1TBGDBMG2W6PQMR",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33J8JCF53EP6HSF0PHK",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 147,
+    "occurredAt": "2026-12-02T17:45:30.482+00:00",
+    "payload": {
+      "lineId": "01M8VXS33JMGWVBCSA0Z4JWXD9",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33KPMQCPPWR8XNNHNGE",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 148,
+    "occurredAt": "2026-12-02T17:45:30.483+00:00",
+    "payload": {
+      "lineId": "01M8VXS33K76CYDS5AQFKHMY5P",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33MG9Z60H8Q110RD7AN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 149,
+    "occurredAt": "2026-12-02T17:45:30.484+00:00",
+    "payload": {
+      "lineId": "01M8VXS33M5AY4HWKSKM41RK17",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS33PXGDWZ4383Y1VQMYJ",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 150,
+    "occurredAt": "2026-12-02T17:45:30.486+00:00",
+    "payload": {
+      "paymentId": "01M8VXS33PT0YBG8K0AK43GDVV",
+      "method": "cash",
+      "amount": 2860,
+      "rounding": -2,
+      "tendered": 2860,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS33QRHTD65P9AXPXC7E2",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33G28C3BS0RN53E3WK1",
+    "deviceSeq": 151,
+    "occurredAt": "2026-12-02T17:45:30.487+00:00",
+    "payload": { "receiptNumber": "K1-T1-0021", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS33QRHTD65P9AXPXC7E3",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 152,
+    "occurredAt": "2026-12-02T17:45:30.487+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS33RA8FYHSNXHPESVM81",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 153,
+    "occurredAt": "2026-12-02T17:45:30.488+00:00",
+    "payload": {
+      "lineId": "01M8VXS33RK9726QG5TN3C213G",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33S3Z3MDA5T6TZDFGZR",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 154,
+    "occurredAt": "2026-12-02T17:45:30.489+00:00",
+    "payload": {
+      "lineId": "01M8VXS33S2NTRD9NE5CESW065",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33TB66A01P98KWZ9J2M",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 155,
+    "occurredAt": "2026-12-02T17:45:30.490+00:00",
+    "payload": {
+      "lineId": "01M8VXS33TNGFDTTM7D4B12ZG8",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33TB66A01P98KWZ9J2N",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 156,
+    "occurredAt": "2026-12-02T17:45:30.490+00:00",
+    "payload": {
+      "lineId": "01M8VXS33TNGFDTTM7D4B12ZG9",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33WTY3YWCCKZB0SBK8G",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 157,
+    "occurredAt": "2026-12-02T17:45:30.492+00:00",
+    "payload": {
+      "paymentId": "01M8VXS33WS2H5QS5DQ0JCJV2B",
+      "method": "card",
+      "amount": 2830,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS33XY0W29P54X171EQQJ",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33QK92HMV83GD84Q1W3",
+    "deviceSeq": 158,
+    "occurredAt": "2026-12-02T17:45:30.493+00:00",
+    "payload": { "receiptNumber": "K1-T1-0022", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS33YBAJQRMTGZ5S973VN",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 159,
+    "occurredAt": "2026-12-02T17:45:30.494+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "5",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS33YBAJQRMTGZ5S973VP",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 160,
+    "occurredAt": "2026-12-02T17:45:30.494+00:00",
+    "payload": {
+      "lineId": "01M8VXS33YH8GHR4JFS6VYHRY1",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 1,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS33ZGXGA06M7SZQ3G8T9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 161,
+    "occurredAt": "2026-12-02T17:45:30.495+00:00",
+    "payload": {
+      "lineId": "01M8VXS33ZFVBHDKFK23RF87GC",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS340X59M1RJACFAWXGJK",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 162,
+    "occurredAt": "2026-12-02T17:45:30.496+00:00",
+    "payload": {
+      "lineId": "01M8VXS340M1HYB4MT9DAHQG5C",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS34133Q8QGDQR627NRX3",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 163,
+    "occurredAt": "2026-12-02T17:45:30.497+00:00",
+    "payload": {
+      "lineId": "01M8VXS341R4J82QTZKQ5CZH4T",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34133Q8QGDQR627NRX4",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 164,
+    "occurredAt": "2026-12-02T17:45:30.497+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS33YH8GHR4JFS6VYHRY1" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS343WM1V1B53CSKVQF06",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 165,
+    "occurredAt": "2026-12-02T17:45:30.499+00:00",
+    "payload": {
+      "paymentId": "01M8VXS3431WJFCSPKEAK6GT0A",
+      "method": "cash",
+      "amount": 3490,
+      "rounding": -1,
+      "tendered": 3490,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS3440S4ND14A7V6V5RA9",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS33XHKS32GKPT8RD6A18",
+    "deviceSeq": 166,
+    "occurredAt": "2026-12-02T17:45:30.500+00:00",
+    "payload": { "receiptNumber": "K1-T1-0023", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS3457AHDGQQTX8Q3XJR1",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 167,
+    "occurredAt": "2026-12-02T17:45:30.501+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS3457AHDGQQTX8Q3XJR2",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 168,
+    "occurredAt": "2026-12-02T17:45:30.501+00:00",
+    "payload": {
+      "lineId": "01M8VXS345Z1RNKQYPWYW12H4R",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS346TZF1SS5RZKVWHN73",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 169,
+    "occurredAt": "2026-12-02T17:45:30.502+00:00",
+    "payload": {
+      "lineId": "01M8VXS34692JJCG25T4WMNJ6Y",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS347564H2CF7PA9EZ52X",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 170,
+    "occurredAt": "2026-12-02T17:45:30.503+00:00",
+    "payload": {
+      "lineId": "01M8VXS347P6FPKMN4BFBBZR5W",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS348X616M6WYJQ9G4H3Z",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 171,
+    "occurredAt": "2026-12-02T17:45:30.504+00:00",
+    "payload": {
+      "lineId": "01M8VXS348F00MSSA27E3GGQF2",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34A9H5KPK9SRYERWC7C",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 172,
+    "occurredAt": "2026-12-02T17:45:30.506+00:00",
+    "payload": {
+      "paymentId": "01M8VXS34A9P5663JGMXH0ABGY",
+      "method": "card",
+      "amount": 3063,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS34BWV79V8NT54KPTXRM",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS345Z1RNKQYPWYW12H4Q",
+    "deviceSeq": 173,
+    "occurredAt": "2026-12-02T17:45:30.507+00:00",
+    "payload": { "receiptNumber": "K1-T1-0024", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS34CM6AES020WJ1B18CK",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 174,
+    "occurredAt": "2026-12-02T17:45:30.508+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "12",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS34D76YH1HFZ76D7VZVN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 175,
+    "occurredAt": "2026-12-02T17:45:30.509+00:00",
+    "payload": {
+      "lineId": "01M8VXS34DXJTR0T0V6Y29GQY2",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34D76YH1HFZ76D7VZVP",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 176,
+    "occurredAt": "2026-12-02T17:45:30.509+00:00",
+    "payload": {
+      "lineId": "01M8VXS34DXJTR0T0V6Y29GQY3",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34ERFKT91F2GCS90K4G",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 177,
+    "occurredAt": "2026-12-02T17:45:30.510+00:00",
+    "payload": {
+      "lineId": "01M8VXS34ETZ33BPAECH1HAABB",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS34FM0YTGY5G5FP97ZX4",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 178,
+    "occurredAt": "2026-12-02T17:45:30.511+00:00",
+    "payload": {
+      "lineId": "01M8VXS34F374K7F56T70238AA",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 1,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34GNP7W146WRWBDNK07",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 179,
+    "occurredAt": "2026-12-02T17:45:30.512+00:00",
+    "payload": {
+      "paymentId": "01M8VXS34GPKT78SE3KKTSX5RM",
+      "method": "card",
+      "amount": 2772,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS34JDMG1PR0H2WQMM54R",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34CGFBV3FB1WEDNT727",
+    "deviceSeq": 180,
+    "occurredAt": "2026-12-02T17:45:30.514+00:00",
+    "payload": { "receiptNumber": "K1-T1-0025", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS34JDMG1PR0H2WQMM54S",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34JC4ANZSENRE0RRY8W",
+    "deviceSeq": 181,
+    "occurredAt": "2026-12-02T17:45:30.514+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS34K7A7Y54H9QF73DQ6B",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34JC4ANZSENRE0RRY8W",
+    "deviceSeq": 182,
+    "occurredAt": "2026-12-02T17:45:30.515+00:00",
+    "payload": {
+      "lineId": "01M8VXS34KMGDRF2Z3Q3J47A05",
+      "productId": "01M8VXS2VWDXFV5WP28BSTVJFZ",
+      "name": "Milo",
+      "unitPrice": 450,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34M09SGPFY08XHPWW7A",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34JC4ANZSENRE0RRY8W",
+    "deviceSeq": 183,
+    "occurredAt": "2026-12-02T17:45:30.516+00:00",
+    "payload": {
+      "paymentId": "01M8VXS34MA64FMJND7WYBPHXE",
+      "method": "card",
+      "amount": 1060,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS34N4DR4KS3ZHQFX5AZR",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34JC4ANZSENRE0RRY8W",
+    "deviceSeq": 184,
+    "occurredAt": "2026-12-02T17:45:30.517+00:00",
+    "payload": { "receiptNumber": "K1-T1-0026", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS34PVTG804WAM9VMTZTX",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34PZQQBJKGN5BYCKYZT",
+    "deviceSeq": 185,
+    "occurredAt": "2026-12-02T17:45:30.518+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS34Q0YWK64D58BZ8BSV3",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34PZQQBJKGN5BYCKYZT",
+    "deviceSeq": 186,
+    "occurredAt": "2026-12-02T17:45:30.519+00:00",
+    "payload": {
+      "lineId": "01M8VXS34QZMPWN3KQ84M8J0PR",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34RD6BQANRG28SDHGBE",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34PZQQBJKGN5BYCKYZT",
+    "deviceSeq": 187,
+    "occurredAt": "2026-12-02T17:45:30.520+00:00",
+    "payload": {
+      "paymentId": "01M8VXS34R90A0CB4317DGEZ2H",
+      "method": "cash",
+      "amount": 2225,
+      "rounding": -1,
+      "tendered": 2225,
+      "change": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS34SMKP0ZTME0B3XHEFV",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34PZQQBJKGN5BYCKYZT",
+    "deviceSeq": 188,
+    "occurredAt": "2026-12-02T17:45:30.521+00:00",
+    "payload": { "receiptNumber": "K1-T1-0027", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS34TMQCDKQT36W23THFH",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34TMJF0G5S21ZP9M22K",
+    "deviceSeq": 189,
+    "occurredAt": "2026-12-02T17:45:30.522+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS34VP2K9ZBXX5NCCAQWH",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34TMJF0G5S21ZP9M22K",
+    "deviceSeq": 190,
+    "occurredAt": "2026-12-02T17:45:30.523+00:00",
+    "payload": {
+      "lineId": "01M8VXS34V5Q2WG1X67MPNHR88",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8W",
+      "name": "Canned drink",
+      "unitPrice": 250,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR8", "kind": "standard", "rateBasisPoints": 800 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS34WN7NACG8Q7A4YS4S3",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34TMJF0G5S21ZP9M22K",
+    "deviceSeq": 191,
+    "occurredAt": "2026-12-02T17:45:30.524+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS34V5Q2WG1X67MPNHR88" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS3501EHMARAGM11ZKPN5",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34TMJF0G5S21ZP9M22K",
+    "deviceSeq": 192,
+    "occurredAt": "2026-12-02T17:45:30.528+00:00",
+    "payload": {
+      "paymentId": "01M8VXS350NM2H3B1S45GCTCGZ",
+      "method": "card",
+      "amount": 229,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS351BGTR2Q3FPA61H9X3",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS34TMJF0G5S21ZP9M22K",
+    "deviceSeq": 193,
+    "occurredAt": "2026-12-02T17:45:30.529+00:00",
+    "payload": { "receiptNumber": "K1-T1-0028", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS352Z7XTGM3BZYTAKCXS",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 194,
+    "occurredAt": "2026-12-02T17:45:30.530+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS352Z7XTGM3BZYTAKCXT",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 195,
+    "occurredAt": "2026-12-02T17:45:30.530+00:00",
+    "payload": {
+      "lineId": "01M8VXS3524FJYA32JKH4JTNPD",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS353SXHJQM6F5VNTCW0Z",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 196,
+    "occurredAt": "2026-12-02T17:45:30.531+00:00",
+    "payload": {
+      "lineId": "01M8VXS353VJW7BFXR86RJTY7P",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS354Z2149XA1DSXCJ72A",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 197,
+    "occurredAt": "2026-12-02T17:45:30.532+00:00",
+    "payload": {
+      "lineId": "01M8VXS354ZJTBMYM5M57RYK3G",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS3550HQCRYVKC7MT44FN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 198,
+    "occurredAt": "2026-12-02T17:45:30.533+00:00",
+    "payload": {
+      "lineId": "01M8VXS355VV5DYD2RQ1JNMPXR",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS356Y0SQ3YVNR4CQKFYZ",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 199,
+    "occurredAt": "2026-12-02T17:45:30.534+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS3524FJYA32JKH4JTNPD" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS3574JAENR2AECKJC5E0",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 200,
+    "occurredAt": "2026-12-02T17:45:30.535+00:00",
+    "payload": {
+      "paymentId": "01M8VXS357FDM043BKJEYX8H8N",
+      "method": "card",
+      "amount": 9957,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS35812YJFX95JRQK7V7J",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS351QA6PDJ11TJ4YS725",
+    "deviceSeq": 201,
+    "occurredAt": "2026-12-02T17:45:30.536+00:00",
+    "payload": { "receiptNumber": "K1-T1-0029", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS359Q7P9BJXMEQP827GZ",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 202,
+    "occurredAt": "2026-12-02T17:45:30.537+00:00",
+    "payload": {
+      "channel": "dine_in",
+      "tableNumber": "10",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 1000,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS359Q7P9BJXMEQP827H0",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 203,
+    "occurredAt": "2026-12-02T17:45:30.537+00:00",
+    "payload": {
+      "lineId": "01M8VXS359XHK13SCXRGPA0EZT",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35ATXM3M0P502ZS4412",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 204,
+    "occurredAt": "2026-12-02T17:45:30.538+00:00",
+    "payload": {
+      "lineId": "01M8VXS35AY7SP4D9PHAEX9WM3",
+      "productId": "01M8VXS2VTT2J739ST034S7CER",
+      "name": "Teh Tarik",
+      "unitPrice": 320,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35BMSYR9C3M75V9F1KW",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 205,
+    "occurredAt": "2026-12-02T17:45:30.539+00:00",
+    "payload": {
+      "lineId": "01M8VXS35BNCJGAC07BR9R0C02",
+      "productId": "01M8VXS2VQ4TJKKWRN9E6FKZ78",
+      "name": "Mee Goreng Mamak",
+      "unitPrice": 1050,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35DDSTRB61ZS13T10NX",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 206,
+    "occurredAt": "2026-12-02T17:45:30.541+00:00",
+    "payload": {
+      "paymentId": "01M8VXS35C5W5QXE7GFTS66AM4",
+      "method": "card",
+      "amount": 7726,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS35EZ0WWNTWNTAH12HKD",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS359XHK13SCXRGPA0EZS",
+    "deviceSeq": 207,
+    "occurredAt": "2026-12-02T17:45:30.542+00:00",
+    "payload": { "receiptNumber": "K1-T1-0030", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS35EZ0WWNTWNTAH12HKE",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 208,
+    "occurredAt": "2026-12-02T17:45:30.542+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS35FZ69ZW4EN5WS654RN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 209,
+    "occurredAt": "2026-12-02T17:45:30.543+00:00",
+    "payload": {
+      "lineId": "01M8VXS35F8PTP590Y8SFA53H9",
+      "productId": "01M8VXS2VSNA4CMRZGZB5Z39NX",
+      "name": "Roti Canai",
+      "unitPrice": 250,
+      "quantity": 1,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35G67DSV3ZNENE7DDN0",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 210,
+    "occurredAt": "2026-12-02T17:45:30.544+00:00",
+    "payload": {
+      "lineId": "01M8VXS35GDCMS0Z6VP4B2AH77",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35H9ZWQ3BMETCF0SR2Z",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 211,
+    "occurredAt": "2026-12-02T17:45:30.545+00:00",
+    "payload": {
+      "lineId": "01M8VXS35HD36MD2AS4DWG02RJ",
+      "productId": "01M8VXS2VRY3SCXE5ACD8MK0QT",
+      "name": "Nasi Ayam",
+      "unitPrice": 1000,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35H9ZWQ3BMETCF0SR30",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 212,
+    "occurredAt": "2026-12-02T17:45:30.545+00:00",
+    "payload": {
+      "lineId": "01M8VXS35HD36MD2AS4DWG02RK",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 2,
+      "modifiers": [{ "modifierId": "01M8VXS2VG451QS39245JKQEFK", "name": "Ais", "price": 50 }],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35J1MQAW1R58GCRSC4Z",
+    "type": "order.discount_applied",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 213,
+    "occurredAt": "2026-12-02T17:45:30.546+00:00",
+    "payload": {
+      "target": { "kind": "line", "lineId": "01M8VXS35F8PTP590Y8SFA53H9" },
+      "discount": { "type": "percent", "basisPoints": 1500 }
+    }
+  },
+  {
+    "id": "01M8VXS35KGRFP10FK2XJT9BV3",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 214,
+    "occurredAt": "2026-12-02T17:45:30.547+00:00",
+    "payload": {
+      "paymentId": "01M8VXS35K3YQ3F4MC2Z72BTN2",
+      "method": "card",
+      "amount": 5480,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS35MHG1JCX49VJH7JS0M",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35EJH2X4YRGBQ452PBK",
+    "deviceSeq": 215,
+    "occurredAt": "2026-12-02T17:45:30.548+00:00",
+    "payload": { "receiptNumber": "K1-T1-0031", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  },
+  {
+    "id": "01M8VXS35NBP7PYGK2WBC5AKCJ",
+    "type": "order.opened",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 216,
+    "occurredAt": "2026-12-02T17:45:30.549+00:00",
+    "payload": {
+      "channel": "takeaway",
+      "pricing": "exclusive",
+      "serviceChargeBasisPoints": 0,
+      "serviceChargeBase": "before_tax"
+    }
+  },
+  {
+    "id": "01M8VXS35P8PTHP5Z00QZ25DW0",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 217,
+    "occurredAt": "2026-12-02T17:45:30.550+00:00",
+    "payload": {
+      "lineId": "01M8VXS35P0BVCQ5R15QY8FZFE",
+      "productId": "01M8VXS2VVA6068BJ71B12DPCA",
+      "name": "Kopi O",
+      "unitPrice": 220,
+      "quantity": 1,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35Q0PTDJFQ2HZBKQAJN",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 218,
+    "occurredAt": "2026-12-02T17:45:30.551+00:00",
+    "payload": {
+      "lineId": "01M8VXS35QPAH67B7NMVK0FSNF",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [
+        { "modifierId": "01M8VXS2VJZ4XD0576D67JTV0E", "name": "Telur mata", "price": 150 }
+      ],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35RZPVAN97604GTN7N9",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 219,
+    "occurredAt": "2026-12-02T17:45:30.552+00:00",
+    "payload": {
+      "lineId": "01M8VXS35RTX435N4T02AMS2B8",
+      "productId": "01M8VXS2VN8S90WXSN708RANN9",
+      "name": "Nasi Lemak",
+      "unitPrice": 1290,
+      "quantity": 3,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": true
+    }
+  },
+  {
+    "id": "01M8VXS35RZPVAN97604GTN7NA",
+    "type": "order.item_added",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 220,
+    "occurredAt": "2026-12-02T17:45:30.552+00:00",
+    "payload": {
+      "lineId": "01M8VXS35RTX435N4T02AMS2B9",
+      "productId": "01M8VXS2VXPER69E30GDE2BC8X",
+      "name": "Takeaway packaging",
+      "unitPrice": 50,
+      "quantity": 2,
+      "modifiers": [],
+      "tax": { "code": "SR6", "kind": "standard", "rateBasisPoints": 600 },
+      "serviceCharge": false
+    }
+  },
+  {
+    "id": "01M8VXS35T28YM3PHQJGS3M5YX",
+    "type": "order.payment_recorded",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 221,
+    "occurredAt": "2026-12-02T17:45:30.554+00:00",
+    "payload": {
+      "paymentId": "01M8VXS35TWKJ07JV7VXZD92SW",
+      "method": "card",
+      "amount": 9021,
+      "rounding": 0,
+      "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64"
+    }
+  },
+  {
+    "id": "01M8VXS35VJACNGSDKQRKBGHKA",
+    "type": "order.closed",
+    "schemaVersion": 1,
+    "tenantId": "01M8VXS2T4BQK2YMQECS0WS8YH",
+    "outletId": "01M8VXS2T5RKQZMFM8YD5XXCCH",
+    "deviceId": "01M8VXS2T7EVV3X1NYT2W0Y6VF",
+    "staffId": "01M8VXS2TDJWTARSF7C2X80YP9",
+    "orderId": "01M8VXS35N78YNM68EV2REK96C",
+    "deviceSeq": 222,
+    "occurredAt": "2026-12-02T17:45:30.555+00:00",
+    "payload": { "receiptNumber": "K1-T1-0032", "shiftId": "01M8VXS2WG3PSZ5XYRP8F8PC64" }
+  }
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>OpenKedai</title>
+  <style>
+    path { fill: #b45309; }
+    @media (prefers-color-scheme: dark) { path { fill: #f59e0b; } }
+  </style>
+  <path d="M3 4h26v7a3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0z"/>
+  <path fill-rule="evenodd" d="M5 16h22v12H5zm8 4h6v8h-6z"/>
+</svg>

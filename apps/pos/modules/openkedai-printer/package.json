@@ -1,0 +1,8 @@
+{
+  "name": "openkedai-printer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Native printer drivers for the OpenKedai POS: raw ESC/POS over TCP and Sunmi built-in printers.",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts"
+}

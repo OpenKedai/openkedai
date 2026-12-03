@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docs.openkedai.com
+    about: Guides for running a shop, self-hosting a hub and writing plugins.
+  - name: Report a security vulnerability
+    url: https://github.com/OpenKedai/openkedai/security/advisories/new
+    about: Report it privately, as the security policy (SECURITY.md) describes, not in a public issue.

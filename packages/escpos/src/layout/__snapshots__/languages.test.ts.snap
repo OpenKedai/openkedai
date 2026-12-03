@@ -1,0 +1,38 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`receipts in other languages (ADR 0021) > print Chinese with the printer's own font 1`] = `
+"[INIT][FS .][ALIGN center][BOLD][SIZE 2x2][FS &]Restoran Hup Kee 合记[FS .]
+[/SIZE][/BOLD]8 Jalan Petaling, Kuala Lumpur
+[ALIGN left]------------------------------------------------
+[FS &]收据 K1-T1-0002                 28/10/2026 19:05[FS .]
+[FS &]服务员：Mei Ling[FS .]
+[FS &]打包[FS .]
+------------------------------------------------
+[FS &]2 x Char Kuey Teow 炒粿条                  22.00[FS .]
+[FS &]    加蛋[FS .]
+------------------------------------------------
+[FS &]小计                                       22.00[FS .]
+[BOLD][SIZE 1x2][FS &]总计                                     RM22.00[FS .]
+[/SIZE][/BOLD][FS &]现金                                       50.00[FS .]
+[FS &]找零                                       28.00[FS .]
+------------------------------------------------
+[ALIGN center][FS &]谢谢光临！[FS .]
+[ALIGN left][FEED 4][CUT partial]"
+`;
+
+exports[`receipts in other languages (ADR 0021) > print labels in two languages 1`] = `
+"[INIT][FS .][ALIGN center][BOLD][SIZE 2x2][IMAGE 576x48][/SIZE][/BOLD]8 Jalan Petaling, Kuala Lumpur
+[ALIGN left]------------------------------------------------
+Receipt / Resit K1-T1-0002      28/10/2026 19:05
+Served by / Dilayan oleh Mei Ling
+Takeaway / Bungkus
+------------------------------------------------
+[IMAGE 576x24][IMAGE 576x24]------------------------------------------------
+Subtotal / Jumlah kecil                    22.00
+[BOLD][SIZE 1x2]Total / Jumlah                           RM22.00
+[/SIZE][/BOLD]Cash / Tunai                               50.00
+Change / Baki                              28.00
+------------------------------------------------
+[ALIGN center]Thank you! / Terima kasih!
+[ALIGN left][FEED 4][CUT partial]"
+`;

@@ -1,0 +1,36 @@
+# Fly.io config for an OpenKedai hub. Guide: docs/self-hosting/fly.md
+# Set `app` to your app's name (`fly apps create <name>`), then `fly deploy`.
+app = "openkedai-CHANGE-ME"
+primary_region = "sin"
+
+[build]
+  image = "ghcr.io/openkedai/openkedai:latest"
+
+[env]
+  OPENKEDAI_DATA_DIR = "/data"
+  OPENKEDAI_HUB_NAME = "OpenKedai hub"
+
+# Shops, settings and backups live on this volume: `fly volumes create openkedai_data --size 1`.
+[mounts]
+  source = "openkedai_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Stops when no device or browser is connected (e.g. overnight) and starts again on the
+  # first request, in under a second.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

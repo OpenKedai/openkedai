@@ -1,0 +1,47 @@
+# OpenKedai hub with Docker Compose. Guide: docs/self-hosting/docker.md
+#
+#   docker compose up -d                  start (and on every boot, until stopped)
+#   docker compose logs openkedai         the setup code is in the log
+#   docker compose pull && docker compose up -d   update
+#
+# Everything the hub keeps is in the `openkedai-data` volume: shops, settings and backups.
+
+services:
+  openkedai:
+    image: ${OPENKEDAI_IMAGE:-ghcr.io/openkedai/openkedai:latest}
+    container_name: openkedai
+    restart: unless-stopped
+    # Host networking on Linux: devices on the shop's network find the hub over mDNS, and pairing
+    # codes carry this machine's own addresses. On Docker Desktop (Mac, Windows), remove this
+    # line, uncomment `ports`, and set OPENKEDAI_PUBLIC_URL to this computer's address.
+    network_mode: host
+    # ports:
+    #   - "8080:8080"
+    environment:
+      OPENKEDAI_HUB_NAME: ${OPENKEDAI_HUB_NAME:-OpenKedai hub}
+      PORT: ${PORT:-8080}
+      # The address devices should use when it isn't this machine's own, e.g. behind HTTPS:
+      # OPENKEDAI_PUBLIC_URL: https://pos.example.my
+      # Snapshots every 24 hours by default, keeping 7 (docs/self-hosting/backups.md). Encrypt
+      # them to your age public key; make a key pair with
+      #   docker compose run --rm -T openkedai node apps/server/dist/main.js keygen > backup-key.txt
+      # and keep that file (the private key) away from the hub:
+      # OPENKEDAI_BACKUP_AGE_RECIPIENT: age1...
+      # Also copy them to S3-compatible storage (needs the key above):
+      # OPENKEDAI_BACKUP_S3_URL: https://<account>.r2.cloudflarestorage.com/my-bucket
+      # OPENKEDAI_BACKUP_S3_ACCESS_KEY_ID: ...
+      # OPENKEDAI_BACKUP_S3_SECRET_ACCESS_KEY: ...
+    volumes:
+      - openkedai-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 8080) + '/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 1m
+      timeout: 5s
+      start_period: 15s
+
+volumes:
+  openkedai-data:

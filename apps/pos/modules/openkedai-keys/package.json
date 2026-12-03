@@ -1,0 +1,8 @@
+{
+  "name": "openkedai-keys",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reports hardware key presses with their times, for keyboard barcode scanners.",
+  "license": "AGPL-3.0-only",
+  "main": "index.ts"
+}

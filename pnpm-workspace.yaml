@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - examples/plugins/*
+  - scripts
+
+# Packages allowed to run install scripts (pnpm blocks them by default). better-sqlite3 isn't
+# one: it ships prebuilt binaries for Linux, macOS and Windows on x64 and arm64.
+onlyBuiltDependencies:
+  - esbuild

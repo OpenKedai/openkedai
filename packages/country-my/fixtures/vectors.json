@@ -1,0 +1,1165 @@
+{
+  "description": "Malaysia test vectors. All amounts are integer sen. Rates are basis points (600 = 6%). Any implementation of OpenKedai's bill rules must reproduce these results.",
+  "bills": [
+    {
+      "id": "V1",
+      "scenario": "Dine-in, tax-exclusive prices, 10% service charge",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 1000,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Nasi lemak",
+            "unitPrice": 1290,
+            "quantity": 1,
+            "taxCode": "SR6"
+          },
+          {
+            "id": "l2",
+            "name": "Teh tarik",
+            "unitPrice": 320,
+            "quantity": 1,
+            "taxCode": "SR6"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 1610,
+        "discountTotal": 0,
+        "subtotal": 1610,
+        "serviceCharge": 161,
+        "taxes": [
+          {
+            "code": "SR6",
+            "taxableAmount": 1610,
+            "tax": 97
+          }
+        ],
+        "taxTotal": 97,
+        "total": 1868,
+        "cash": {
+          "due": 1870,
+          "rounding": 2
+        },
+        "card": {
+          "due": 1868
+        }
+      }
+    },
+    {
+      "id": "V2",
+      "scenario": "Takeaway, no service charge, packaging and a canned drink",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Chicken rice",
+            "unitPrice": 1000,
+            "quantity": 1,
+            "taxCode": "SR6"
+          },
+          {
+            "id": "l2",
+            "name": "Packaging",
+            "unitPrice": 50,
+            "quantity": 1,
+            "taxCode": "SR6"
+          },
+          {
+            "id": "l3",
+            "name": "Canned drink",
+            "unitPrice": 250,
+            "quantity": 1,
+            "taxCode": "SR8"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 1300,
+        "discountTotal": 0,
+        "subtotal": 1300,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "SR6",
+            "taxableAmount": 1050,
+            "tax": 63
+          },
+          {
+            "code": "SR8",
+            "taxableAmount": 250,
+            "tax": 20
+          }
+        ],
+        "taxTotal": 83,
+        "total": 1383,
+        "cash": {
+          "due": 1385,
+          "rounding": 2
+        },
+        "card": {
+          "due": 1383
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "scenario": "Tax-inclusive price",
+      "input": {
+        "pricing": "inclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Latte",
+            "unitPrice": 1060,
+            "quantity": 1,
+            "taxCode": "SR6"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 1060,
+        "discountTotal": 0,
+        "subtotal": 1060,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "SR6",
+            "taxableAmount": 1000,
+            "tax": 60
+          }
+        ],
+        "taxTotal": 60,
+        "total": 1060,
+        "cash": {
+          "due": 1060,
+          "rounding": 0
+        },
+        "card": {
+          "due": 1060
+        }
+      }
+    },
+    {
+      "id": "V4",
+      "scenario": "Outlet not registered for SST",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Bread",
+            "unitPrice": 437,
+            "quantity": 1,
+            "taxCode": "NT"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 437,
+        "discountTotal": 0,
+        "subtotal": 437,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "NT",
+            "taxableAmount": 437,
+            "tax": 0
+          }
+        ],
+        "taxTotal": 0,
+        "total": 437,
+        "cash": {
+          "due": 435,
+          "rounding": -2
+        },
+        "card": {
+          "due": 437
+        }
+      }
+    },
+    {
+      "id": "V6",
+      "scenario": "V1 with a 10% bill discount",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 1000,
+        "billDiscount": {
+          "type": "percent",
+          "basisPoints": 1000
+        },
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Nasi lemak",
+            "unitPrice": 1290,
+            "quantity": 1,
+            "taxCode": "SR6"
+          },
+          {
+            "id": "l2",
+            "name": "Teh tarik",
+            "unitPrice": 320,
+            "quantity": 1,
+            "taxCode": "SR6"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 1610,
+        "lineDiscounts": {
+          "l1": 129,
+          "l2": 32
+        },
+        "discountTotal": 161,
+        "subtotal": 1449,
+        "serviceCharge": 145,
+        "taxes": [
+          {
+            "code": "SR6",
+            "taxableAmount": 1449,
+            "tax": 87
+          }
+        ],
+        "taxTotal": 87,
+        "total": 1681,
+        "cash": {
+          "due": 1680,
+          "rounding": -1
+        },
+        "card": {
+          "due": 1681
+        }
+      }
+    },
+    {
+      "id": "R1",
+      "scenario": "Retail, tax-inclusive prices, no service charge, 20 items not taxable, with an open price and a custom amount (proposed 2026-12-01, to be confirmed)",
+      "input": {
+        "pricing": "inclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Mineral water 500ml",
+            "unitPrice": 180,
+            "quantity": 12,
+            "taxCode": "NT"
+          },
+          {
+            "id": "l2",
+            "name": "Biscuits",
+            "unitPrice": 450,
+            "quantity": 5,
+            "taxCode": "NT"
+          },
+          {
+            "id": "l3",
+            "name": "Open price item",
+            "unitPrice": 1290,
+            "quantity": 1,
+            "taxCode": "NT"
+          },
+          {
+            "id": "l4",
+            "name": "Custom amount",
+            "unitPrice": 1000,
+            "quantity": 1,
+            "taxCode": "NT"
+          },
+          {
+            "id": "l5",
+            "name": "Instant noodles",
+            "unitPrice": 399,
+            "quantity": 1,
+            "taxCode": "NT"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 7099,
+        "discountTotal": 0,
+        "subtotal": 7099,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "NT",
+            "taxableAmount": 7099,
+            "tax": 0
+          }
+        ],
+        "taxTotal": 0,
+        "total": 7099,
+        "cash": {
+          "due": 7100,
+          "rounding": 1
+        },
+        "card": {
+          "due": 7099
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "scenario": "Retail, tax-inclusive prices, not taxable goods with a custom amount and an open price at 8% (proposed 2026-12-01, to be confirmed)",
+      "input": {
+        "pricing": "inclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Bread",
+            "unitPrice": 650,
+            "quantity": 2,
+            "taxCode": "NT"
+          },
+          {
+            "id": "l2",
+            "name": "Custom amount",
+            "unitPrice": 1000,
+            "quantity": 1,
+            "taxCode": "SR8"
+          },
+          {
+            "id": "l3",
+            "name": "Open price item",
+            "unitPrice": 1499,
+            "quantity": 1,
+            "taxCode": "SR8"
+          }
+        ]
+      },
+      "expected": {
+        "itemsTotal": 3799,
+        "discountTotal": 0,
+        "subtotal": 3799,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "SR8",
+            "taxableAmount": 2314,
+            "tax": 185
+          },
+          {
+            "code": "NT",
+            "taxableAmount": 1300,
+            "tax": 0
+          }
+        ],
+        "taxTotal": 185,
+        "total": 3799,
+        "cash": {
+          "due": 3800,
+          "rounding": 1
+        },
+        "card": {
+          "due": 3799
+        }
+      }
+    },
+    {
+      "id": "W1",
+      "scenario": "Retail, tax-inclusive prices, not taxable goods sold by weight: 0.346 kg at RM12.90/kg and an exact half sen at RM9.98/kg, both half up once per line (ADR 0039) (proposed 2026-12-02, to be confirmed)",
+      "input": {
+        "pricing": "inclusive",
+        "serviceChargeBasisPoints": 0,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Prawns",
+            "unitPrice": 1290,
+            "quantity": 346,
+            "unit": "kg",
+            "taxCode": "NT"
+          },
+          {
+            "id": "l2",
+            "name": "Chicken",
+            "unitPrice": 998,
+            "quantity": 250,
+            "unit": "kg",
+            "taxCode": "NT"
+          },
+          {
+            "id": "l3",
+            "name": "Bread",
+            "unitPrice": 650,
+            "quantity": 2,
+            "taxCode": "NT"
+          }
+        ]
+      },
+      "expected": {
+        "lineAmounts": {
+          "l1": 446,
+          "l2": 250,
+          "l3": 1300
+        },
+        "itemsTotal": 1996,
+        "discountTotal": 0,
+        "subtotal": 1996,
+        "serviceCharge": 0,
+        "taxes": [
+          {
+            "code": "NT",
+            "taxableAmount": 1996,
+            "tax": 0
+          }
+        ],
+        "taxTotal": 0,
+        "total": 1996,
+        "cash": {
+          "due": 1995,
+          "rounding": -1
+        },
+        "card": {
+          "due": 1996
+        }
+      }
+    },
+    {
+      "id": "W2",
+      "scenario": "Dine-in, tax-exclusive prices, 10% service charge, SST 6%, a fish sold by weight: 0.850 kg at RM68.00/kg (ADR 0039) (proposed 2026-12-02, to be confirmed)",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 1000,
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Ikan siakap",
+            "unitPrice": 6800,
+            "quantity": 850,
+            "unit": "kg",
+            "taxCode": "SR6"
+          },
+          {
+            "id": "l2",
+            "name": "Teh tarik",
+            "unitPrice": 320,
+            "quantity": 2,
+            "taxCode": "SR6"
+          }
+        ]
+      },
+      "expected": {
+        "lineAmounts": {
+          "l1": 5780,
+          "l2": 640
+        },
+        "itemsTotal": 6420,
+        "discountTotal": 0,
+        "subtotal": 6420,
+        "serviceCharge": 642,
+        "taxes": [
+          {
+            "code": "SR6",
+            "taxableAmount": 6420,
+            "tax": 385
+          }
+        ],
+        "taxTotal": 385,
+        "total": 7447,
+        "cash": {
+          "due": 7445,
+          "rounding": -2
+        },
+        "card": {
+          "due": 7447
+        }
+      }
+    },
+    {
+      "id": "W3",
+      "scenario": "Tax-exclusive prices, no service charge, SST 8%, a 10% line discount on a weighed line (1.235 kg at RM25.90/kg, 3198.65 sen, up) and an RM5 bill discount (ADR 0039) (proposed 2026-12-02, to be confirmed)",
+      "input": {
+        "pricing": "exclusive",
+        "serviceChargeBasisPoints": 0,
+        "billDiscount": {
+          "type": "amount",
+          "amount": 500
+        },
+        "lines": [
+          {
+            "id": "l1",
+            "name": "Beef",
+            "unitPrice": 2590,
+            "quantity": 1235,
+            "unit": "kg",
+            "taxCode": "SR8",
+            "discount": {
+              "type": "percent",
+              "basisPoints": 1000
+            }
+          },
+          {
+            "id": "l2",
+            "name": "Prawns",
+            "unitPrice": 1290,
+            "quantity": 346,
+            "unit": "kg",
+            "taxCode": "SR8"
+          }
+        ]
+      },
+      "expected": {
+        "lineAmounts": {
+          "l1": 3199,
+          "l2": 446
+        },
+        "itemsTotal": 3645,
+        "discountTotal": 820,
+        "subtotal": 2825,
+        "serviceCharge": 0,
+        "lineDiscounts": {
+          "l1": 753,
+          "l2": 67
+        },
+        "taxes": [
+          {
+            "code": "SR8",
+            "taxableAmount": 2825,
+            "tax": 226
+          }
+        ],
+        "taxTotal": 226,
+        "total": 3051,
+        "cash": {
+          "due": 3050,
+          "rounding": -1
+        },
+        "card": {
+          "due": 3051
+        }
+      }
+    }
+  ],
+  "splitTenders": [
+    {
+      "id": "V5",
+      "scenario": "V1 paid 10.00 by card, the rest in cash: only the cash remainder is rounded",
+      "billTotal": 1868,
+      "payments": [
+        {
+          "method": "card",
+          "amount": 1000
+        }
+      ],
+      "expected": {
+        "cashRemainder": 868,
+        "cashDue": 870,
+        "rounding": 2,
+        "totalCollected": 1870
+      }
+    }
+  ],
+  "cashRounding": {
+    "id": "V7",
+    "scenario": "5-sen cash rounding table",
+    "cases": [
+      [1860, 1860],
+      [1861, 1860],
+      [1862, 1860],
+      [1863, 1865],
+      [1864, 1865],
+      [1865, 1865],
+      [1866, 1865],
+      [1867, 1865],
+      [1868, 1870],
+      [1869, 1870]
+    ]
+  },
+  "splits": {
+    "description": "Split bills (ADR 0025), confirmed by the human after M10. A bill is computed once; its parts are shares of it. Items: each line's tax and service charge (as allocated on the bill) are divided by units. Equal and amount: the part totals come first, then the bill's taxable amount and tax per code and its service charge are divided in proportion, by the largest remainder method. Cash rounding applies per part, only to parts paid in cash.",
+    "cases": [
+      {
+        "id": "S1",
+        "scenario": "V1 split equally in two",
+        "bill": "V1",
+        "split": {
+          "by": "equal",
+          "parts": [
+            {
+              "partId": "p1"
+            },
+            {
+              "partId": "p2"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 934,
+            "serviceCharge": 80,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 805,
+                "tax": 49
+              }
+            ],
+            "cash": {
+              "due": 935,
+              "rounding": 1
+            }
+          },
+          {
+            "total": 934,
+            "serviceCharge": 81,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 805,
+                "tax": 48
+              }
+            ],
+            "cash": {
+              "due": 935,
+              "rounding": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "scenario": "V1 split by items: nasi lemak, then teh tarik",
+        "bill": "V1",
+        "split": {
+          "by": "items",
+          "parts": [
+            {
+              "partId": "p1",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 1
+                }
+              ]
+            },
+            {
+              "partId": "p2",
+              "lines": [
+                {
+                  "lineId": "l2",
+                  "units": 1,
+                  "of": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 1497,
+            "serviceCharge": 129,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 1290,
+                "tax": 78
+              }
+            ],
+            "cash": {
+              "due": 1495,
+              "rounding": -2
+            }
+          },
+          {
+            "total": 371,
+            "serviceCharge": 32,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 320,
+                "tax": 19
+              }
+            ],
+            "cash": {
+              "due": 370,
+              "rounding": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "S3",
+        "scenario": "V1 with the nasi lemak shared by two and the teh tarik on the second part",
+        "bill": "V1",
+        "split": {
+          "by": "items",
+          "parts": [
+            {
+              "partId": "p1",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 2
+                }
+              ]
+            },
+            {
+              "partId": "p2",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 2
+                },
+                {
+                  "lineId": "l2",
+                  "units": 1,
+                  "of": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 749,
+            "serviceCharge": 65,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 645,
+                "tax": 39
+              }
+            ],
+            "cash": {
+              "due": 750,
+              "rounding": 1
+            }
+          },
+          {
+            "total": 1119,
+            "serviceCharge": 96,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 965,
+                "tax": 58
+              }
+            ],
+            "cash": {
+              "due": 1120,
+              "rounding": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "scenario": "V1: one guest pays RM10.00, the other the rest",
+        "bill": "V1",
+        "split": {
+          "by": "amount",
+          "parts": [
+            {
+              "partId": "p1",
+              "amount": 1000
+            },
+            {
+              "partId": "p2"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 1000,
+            "serviceCharge": 86,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 862,
+                "tax": 52
+              }
+            ],
+            "cash": {
+              "due": 1000,
+              "rounding": 0
+            }
+          },
+          {
+            "total": 868,
+            "serviceCharge": 75,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 748,
+                "tax": 45
+              }
+            ],
+            "cash": {
+              "due": 870,
+              "rounding": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "S5",
+        "scenario": "V2 (two tax codes) split equally in three",
+        "bill": "V2",
+        "split": {
+          "by": "equal",
+          "parts": [
+            {
+              "partId": "p1"
+            },
+            {
+              "partId": "p2"
+            },
+            {
+              "partId": "p3"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 461,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 350,
+                "tax": 21
+              },
+              {
+                "code": "SR8",
+                "taxableAmount": 83,
+                "tax": 7
+              }
+            ],
+            "cash": {
+              "due": 460,
+              "rounding": -1
+            }
+          },
+          {
+            "total": 461,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 350,
+                "tax": 21
+              },
+              {
+                "code": "SR8",
+                "taxableAmount": 84,
+                "tax": 6
+              }
+            ],
+            "cash": {
+              "due": 460,
+              "rounding": -1
+            }
+          },
+          {
+            "total": 461,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 350,
+                "tax": 21
+              },
+              {
+                "code": "SR8",
+                "taxableAmount": 83,
+                "tax": 7
+              }
+            ],
+            "cash": {
+              "due": 460,
+              "rounding": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "S6",
+        "scenario": "V6 (10% bill discount) split by items",
+        "bill": "V6",
+        "split": {
+          "by": "items",
+          "parts": [
+            {
+              "partId": "p1",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 1
+                }
+              ]
+            },
+            {
+              "partId": "p2",
+              "lines": [
+                {
+                  "lineId": "l2",
+                  "units": 1,
+                  "of": 1
+                }
+              ]
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 1348,
+            "serviceCharge": 117,
+            "discount": 129,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 1161,
+                "tax": 70
+              }
+            ],
+            "cash": {
+              "due": 1350,
+              "rounding": 2
+            }
+          },
+          {
+            "total": 333,
+            "serviceCharge": 28,
+            "discount": 32,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 288,
+                "tax": 17
+              }
+            ],
+            "cash": {
+              "due": 335,
+              "rounding": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "S7",
+        "scenario": "V3 (tax-inclusive) split equally in three",
+        "bill": "V3",
+        "split": {
+          "by": "equal",
+          "parts": [
+            {
+              "partId": "p1"
+            },
+            {
+              "partId": "p2"
+            },
+            {
+              "partId": "p3"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 354,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 334,
+                "tax": 20
+              }
+            ],
+            "cash": {
+              "due": 355,
+              "rounding": 1
+            }
+          },
+          {
+            "total": 353,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 333,
+                "tax": 20
+              }
+            ],
+            "cash": {
+              "due": 355,
+              "rounding": 2
+            }
+          },
+          {
+            "total": 353,
+            "serviceCharge": 0,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 333,
+                "tax": 20
+              }
+            ],
+            "cash": {
+              "due": 355,
+              "rounding": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "WS1",
+        "scenario": "W2 split by items in two: the weighed fish shared (one unit, half each, ADR 0039) and one teh tarik each (proposed 2026-12-02, to be confirmed)",
+        "bill": "W2",
+        "split": {
+          "by": "items",
+          "parts": [
+            {
+              "partId": "p1",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 2
+                },
+                {
+                  "lineId": "l2",
+                  "units": 1,
+                  "of": 2
+                }
+              ]
+            },
+            {
+              "partId": "p2",
+              "lines": [
+                {
+                  "lineId": "l1",
+                  "units": 1,
+                  "of": 2
+                },
+                {
+                  "lineId": "l2",
+                  "units": 1,
+                  "of": 2
+                }
+              ]
+            }
+          ]
+        },
+        "expected": [
+          {
+            "total": 3724,
+            "serviceCharge": 321,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 3210,
+                "tax": 193
+              }
+            ],
+            "cash": {
+              "due": 3725,
+              "rounding": 1
+            }
+          },
+          {
+            "total": 3723,
+            "serviceCharge": 321,
+            "discount": 0,
+            "taxes": [
+              {
+                "code": "SR6",
+                "taxableAmount": 3210,
+                "tax": 192
+              }
+            ],
+            "cash": {
+              "due": 3725,
+              "rounding": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scaleLabels": {
+    "description": "Scale labels (ADR 0039) (proposed 2026-12-02, to be confirmed): EAN-13 codes starting 20 to 29 read by an outlet's rules. A layout's letters: P prefix, I item code (read as a number), X a price check digit (ignored), V the value, C the EAN-13 check digit. A price is the value with the rule's decimals, in sen; a weight is in thousandths of the product's unit. A code no rule's prefix matches, including a shop's own 040-049 codes, is not a label (null).",
+    "rules": [
+      {
+        "prefix": "21",
+        "embedded": "price",
+        "layout": "PPIIIIIVVVVVC",
+        "decimals": 2
+      },
+      {
+        "prefix": "22",
+        "embedded": "weight",
+        "layout": "PPIIIIIVVVVVC",
+        "decimals": 3
+      },
+      {
+        "prefix": "23",
+        "embedded": "price",
+        "layout": "PPIIIIXVVVVVC",
+        "decimals": 2
+      }
+    ],
+    "cases": [
+      [
+        "2101234004456",
+        {
+          "embedded": "price",
+          "itemCode": 1234,
+          "price": 445
+        }
+      ],
+      [
+        "2201234003463",
+        {
+          "embedded": "weight",
+          "itemCode": 1234,
+          "quantity": 346
+        }
+      ],
+      [
+        "2201234012359",
+        {
+          "embedded": "weight",
+          "itemCode": 1234,
+          "quantity": 1235
+        }
+      ],
+      [
+        "2300123456783",
+        {
+          "embedded": "price",
+          "itemCode": 12,
+          "price": 45678
+        }
+      ],
+      ["2012345123458", null],
+      ["0401234567893", null]
+    ]
+  }
+}

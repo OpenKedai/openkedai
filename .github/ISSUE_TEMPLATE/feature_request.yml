@@ -1,0 +1,37 @@
+name: Feature request
+description: Something OpenKedai should do, or do differently.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. What helps most is the problem in your shop, in your own words,
+        more than a finished design. Please don't post real customer data or secrets.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you're trying to do, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like
+      description: How it could work. Other systems you've used that do it well are useful too.
+    validations:
+      required: true
+  - type: input
+    id: shop
+    attributes:
+      label: Your kind of shop
+      description: Optional. For example a café, a restaurant with tables, a kiosk, a minimart.
+  - type: input
+    id: setup
+    attributes:
+      label: How you run OpenKedai
+      description: Optional. The version, how the hub is run (no hub, a mini PC, Docker, a cloud service) and the devices.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else

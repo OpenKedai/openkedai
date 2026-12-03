@@ -1,0 +1,10 @@
+[INIT][FS .][BOLD][SIZE 2x2]Table 12
+[/SIZE][/BOLD]Order SABC  27/10/2026 12:31
+Aminah
+================================================
+[BOLD][SIZE 1x2]2 x Nasi Lemak
+[/SIZE][/BOLD]  - Telur mata
+  * no cucumber
+[BOLD][SIZE 1x2]VOID 1 x Teh Tarik
+[/SIZE][/BOLD]  - Kurang manis
+[ALIGN left][FEED 4][CUT partial]

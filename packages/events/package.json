@@ -1,0 +1,19 @@
+{
+  "name": "@openkedai/events",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zod schemas for OpenKedai events, and creating events with ULIDs and device sequence numbers.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openkedai/core": "workspace:*",
+    "ulid": "3.0.2",
+    "zod": "4.6.7"
+  }
+}

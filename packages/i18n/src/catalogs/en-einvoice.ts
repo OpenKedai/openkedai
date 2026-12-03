@@ -1,0 +1,78 @@
+/**
+ * English messages for e-invoicing (LHDN MyInvois): the business details an e-invoice names as
+ * the supplier. Part of the `en` catalog, kept apart so each file stays short.
+ */
+export const enEInvoice = {
+  "office.nav.einvoice": "E-invoicing",
+  "office.einvoice.title": "E-invoicing (MyInvois)",
+  "office.einvoice.hint":
+    "MyInvois e-invoices name your business as the supplier. Fill in these details as registered with LHDN and SSM. Nothing is sent to MyInvois until you enter your MyInvois keys in Plugins.",
+  "office.einvoice.business": "Business",
+  "office.einvoice.legalName": "Registered name",
+  "office.einvoice.legalNameHint": "As registered with SSM. It may differ from the shop's name.",
+  "office.einvoice.tin": "Tax identification number (TIN)",
+  "office.einvoice.tinHint": "From MyTax, for example C12345678900.",
+  "office.einvoice.idType": "Registered with",
+  "office.einvoice.idType.BRN": "Business registration number (SSM)",
+  "office.einvoice.idType.NRIC": "MyKad number",
+  "office.einvoice.idType.PASSPORT": "Passport number",
+  "office.einvoice.idType.ARMY": "Army number",
+  "office.einvoice.idNumber": "Registration number",
+  "office.einvoice.activityCode": "MSIC code",
+  "office.einvoice.activityCodeHint":
+    "The 5-digit industry code on your registration, for example 56302 for a coffee shop.",
+  "office.einvoice.activity": "Business activity",
+  "office.einvoice.email": "Email (optional)",
+  "office.einvoice.address": "Registered address",
+  "office.einvoice.addressLine": "Address line {n}",
+  "office.einvoice.city": "City",
+  "office.einvoice.postcode": "Postcode",
+  "office.einvoice.state": "State",
+  "office.einvoice.choose": "Choose…",
+  "office.einvoice.fromSettings":
+    "The phone number and SST number on e-invoices are the ones in Shop settings.",
+  "office.einvoice.openSettings": "Open Shop settings",
+  "office.einvoice.taxTypes": "Tax types",
+  "office.einvoice.taxTypesHint":
+    "How each tax code is reported to MyInvois. Keep the defaults unless your tax adviser says otherwise.",
+  "office.einvoice.taxTypeDefault": "{name} (default)",
+  "office.einvoice.taxType.01": "Sales tax",
+  "office.einvoice.taxType.02": "Service tax",
+  "office.einvoice.taxType.06": "Not applicable",
+  "office.einvoice.taxType.E": "Tax exemption",
+  "office.einvoice.ready": "These details are ready for e-invoices.",
+  "office.einvoice.notReady":
+    "Some details are missing or not valid, so e-invoices can't be made yet.",
+  "office.einvoice.ownerOnly": "Only an owner can change these details.",
+  "office.einvoice.problem.required": "Required.",
+  "office.einvoice.problem.tooLong": "Too long.",
+  "office.einvoice.problem.format": "Not in the right format.",
+  "office.einvoice.problem.unknown": "Not a code MyInvois knows.",
+  "office.einvoice.problem.phone":
+    "Add a phone number of 8 to 20 digits in Shop settings, for example 03-1234 5678.",
+  "office.einvoice.problem.sst": "The SST number in Shop settings is longer than 35 characters.",
+  "office.einvoice.send.title": "Sending to MyInvois",
+  "office.einvoice.send.off":
+    "Sending is off. To send a consolidated e-invoice each month, enter your MyInvois client ID and secret in Plugins, under MyInvois e-invoices.",
+  "office.einvoice.send.openPlugins": "Open Plugins",
+  "office.einvoice.send.sandbox": "This hub sends to MyInvois's sandbox, for testing.",
+  "office.einvoice.send.dueDay": "Sent on day {day} of the month, or soon after.",
+  "office.einvoice.send.state.not sent": "not sent yet",
+  "office.einvoice.send.state.checking": "sent, MyInvois is checking it",
+  "office.einvoice.send.state.valid": "accepted by MyInvois",
+  "office.einvoice.send.state.problem": "MyInvois didn't accept it",
+  "office.einvoice.send.state.empty": "no sales to send",
+  "office.einvoice.send.blocker.profile":
+    "Fill in the business details above before e-invoices can be sent.",
+  "office.einvoice.send.blocker.busy": "MyInvois is busy. The hub tries again shortly.",
+  "office.einvoice.send.blocker.error": "The hub couldn't send to MyInvois: {message}",
+  "office.einvoice.send.month": "Month",
+  "office.einvoice.send.status": "Status",
+  "office.einvoice.send.receipts": "Receipts",
+  "office.einvoice.send.total": "Total",
+  "office.einvoice.send.document": "e-Invoice {number}",
+  "office.einvoice.send.again": "Send again",
+  "office.einvoice.send.now": "Send now",
+  "office.einvoice.send.sent": "Sent. MyInvois usually checks it within a few minutes.",
+  "office.einvoice.send.nothing": "There were no sales to send that month.",
+} as const;

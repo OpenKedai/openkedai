@@ -1,0 +1,17 @@
+{
+  "name": "@openkedai/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Message catalogs for English, Malay and Simplified Chinese.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript6": "npm:typescript@~6.0.3"
+  }
+}

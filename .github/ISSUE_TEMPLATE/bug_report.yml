@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in OpenKedai doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please don't post real customer data, receipts with real
+        names or phone numbers, passwords, API keys, pairing codes or backup keys: made-up data
+        is enough. For a security problem, don't open an issue: see the
+        [security policy](https://github.com/OpenKedai/openkedai/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release you installed, or the hub's `serverVersion` at `http://<hub>:8080/api/hub`; and the app's version if it differs.
+      placeholder: 0.1.0-alpha.1
+    validations:
+      required: true
+  - type: dropdown
+    id: hub
+    attributes:
+      label: How the hub is run
+      options:
+        - No hub (one device on its own)
+        - Docker (on a mini PC, NAS or server)
+        - Linux installer (a mini PC, Raspberry Pi or server)
+        - A cloud service (Render, Railway, Fly.io, DigitalOcean or another)
+        - Built from source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      description: Where the problem shows, for example an Android tablet's model and Android version, an iPad and its iPadOS version, or a browser for the back office.
+      placeholder: Samsung Galaxy Tab A9, Android 14
+  - type: input
+    id: hardware
+    attributes:
+      label: Printer, scanner or other hardware (if it's involved)
+      placeholder: Network ESC/POS printer, 80 mm
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Tap …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Error messages, and the hub's log around the time if you have it. Check it for secrets first.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, how often it happens, whether the device was offline.

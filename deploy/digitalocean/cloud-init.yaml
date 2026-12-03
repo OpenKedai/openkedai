@@ -1,0 +1,9 @@
+#cloud-config
+# DigitalOcean Droplet (or any cloud server that takes "user data"): installs the OpenKedai hub
+# on first boot. Guide: docs/self-hosting/digitalocean.md
+# Afterwards the setup code is in: journalctl -u openkedai | grep setupCode
+package_update: true
+packages:
+  - curl
+runcmd:
+  - curl -fsSL https://raw.githubusercontent.com/OpenKedai/openkedai/main/deploy/install.sh | sh

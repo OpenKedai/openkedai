@@ -1,0 +1,14 @@
+{
+  "name": "@openkedai/plugin-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types and helpers for writing OpenKedai server plugins. MIT licensed, no runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

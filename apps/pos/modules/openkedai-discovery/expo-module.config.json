@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["OpenKedaiDiscoveryModule"]
+  },
+  "android": {
+    "modules": ["org.openkedai.discovery.OpenKedaiDiscoveryModule"]
+  }
+}

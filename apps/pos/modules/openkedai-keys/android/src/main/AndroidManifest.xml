@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Reads the app's own key events through its window: it needs no permission. -->
+</manifest>

@@ -1,0 +1,31 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x2]Kedai Kopi
+Aminah
+[/SIZE][/BOLD]12 Jalan Bunga Raya, 50250 Kuala
+Lumpur
+03-1234 5678
+SST No. W10-1808-32000123
+[ALIGN left]--------------------------------
+Receipt K1-T1-0001/1
+27/10/2026 12:30
+Served by Aminah
+Dine-in - Table 12
+[BOLD]Seat 2, part 1 of 2
+[/BOLD]--------------------------------
+1 x Nasi Lemak             12.90
+1 x Satay platter (1/2)     6.00
+--------------------------------
+Subtotal                   16.10
+Service charge 10%          1.61
+SST SR6 6%                  0.97
+[BOLD][SIZE 1x2]Total                    RM18.68
+[/SIZE][/BOLD]Rounding adj.               0.02
+Card                       10.00
+  Ref AUTH 123
+Cash                       10.00
+Change                      1.30
+--------------------------------
+SST summary
+SR6 6% on 16.10             0.97
+--------------------------------
+[ALIGN center]Terima kasih! Sila datang lagi.
+[ALIGN left][FEED 4]

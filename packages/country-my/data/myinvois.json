@@ -1,0 +1,90 @@
+{
+  "source": "https://sdk.myinvois.hasil.gov.my/codes/ (checked 2026-10-28)",
+  "taxTypes": {
+    "SR6": { "type": "02" },
+    "SR8": { "type": "02" },
+    "ZR": { "type": "E", "exemption": "Zero-rated supply" },
+    "EX": { "type": "E", "exemption": "Exempt supply" },
+    "NT": { "type": "06" }
+  },
+  "taxTypeNames": {
+    "01": "Sales tax",
+    "02": "Service tax",
+    "06": "Not applicable",
+    "E": "Tax exemption"
+  },
+  "paymentModes": {
+    "cash": "01",
+    "card": "04",
+    "qr": "03",
+    "ewallet": "06",
+    "other": "08"
+  },
+  "classification": { "sale": "022", "consolidated": "004", "voucher": "044" },
+  "defaultUnit": "C62",
+  "units": [
+    ["C62", "One"],
+    ["EA", "Each"],
+    ["H87", "Piece"],
+    ["XUN", "Unit"],
+    ["SET", "Set"],
+    ["PR", "Pair"],
+    ["DZN", "Dozen"],
+    ["XCU", "Cup"],
+    ["XBO", "Bottle"],
+    ["XCX", "Can"],
+    ["XBX", "Box"],
+    ["XPA", "Packet"],
+    ["XPK", "Package"],
+    ["XBG", "Bag"],
+    ["KGM", "Kilogram"],
+    ["GRM", "Gram"],
+    ["LTR", "Litre"],
+    ["MLT", "Millilitre"],
+    ["MTR", "Metre"],
+    ["HUR", "Hour"]
+  ],
+  "states": [
+    ["01", "Johor"],
+    ["02", "Kedah"],
+    ["03", "Kelantan"],
+    ["04", "Melaka"],
+    ["05", "Negeri Sembilan"],
+    ["06", "Pahang"],
+    ["07", "Pulau Pinang"],
+    ["08", "Perak"],
+    ["09", "Perlis"],
+    ["10", "Selangor"],
+    ["11", "Terengganu"],
+    ["12", "Sabah"],
+    ["13", "Sarawak"],
+    ["14", "Wilayah Persekutuan Kuala Lumpur"],
+    ["15", "Wilayah Persekutuan Labuan"],
+    ["16", "Wilayah Persekutuan Putrajaya"]
+  ],
+  "generalTins": {
+    "consumer": "EI00000000010",
+    "foreignBuyer": "EI00000000020",
+    "foreignSupplier": "EI00000000030",
+    "government": "EI00000000040"
+  },
+  "suggestedMsic": [
+    "56101",
+    "56102",
+    "56103",
+    "56106",
+    "56107",
+    "56210",
+    "56290",
+    "56301",
+    "56302",
+    "56303",
+    "56309",
+    "47111",
+    "47113",
+    "47114",
+    "47216",
+    "47219",
+    "47222"
+  ]
+}

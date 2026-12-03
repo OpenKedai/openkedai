@@ -1,0 +1,43 @@
+{
+  "name": "@openkedai/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Database schema, migrations and storage adapters (better-sqlite3 on the server, expo-sqlite on devices).",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./better-sqlite3": "./src/sqlite/better-sqlite3.ts",
+    "./testing": "./src/event-store/contract.ts",
+    "./stock-testing": "./src/stock/bulk.ts",
+    "./expo-sqlite": "./src/sqlite/expo-sqlite.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate && node scripts/embed-migrations.ts",
+    "typecheck": "tsc --noEmit",
+    "db:embed": "node scripts/embed-migrations.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@openkedai/core": "workspace:*",
+    "@openkedai/i18n": "workspace:*",
+    "better-sqlite3": "13.0.3",
+    "drizzle-orm": "0.45.4",
+    "ulid": "3.0.2",
+    "@openkedai/escpos": "workspace:*",
+    "@openkedai/printer": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "drizzle-kit": "0.31.11",
+    "vitest": "5.0.5"
+  },
+  "peerDependencies": {
+    "expo-sqlite": "*"
+  },
+  "peerDependenciesMeta": {
+    "expo-sqlite": {
+      "optional": true
+    }
+  }
+}

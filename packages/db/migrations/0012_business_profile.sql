@@ -1,0 +1,1 @@
+ALTER TABLE `outlets` ADD `business_profile` text;

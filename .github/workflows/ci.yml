@@ -1,0 +1,42 @@
+name: CI
+
+# CI minutes are limited, so the full pipeline runs only on main (and by hand).
+# Before pushing any branch, run the same checks locally with `pnpm check`.
+# The runner comes from the LINUX_RUNNER repository variable (default ubuntu-latest), so a
+# different provider is a settings change. Releases: release.yml.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build, POS bundle
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @openkedai/pos bundle
+        env:
+          CI: "1"

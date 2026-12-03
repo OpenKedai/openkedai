@@ -1,0 +1,21 @@
+{
+  "name": "@openkedai/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed client for the OpenKedai server API, used by the POS app and the back office.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@openkedai/core": "workspace:*",
+    "@openkedai/db": "workspace:*",
+    "@openkedai/events": "workspace:*",
+    "@openkedai/sync": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

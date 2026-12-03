@@ -1,0 +1,14 @@
+{
+  "name": "@openkedai/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure domain logic: money, tax, rounding, events and projections. No I/O and no dependencies.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
+  }
+}

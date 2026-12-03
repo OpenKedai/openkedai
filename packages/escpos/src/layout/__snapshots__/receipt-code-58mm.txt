@@ -1,0 +1,22 @@
+[INIT][FS .][ALIGN center][BOLD][SIZE 2x2]Kedai Runcit
+Aminah
+[/SIZE][/BOLD]12 Jalan Bunga Raya, 50250 Kuala
+Lumpur
+[ALIGN left]--------------------------------
+Receipt KL1-T2-0042/2
+02/12/2026 14:03
+Served by Aminah
+--------------------------------
+1 x Milo 1kg               26.90
+--------------------------------
+Subtotal                   26.90
+[BOLD][SIZE 1x2]Total                    RM26.90
+[/SIZE][/BOLD]Cash                       30.00
+Change                      3.10
+--------------------------------
+SST summary
+SR5 5% on 25.62             1.28
+--------------------------------
+[ALIGN center][IMAGE 384x64]KL1-T2-0042/2
+Thank you!
+[ALIGN left][FEED 4]

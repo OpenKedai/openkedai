@@ -1,0 +1,17 @@
+{
+  "name": "@openkedai/printer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Printer driver interface. Native drivers live in apps/pos/modules.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@openkedai/escpos": "workspace:*"
+  }
+}

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/*
+ * "Kopi amber", the brand's palette. Every colour the four pages use is a token from
+ * theme.css, with a light and a dark value: components name roles (`bg-raised`, `text-muted`,
+ * `text-danger`), never colours. src/theme.test.ts checks their contrast in both themes and
+ * that no component names a colour directly.
+ *
+ * Tailwind's stone and green scales stay replaced with the brand's warm neutrals and pandan
+ * green, only so a page written before the tokens still looks right in light until it moves
+ * to them; the test fails on any use of them.
+ */
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --color-brand-50: #fffbeb;
+  --color-brand-100: #fef3c7;
+  --color-brand-600: #d97706;
+  --color-brand-700: #b45309;
+  --color-brand-800: #92400e;
+
+  --color-stone-50: #fffcf7;
+  --color-stone-100: #fff8eb;
+  --color-stone-200: #eadbc4;
+  --color-stone-300: #d9c4a6;
+  --color-stone-400: #a8927c;
+  --color-stone-500: #7d6553;
+  --color-stone-600: #6b5444;
+  --color-stone-700: #533f31;
+  --color-stone-800: #3d2b1f;
+  --color-stone-900: #2b1a10;
+  --color-stone-950: #1c130d;
+
+  --color-green-50: #eef7f1;
+  --color-green-100: #dcefe3;
+  --color-green-200: #bfe0cb;
+  --color-green-600: #2f7d4f;
+  --color-green-700: #2f7d4f;
+  --color-green-800: #255f3d;
+  --color-emerald-50: #eef7f1;
+  --color-emerald-100: #dcefe3;
+  --color-emerald-600: #2f7d4f;
+  --color-emerald-700: #255f3d;
+  --color-emerald-900: #173d27;
+}
+
+:root {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-surface text-ink;
+}
+
+::selection {
+  background-color: var(--ok-primary-tint);
+  color: var(--ok-ink);
+}
+
+/*
+ * One focus ring for everything you can tab to (buttons, links, tabs), on all four pages.
+ * Fields keep their own: a border and a soft ring (ui/controls.tsx).
+ */
+:where(a[href], button, summary, [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ok-focus);
+  outline-offset: 2px;
+}
+
+/* Dialogs, sheets and menus come in softly; only used under motion-safe: (reduced motion: none). */
+@keyframes ok-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ok-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+}
+@keyframes ok-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* The customer display's newest line settles into place (display/OrderLines.tsx). */
+@keyframes ok-arrive {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.5rem);
+    background-color: var(--ok-primary-tint);
+  }
+}
+
+/* Room under the page for the save bar (ui/SaveBar.tsx) while it shows. */
+body:has([data-save-bar]) main {
+  padding-bottom: 5rem;
+}
+
+/* Printing the QR ordering page prints only the table cards (ADR 0028), always light. */
+@media print {
+  body:has(.qr-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.qr-sheet) .qr-sheet,
+  body:has(.qr-sheet) .qr-sheet * {
+    visibility: visible;
+  }
+  body:has(.qr-sheet) .qr-sheet {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+}
