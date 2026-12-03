@@ -5,6 +5,7 @@ import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.ReaderException
+import com.google.zxing.common.GlobalHistogramBinarizer
 import com.google.zxing.common.HybridBinarizer
 
 /** A code read from a frame: its text and its type in the app's names ("qr", "ean13", …). */
@@ -32,7 +33,11 @@ class FrameDecoder(types: Collection<String>) {
     require(rowStride >= width && y.size >= rowStride * (height - 1) + width) { "plane too small" }
     // First upright as seen (the frame as it is, or turned a quarter), then the other way. Bars
     // read only across the rows (each row both ways, so upside down needs nothing), and ZXing's QR
-    // finder sometimes misreads a code one way up that it reads turned a quarter.
+    // detector occasionally misreads a symbol one way up that it reads turned a quarter. Each way
+    // up, ZXing's local-threshold binarizer first, then its global one, which reads some blurred
+    // small codes the first misses. TRY_HARDER is left off: on synthetic clean and degraded
+    // frames it read nothing more with the quarter turn, and doubled the cost of a frame of goods
+    // with no code in it (ADR 0043).
     val sideways = rotationDegrees % 180 != 0
     for (turn in listOf(sideways, !sideways)) {
       val source =
@@ -43,13 +48,15 @@ class FrameDecoder(types: Collection<String>) {
         } else {
           PlanarYUVLuminanceSource(y, rowStride, height, 0, 0, width, height, false)
         }
-      try {
-        val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source)))
-        return DecodedCode(result.text, ScanFormats.nameOf(result.barcodeFormat))
-      } catch (_: ReaderException) {
-        // Not found this way up.
-      } finally {
-        reader.reset()
+      for (bitmap in listOf(BinaryBitmap(HybridBinarizer(source)), BinaryBitmap(GlobalHistogramBinarizer(source)))) {
+        try {
+          val result = reader.decodeWithState(bitmap)
+          return DecodedCode(result.text, ScanFormats.nameOf(result.barcodeFormat))
+        } catch (_: ReaderException) {
+          // Not found this way.
+        } finally {
+          reader.reset()
+        }
       }
     }
     return null

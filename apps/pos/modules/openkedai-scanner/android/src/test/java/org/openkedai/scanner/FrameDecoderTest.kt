@@ -38,7 +38,9 @@ class FrameDecoderTest {
 
   @Test
   fun readsAPairingQrCode() {
-    // ZXing's finder misreads this code upright at every size; the quarter-turn retry reads it.
+    // ZXing's own writer makes this link a level-L symbol that ZXing's detector misreads upright at
+    // every size (its decoder reads it given the modules); the quarter-turn retry reads it. The
+    // app's own pairing QR (level M) reads upright: see DegradedFramesTest.
     val link = "openkedai://pair?c=ABCD2345&h=http%3A%2F%2F192.168.1.20%3A8080"
     val plane = frame(link, BarcodeFormat.QR_CODE, 300, 300)
     assertEquals(DecodedCode(link, "qr"), FrameDecoder(listOf("qr")).decode(plane, 640, 480, 672, 90))
