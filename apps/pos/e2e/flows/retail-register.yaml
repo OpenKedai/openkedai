@@ -26,14 +26,15 @@ name: Shop register with search, a quantity and a weighed item
 - takeScreenshot: 02-search
 - tapOn:
     id: "result-Air Mineral 500ml"
-# The search keeps its text after a tap; clear it to see every item again.
-- runFlow:
-    when:
-      visible:
-        id: register-search-clear
-    commands:
-      - tapOn:
-          id: register-search-clear
+# The search keeps its text after a tap; empty it to see every item again. (Not with its clear
+# button: on an iPad in portrait the field is squeezed to its icon, and the button is cut off.)
+- tapOn:
+    id: register-search
+- eraseText: 10
+- extendedWaitUntil:
+    notVisible:
+      id: "result-Air Mineral 500ml"
+    timeout: 10000
 
 # The Qty pad, then a tap on a tile: three packets of biscuits.
 - tapOn:
@@ -46,7 +47,16 @@ name: Shop register with search, a quantity and a weighed item
 - tapOn:
     id: "product-Biskut Kelapa"
 
-# Sold by weight: the weight sheet asks for kilograms.
+# Sold by weight: the weight sheet asks for kilograms. On a phone the search field still has the
+# keyboard up, and the tile is further down the grid.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: product-Bananas
 - tapOn:
     id: product-Bananas
 - tapOn:

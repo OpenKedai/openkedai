@@ -16,9 +16,10 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 - `tables-split.yaml`: a table added in Settings, its order split equally, two cash parts.
 - `dark-theme.yaml`: the app's dark theme chosen in Settings, then a sale in dark.
 - `languages.yaml`: the set-up screen in Malay and Chinese.
-- `camera-scan.yaml` (tag `camera`, Android): the shop register's camera scanner, asking for the
-  camera, reading a sample item's EAN-13 and adding it, then Stop. The emulator's back camera shows
-  `fixtures/ean-0400000000022.png` (`-camera-back imagefile:<absolute path>`).
+- `camera-scan.yaml` (tag `camera`, Android): the shop register's camera scanner: the camera
+  permission asked for and allowed, the camera view, Stop. The emulator's back camera shows a
+  sample item's EAN-13, `fixtures/ean-0400000000022.png` (`-camera-back imagefile:<absolute
+  path>`); the flow doesn't yet expect it to be read (the API 35 emulator's frames weren't).
 - `join-scan.yaml` (tag `camera`, Android): the pairing screen's QR scanner opens and cancels.
 - `hub.yaml` (tag `hub`): the shop moved to a real hub with its set-up code. It needs a hub:
   `scripts/hub.sh` builds and starts this repository's server on port 8080, and the scripts below
