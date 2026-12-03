@@ -28,11 +28,18 @@ xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/video.mp4" &
 recorder=$!
 sleep 2
 
+# The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE.
+hub=(--exclude-tags hub)
+if [ -n "${E2E_HUB_URL:-}" ]; then
+  hub=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+fi
+
 status=0
 (cd "$out" && maestro --device "$udid" test \
   --format junit --output "$out/junit.xml" \
   --test-output-dir "$out/maestro" \
   --debug-output "$out/maestro-debug" \
+  "${hub[@]}" \
   "$root/apps/pos/e2e/flows") || status=$?
 
 xcrun simctl io "$udid" screenshot "$out/final-screen.png" || true

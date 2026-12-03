@@ -1,0 +1,50 @@
+# Moves the shop on this device to a real hub (this repository's server, started by the
+# workflow) with the hub's set-up code, and sees it connected, synced and live. HUB_URL is how the
+# device reaches the hub: http://10.0.2.2:8080 from the Android emulator, http://localhost:8080
+# from the iOS simulator; the hub's set-up code is HUB_SETUP_CODE.
+appId: com.openkedai.pos
+name: Move the shop to a hub
+tags:
+  - hub
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible: "Outlet code \\(on receipts\\)"
+    timeout: 15000
+# A phone shows Settings' sections as a row that scrolls sideways; a tablet shows them all.
+- runFlow:
+    when:
+      notVisible: "Hub"
+    commands:
+      - swipe:
+          from: "Menu"
+          direction: LEFT
+- tapOn: "Hub"
+- tapOn:
+    id: hub-address
+- inputText: ${HUB_URL}
+- tapOn:
+    id: hub-setup-code
+- inputText: ${HUB_SETUP_CODE}
+- takeScreenshot: 01-hub-form
+- tapOn:
+    id: hub-move
+- extendedWaitUntil:
+    visible: "Connected to E2E hub"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Up to date"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Live updates on"
+    timeout: 30000
+- takeScreenshot: 02-connected

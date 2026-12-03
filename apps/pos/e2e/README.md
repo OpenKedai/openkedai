@@ -5,11 +5,25 @@ simulator, by the same text and test ids as the browser smoke (`scripts/web-smok
 `.github/workflows/mobile-e2e.yml` runs them on GitHub-hosted runners and keeps the screenshots,
 recordings and logs as the run's artifacts.
 
-- `flows/cash-sale.yaml`: a new standalone shop (no hub), a PIN login, two items (one with an
-  option), a shift opened from checkout, an exact cash payment and the receipt.
+One flow per feature, each starting from a cleared app with a new standalone shop
+(`subflows/setup-shop.yaml`), with a screenshot at each step:
+
+- `cash-sale.yaml`: two items (one with an option), a shift opened from checkout, exact cash, the
+  receipt's total.
+- `shift-z-report.yaml`: a shift opened from the staff menu, cash out, the count, the Z-report.
+- `refund.yaml`: a cash sale refunded in full from its receipt.
+- `retail-register.yaml`: the shop register: search, the Qty pad, a weighed item, cash.
+- `tables-split.yaml`: a table added in Settings, its order split equally, two cash parts.
+- `dark-theme.yaml`: the app's dark theme chosen in Settings, then a sale in dark.
+- `languages.yaml`: the set-up screen in Malay and Chinese.
+- `hub.yaml` (tag `hub`): the shop moved to a real hub with its set-up code. It needs a hub:
+  `scripts/hub.sh` builds and starts this repository's server on port 8080, and the scripts below
+  run the flow only when `E2E_HUB_URL` says how the device reaches it (`http://10.0.2.2:8080` from
+  an Android emulator, `http://localhost:8080` from an iOS simulator) with `E2E_HUB_SETUP_CODE`
+  (`E2EH-2345` by default in `hub.sh`).
 
 Not covered, because a simulator can't do it: the camera (pairing QR, barcode scans), a hub found
-over mDNS on a shop's network, and printing to a real printer.
+over mDNS on a shop's network, printing to a real printer, card readers and haptics.
 
 ## Running them locally
 
@@ -36,6 +50,9 @@ npx expo prebuild --platform ios
 bash e2e/scripts/ios.sh       # creates and boots a simulator, installs, runs the flows
 ```
 
+`E2E_DEVICE` picks the simulator (default `iPhone 17 Pro`; the workflow uses an iPad).
+
 Both scripts put screenshots, a recording, the device's log and Maestro's debug output in
-`apps/pos/.e2e/` (or `$E2E_OUT`). With an app already installed, `maestro test e2e/flows` is enough.
-Each flow starts with `clearState`, so it sets the shop up from scratch every time.
+`apps/pos/.e2e/` (or `$E2E_OUT`). With an app already installed,
+`maestro test --exclude-tags hub e2e/flows` is enough, or `maestro test e2e/flows/refund.yaml`
+for one flow.

@@ -1,0 +1,45 @@
+# Sells one item for cash, then refunds all of it from the receipt.
+appId: com.openkedai.pos
+name: Refund a cash sale
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 30000
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- takeScreenshot: 01-receipt
+
+- scrollUntilVisible:
+    element:
+      id: refund
+- tapOn:
+    id: refund
+- tapOn: "Everything"
+- tapOn:
+    id: refund-reason
+- inputText: "Too spicy"
+- tapOn: "Everything"
+- takeScreenshot: 02-refund
+- scrollUntilVisible:
+    element:
+      id: refund-confirm
+- tapOn:
+    id: refund-confirm
+- extendedWaitUntil:
+    visible: "Refunded RM.*"
+    timeout: 15000
+- takeScreenshot: 03-refunded

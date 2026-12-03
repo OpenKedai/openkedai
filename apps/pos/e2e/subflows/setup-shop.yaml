@@ -1,0 +1,45 @@
+# A new standalone shop (no hub), from a cleared app to the PIN pad. KIND is "restaurant" (the
+# default, with the sample café menu) or "retail" (sample goods).
+appId: com.openkedai.pos
+env:
+  KIND: restaurant
+  SHOP: Kedai Kopi Aminah
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 120000
+- tapOn:
+    id: setup-outlet-name
+- inputText: ${SHOP}
+- tapOn:
+    id: setup-owner-name
+- inputText: "Aminah"
+- tapOn:
+    id: setup-pin
+- inputText: "1234"
+# The number pad covers the fields below and has no key to close it (iOS): tap outside the
+# fields to put it away, as a person would, then scroll down.
+- tapOn: "Set up your shop"
+- scrollUntilVisible:
+    element:
+      id: setup-sst
+- tapOn:
+    id: setup-sst
+- inputText: "W10-1808-32000123"
+- tapOn: "Set up your shop"
+- scrollUntilVisible:
+    element:
+      id: setup-kind-${KIND}
+- tapOn:
+    id: setup-kind-${KIND}
+- scrollUntilVisible:
+    element:
+      id: setup-start
+- takeScreenshot: setup
+- tapOn:
+    id: setup-start
+- extendedWaitUntil:
+    visible: "Enter your PIN"
+    timeout: 30000

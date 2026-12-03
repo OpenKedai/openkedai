@@ -1,0 +1,37 @@
+# The set-up screen in Malay and in Chinese, then back to English.
+appId: com.openkedai.pos
+name: Set-up screen in Malay and Chinese
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 120000
+- tapOn: "Bahasa Melayu"
+- extendedWaitUntil:
+    visible: "Sediakan kedai anda"
+    timeout: 15000
+- assertVisible: "Nama kedai"
+- takeScreenshot: 01-setup-malay
+- scrollUntilVisible:
+    element: "Mula berjualan"
+- takeScreenshot: 02-setup-malay-end
+- scrollUntilVisible:
+    element: "简体中文"
+    direction: UP
+- tapOn: "简体中文"
+- extendedWaitUntil:
+    visible: "设置您的店铺"
+    timeout: 15000
+- assertVisible: "店铺名称"
+- takeScreenshot: 03-setup-chinese
+- scrollUntilVisible:
+    element: "开始营业"
+- takeScreenshot: 04-setup-chinese-end
+- scrollUntilVisible:
+    element: "English"
+    direction: UP
+- tapOn: "English"
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 15000

@@ -1,0 +1,61 @@
+# Opens a shift from the staff menu, takes cash out, counts the drawer and closes the shift with
+# its Z-report.
+appId: com.openkedai.pos
+name: Open and close a shift with a Z-report
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: shift
+- tapOn:
+    id: opening-float
+- inputText: "200"
+- tapOn: "No shift is open on this device."
+- takeScreenshot: 01-open-shift
+- tapOn:
+    id: open-shift
+- extendedWaitUntil:
+    visible:
+      id: report-X
+    timeout: 15000
+- takeScreenshot: 02-shift-open
+
+- tapOn:
+    id: cash-out
+- tapOn:
+    id: movement-amount
+- inputText: "12.50"
+- tapOn:
+    id: movement-reason
+- inputText: "Ice"
+- takeScreenshot: 03-cash-out
+- tapOn:
+    id: movement-record
+- extendedWaitUntil:
+    visible: ".*-12\\.50.*"
+    timeout: 15000
+
+- tapOn:
+    id: close-shift
+- tapOn:
+    id: counted-cash
+- inputText: "187.50"
+- extendedWaitUntil:
+    visible: "Over \\(\\+\\) / short \\(-\\).*"
+    timeout: 15000
+- takeScreenshot: 04-count
+- tapOn:
+    id: confirm-close-shift
+- extendedWaitUntil:
+    visible:
+      id: report-Z
+    timeout: 15000
+- assertVisible: ".*Z-REPORT.*"
+- assertVisible: ".*187\\.50.*"
+- takeScreenshot: 05-z-report

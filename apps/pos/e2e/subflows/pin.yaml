@@ -1,0 +1,11 @@
+# The owner's PIN on the PIN pad (set up by setup-shop.yaml).
+appId: com.openkedai.pos
+---
+- tapOn:
+    id: pin-1
+- tapOn:
+    id: pin-2
+- tapOn:
+    id: pin-3
+- tapOn:
+    id: pin-4

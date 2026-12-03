@@ -32,11 +32,18 @@ logcat=$!
 ) &
 recorder=$!
 
+# The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE.
+hub=(--exclude-tags hub)
+if [ -n "${E2E_HUB_URL:-}" ]; then
+  hub=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+fi
+
 status=0
 (cd "$out" && maestro test \
   --format junit --output "$out/junit.xml" \
   --test-output-dir "$out/maestro" \
   --debug-output "$out/maestro-debug" \
+  "${hub[@]}" \
   "$root/apps/pos/e2e/flows") || status=$?
 
 kill "$recorder" 2>/dev/null || true
