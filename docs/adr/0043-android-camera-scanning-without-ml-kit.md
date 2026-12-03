@@ -46,6 +46,9 @@ Keyboard barcode scanners (USB, Bluetooth) don't use the camera and were never a
   emulator, right after an item was added) otherwise made a code held in view count twice.
   CameraX's own frame timestamp isn't used, because its clock differs between camera drivers and
   on the emulator's it hardly moved. iOS and the web count by arrival time, as before.
+  Sightings aren't coalesced, since keeping only the newest during a stall leaves a gap that looks
+  like the code left the view. Stopping the scanner keeps the rule's state, because sightings
+  already on their way arrive after Stop; starting it again clears the state.
 - Every frame with a code sends `onCode` with the text and type, in expo-camera's names, as
   `onBarcodeScanned` did. The screens use one component, `src/ui/CodeScanner`, which is
   expo-camera's `CameraView` on iOS and the web build and the new view on Android
