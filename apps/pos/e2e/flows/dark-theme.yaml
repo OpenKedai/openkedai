@@ -16,15 +16,10 @@ name: Dark theme
 - extendedWaitUntil:
     visible: "Kind of register"
     timeout: 15000
-# A phone shows Settings' sections as a row that scrolls sideways; a tablet shows them all.
 - runFlow:
-    when:
-      notVisible: "Language"
-    commands:
-      - swipe:
-          from: "Menu"
-          direction: LEFT
-- tapOn: "Language"
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Language
 - tapOn:
     id: theme-dark
 - takeScreenshot: 01-settings-dark

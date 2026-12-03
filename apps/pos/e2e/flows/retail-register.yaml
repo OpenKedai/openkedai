@@ -26,6 +26,14 @@ name: Shop register with search, a quantity and a weighed item
 - takeScreenshot: 02-search
 - tapOn:
     id: "result-Air Mineral 500ml"
+# The search keeps its text after a tap; clear it to see every item again.
+- runFlow:
+    when:
+      visible:
+        id: register-search-clear
+    commands:
+      - tapOn:
+          id: register-search-clear
 
 # The Qty pad, then a tap on a tile: three packets of biscuits.
 - tapOn:

@@ -1,0 +1,14 @@
+# Opens one of Settings' sections (SECTION, its label). A tablet shows them all in one row; a phone
+# shows them as chips in a row that scrolls sideways, so swipe it until the section shows.
+appId: com.openkedai.pos
+---
+- repeat:
+    while:
+      notVisible: ${SECTION}
+    times: 6
+    commands:
+      - swipe:
+          from:
+            id: settings-sections
+          direction: LEFT
+- tapOn: ${SECTION}

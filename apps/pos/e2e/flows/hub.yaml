@@ -20,15 +20,10 @@ tags:
 - extendedWaitUntil:
     visible: "Kind of register"
     timeout: 15000
-# A phone shows Settings' sections as a row that scrolls sideways; a tablet shows them all.
 - runFlow:
-    when:
-      notVisible: "Hub"
-    commands:
-      - swipe:
-          from: "Menu"
-          direction: LEFT
-- tapOn: "Hub"
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Hub
 - tapOn:
     id: hub-address
 - inputText: ${HUB_URL}
