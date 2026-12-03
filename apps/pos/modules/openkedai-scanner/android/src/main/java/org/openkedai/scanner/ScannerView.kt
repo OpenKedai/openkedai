@@ -36,10 +36,10 @@ import java.util.concurrent.Executors
 class ScannerView(context: Context, appContext: AppContext) : ExpoView(context, appContext) {
   override val shouldUseAndroidLayout = true
 
-  private val onCode by EventDispatcher<Map<String, Any>>(
-    // Two different codes waiting to be sent must not be merged into one.
-    coalescingKey = { event -> ((event["data"]?.hashCode() ?: 0) % Short.MAX_VALUE).toShort() },
-  )
+  // No coalescing key: every sighting reaches the screen. Merging sightings of one code while the
+  // screen's JavaScript is busy would leave only the newest, and the gap since the one before
+  // would look like the code was out of view, counting it twice.
+  private val onCode by EventDispatcher<Map<String, Any>>()
 
   private val previewView = PreviewView(context).apply {
     // A TextureView, so the rounded corners the screens give the strip clip it.
