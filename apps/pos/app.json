@@ -56,6 +56,7 @@
           }
         }
       ],
+      "./camera-scanners.js",
       [
         "expo-camera",
         {
@@ -71,7 +72,6 @@
           "microphonePermission": false
         }
       ],
-      "./camera-scanners.js",
       "./release-signing.js",
       [
         "expo-build-properties",
