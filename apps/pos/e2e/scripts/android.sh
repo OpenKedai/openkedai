@@ -11,6 +11,13 @@ out=${E2E_OUT:-$root/apps/pos/.e2e}
 mkdir -p "$out/video"
 
 adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+# A freshly booted emulator is still busy for a while, and the launcher's "isn't responding"
+# dialog can land on top of the app: hide such dialogs (developer option) and let it settle.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put secure anr_show_background 0 || true
+adb shell input keyevent KEYCODE_HOME || true
+sleep 30
 adb install -r "$apk"
 adb logcat -c || true
 adb logcat -v time >"$out/logcat.txt" 2>&1 &

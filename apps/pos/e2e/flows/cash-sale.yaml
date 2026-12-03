@@ -19,15 +19,16 @@ name: Set up a shop and sell for cash
 - tapOn:
     id: setup-pin
 - inputText: "1234"
-# The number pad covers the fields below, as on a phone: put it away and scroll down.
-- hideKeyboard
+# The number pad covers the fields below and has no key to close it (iOS): tap outside the
+# fields to put it away, as a person would, then scroll down.
+- tapOn: "Set up your shop"
 - scrollUntilVisible:
     element:
       id: setup-sst
 - tapOn:
     id: setup-sst
 - inputText: "W10-1808-32000123"
-- hideKeyboard
+- tapOn: "Set up your shop"
 - scrollUntilVisible:
     element:
       id: setup-start
@@ -86,7 +87,7 @@ name: Set up a shop and sell for cash
 - tapOn:
     id: opening-float
 - inputText: "200"
-- hideKeyboard
+- tapOn: "No shift is open on this device."
 - takeScreenshot: 08-open-shift
 - tapOn:
     id: open-shift
