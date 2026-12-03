@@ -21,7 +21,7 @@ xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$app"
 
-xcrun simctl spawn "$udid" log stream --level debug --style compact \
+xcrun simctl spawn "$udid" log stream --level info --style compact \
   --predicate 'process == "OpenKedai"' >"$out/simulator.log" 2>&1 &
 logger=$!
 xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/video.mp4" &

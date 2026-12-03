@@ -64,6 +64,8 @@ jobs:
           mkdir -p "$E2E_OUT"
           set -o pipefail
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace 2>&1 | tee "$E2E_OUT/gradle.log"
+          # R8's renames, to read obfuscated class names in logcat.
+          cp app/build/outputs/mapping/release/mapping.txt "$E2E_OUT/r8-mapping.txt" || true
 
       - name: Install Maestro
         run: |
@@ -101,6 +103,9 @@ jobs:
       E2E_OUT: ${{ github.workspace }}/e2e-out
       MAESTRO_VERSION: 2.13.0
       MAESTRO_CLI_NO_ANALYTICS: "1"
+      # Maestro's XCTest driver is built and started on the simulator first, which takes minutes
+      # on a hosted runner (milliseconds).
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
       # Expo SDK 58 needs Xcode 26.4 or later.
       DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
     steps:
