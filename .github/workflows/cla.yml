@@ -5,6 +5,10 @@ name: CLA
 # cla-signatures branch. It runs only once the repository is public: until then, only the
 # maintainer contributes. The action never checks out or runs the pull request's code, which is
 # what makes pull_request_target safe here.
+#
+# GitHub blocks pull_request_target on public repositories unless an Actions policy allows it
+# (Settings, Actions, Policies). This workflow needs one that allows pull_request_target and
+# issue_comment for this file; without it every run ends in "startup_failure" before any job starts.
 on:
   issue_comment:
     types: [created]
