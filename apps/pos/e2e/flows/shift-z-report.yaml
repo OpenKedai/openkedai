@@ -43,12 +43,11 @@ name: Open and close a shift with a Z-report
     timeout: 20000
 - takeScreenshot: 03b-cash-drawer
 
-- scrollUntilVisible:
-    element:
-      id: close-shift
-    direction: UP
-# A scroll still gliding takes the next tap as a stop: let it settle before tapping.
-- waitForAnimationToEnd
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: close-shift
+      DIRECTION: UP
 - tapOn:
     id: close-shift
 - extendedWaitUntil:
@@ -69,5 +68,7 @@ name: Open and close a shift with a Z-report
       id: report-Z
     timeout: 15000
 - assertVisible: ".*Z-REPORT.*"
-- assertVisible: ".*187\\.50.*"
+# The count is further down the report on a landscape tablet.
+- scrollUntilVisible:
+    element: ".*187\\.50.*"
 - takeScreenshot: 05-z-report

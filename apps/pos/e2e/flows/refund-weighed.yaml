@@ -99,6 +99,10 @@ name: Receipt found by its number, reprinted, and part of a weighed line refunde
 - inputText: "0.25"
 - runFlow: ../subflows/hide-keyboard.yaml
 - runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Reason"
+- runFlow:
     file: ../subflows/reveal.yaml
     env:
       ID: refund-confirm

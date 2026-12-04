@@ -32,7 +32,11 @@ name: Refund a cash sale
 - tapOn:
     id: refund-reason
 - inputText: "Too spicy"
-- tapOn: "Everything"
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Reason"
 - takeScreenshot: 02-refund
 - runFlow:
     file: ../subflows/reveal.yaml

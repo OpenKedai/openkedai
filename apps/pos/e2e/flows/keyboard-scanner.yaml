@@ -51,11 +51,16 @@ tags: [keys]
     timeout: 5000
 - assertVisible: "13 keys in .*"
 - takeScreenshot: 02-settings-keyevent
+# adb's keys are not a scanner's: one `input keyevent` call has stalled for over 50 ms between
+# keys on a busy emulator, and `input text` sends Enter as a second command, 50 to 200 ms after the
+# digits. Either way the app rightly takes the code as typing, into the search. So the register's
+# scans use the setting the app offers for slow scanners, 120 ms between keys.
+- scrollUntilVisible:
+    element: "120 ms"
+- tapOn: "120 ms"
 - tapOn: "Back"
 
-# The register: Air Mineral 500ml (RM1.80) scanned once, then again. Sent with `input text`, whose
-# keys arrive together: on a busy emulator one `input keyevent` call can leave more than the
-# scanner's 50 ms between keys, and the app then rightly takes the code as typing, into the search.
+# The register: Air Mineral 500ml (RM1.80) scanned once, then again, a key press per digit.
 - extendedWaitUntil:
     visible:
       id: register-search
@@ -64,19 +69,21 @@ tags: [keys]
     file: ../scripts/scan-keys.js
     env:
       CODE: "0400000000015"
-      METHOD: text
-- extendedWaitUntil:
-    visible: "View order · 1 items · RM1\\.80"
-    timeout: 10000
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "1"
+      TOTAL: "1\\.80"
 - takeScreenshot: 03-scanned-once
 - runScript:
     file: ../scripts/scan-keys.js
     env:
       CODE: "0400000000015"
-      METHOD: text
-- extendedWaitUntil:
-    visible: "View order · 2 items · RM3\\.60"
-    timeout: 10000
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "2"
+      TOTAL: "3\\.60"
 # Nothing was typed into the search: the keys went to the scanner, not to a field.
 - assertVisible: "Search or scan"
 - takeScreenshot: 04-scanned-twice
@@ -86,13 +93,16 @@ tags: [keys]
     file: ../scripts/scan-keys.js
     env:
       CODE: "9556001234568"
-      METHOD: text
 - extendedWaitUntil:
     visible: "No item has barcode 9556001234568\\."
     timeout: 10000
 - assertVisible:
     id: scan-notice-add
-- assertVisible: "View order · 2 items · RM3\\.60"
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "2"
+      TOTAL: "3\\.60"
 - takeScreenshot: 05-unknown-code
 - tapOn:
     id: scan-notice-close

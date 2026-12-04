@@ -43,6 +43,10 @@ tags: [printer]
 - takeScreenshot: 01-printer-host
 - assertVisible: "9100"
 - runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Paper width"
+- runFlow:
     file: ../subflows/reveal.yaml
     env:
       ID: printer-role-kitchen

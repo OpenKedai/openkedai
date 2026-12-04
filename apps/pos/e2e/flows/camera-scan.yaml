@@ -51,11 +51,12 @@ tags: [camera]
     timeout: 15000
 - assertVisible: "Point the camera at a barcode."
 - assertVisible: "Stop scanning"
-- extendedWaitUntil:
-    visible:
-      id: view-cart
-      enabled: true
-    timeout: 45000
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "1"
+      TOTAL: "4\\.50"
+      TIMEOUT: "45000"
 - takeScreenshot: 03-scanned
 # Held in view, the same code is counted once: still one item after five more seconds of frames.
 # (A wait for something that never shows, made optional, is how Maestro pauses.)
@@ -63,7 +64,11 @@ tags: [camera]
     visible: "Nothing shows this text"
     timeout: 5000
     optional: true
-- assertVisible: "View order . 1 items . RM4\\.50"
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "1"
+      TOTAL: "4\\.50"
 - takeScreenshot: 04-held
 
 - tapOn:

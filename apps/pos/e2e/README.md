@@ -72,8 +72,11 @@ iPhone). Traps the subflows step around:
   first-use keyboard tip, which `ios.sh` marks as seen too.
 - On iOS, an element scrolled out of a sheet's view, or under the keyboard, still counts as
   visible, so `scrollUntilVisible` doesn't move and a tap lands on whatever is drawn there (a
-  sheet's buttons, a keyboard key). `subflows/reveal.yaml` scrolls it to the middle of the screen
-  first. An iPhone's number pad has no key to put it away.
+  sheet's buttons, a keyboard key, the status bar). `subflows/reveal.yaml` drags the page there
+  instead (`scrollUntilVisible` on Android). An iPhone's number pad has no key to put it away, so
+  `subflows/tap-away.yaml` taps a label on the page, which puts the keyboard away as a person would.
+- The order bar differs by size: a phone shows "View order · n items", a tablet its order beside
+  the register with "Charge". `subflows/order-shows.yaml` waits for whichever is there.
 - On a phone, Settings' sections are chips in a row that scrolls sideways; a chip half off the edge
   counts as visible but a tap at its middle misses. `subflows/settings-section.yaml` drags the row
   slowly until the section (its `MARKER` id) shows.

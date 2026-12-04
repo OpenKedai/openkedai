@@ -31,6 +31,15 @@ tags:
 - tapOn:
     id: hub-setup-code
 - inputText: ${HUB_SETUP_CODE}
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Hub address"
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: hub-move
 - takeScreenshot: 01-hub-form
 - tapOn:
     id: hub-move

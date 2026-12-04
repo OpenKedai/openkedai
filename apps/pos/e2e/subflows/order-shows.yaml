@@ -1,0 +1,21 @@
+# Waits until the order holds ITEMS items for TOTAL (a regex: "3\\.60"). On a phone the order is
+# behind the bar at the bottom, which says both; on a tablet it is beside the products, and its
+# Charge button says the total. TIMEOUT in ms (default 10000).
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      visible:
+        id: view-cart
+    commands:
+      - extendedWaitUntil:
+          visible: "View order · ${ITEMS} items · RM${TOTAL}"
+          timeout: ${TIMEOUT || 10000}
+- runFlow:
+    when:
+      notVisible:
+        id: view-cart
+    commands:
+      - extendedWaitUntil:
+          visible: "Charge RM${TOTAL}"
+          timeout: ${TIMEOUT || 10000}

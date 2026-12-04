@@ -44,6 +44,10 @@ name: Stock received, adjusted, sold, refunded, counted
 - inputText: "2"
 - runFlow: ../subflows/hide-keyboard.yaml
 - runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "How many do you have now?"
+- runFlow:
     file: ../subflows/reveal.yaml
     env:
       ID: product-low-stock
@@ -146,6 +150,10 @@ name: Stock received, adjusted, sold, refunded, counted
     id: refund-reason
 - inputText: "Broken packet"
 - runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Reason"
 - tapOn: "\\+"
 - assertVisible:
     id: stepper-value
@@ -201,6 +209,10 @@ name: Stock received, adjusted, sold, refunded, counted
       text: "−7"
     timeout: 10000
 - takeScreenshot: 05-stock-take
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Stock take"
 - runFlow:
     file: ../subflows/reveal.yaml
     env:
