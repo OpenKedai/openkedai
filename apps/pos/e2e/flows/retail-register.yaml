@@ -26,10 +26,13 @@ name: Shop register with search, a quantity and a weighed item
 - takeScreenshot: 02-search
 - tapOn:
     id: "result-Air Mineral 500ml"
-# The search keeps its text, and the keyboard, after a tap; erase the text to see every item
-# again. (Not by tapping the field or its clear button: on an iPad in portrait the field is
-# squeezed to nothing beside Qty, and its clear button lies over Qty.)
-- eraseText: 10
+# The search keeps its text, and the keyboard, after a tap; its clear button shows every item
+# again. (The field is on screen and wide enough on an iPad in portrait too, with its tools on
+# the row under it.)
+- assertVisible:
+    id: register-search
+- tapOn:
+    id: register-search-clear
 - extendedWaitUntil:
     notVisible:
       id: "result-Air Mineral 500ml"
