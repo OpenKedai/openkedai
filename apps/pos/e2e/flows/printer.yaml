@@ -57,8 +57,15 @@ tags: [printer]
 - tapOn:
     id: printer-save
 - extendedWaitUntil:
-    visible: ".*${PRINTER_HOST}:9100.*"
+    visible:
+      id: printer-Counter
     timeout: 10000
+# On iOS the row reads only as its label, "Edit Counter": the address is checked on Android.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: ".*${PRINTER_HOST}:9100.*"
 
 # The test page. iOS may ask once for the local network, though the printer is on this machine.
 - tapOn:

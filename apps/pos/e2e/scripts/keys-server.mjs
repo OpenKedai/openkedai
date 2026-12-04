@@ -44,7 +44,11 @@ createServer((request, response) => {
         throw new Error(`unknown method ${method}`);
       }
       const ms = Date.now() - started;
-      console.log(`${method} ${code}: ${ms} ms`);
+      // Which view had the input focus: a focused text field takes the keys itself, and the app's
+      // scanner never sees them. Logged to tell that apart from keys too far apart to be a scan.
+      const ime = await adb(["dumpsys", "input_method"]).catch(() => "");
+      const served = ime.match(/mServedView=\S+/)?.[0] ?? "mServedView=?";
+      console.log(`${method} ${code}: ${ms} ms, ${served}`);
       response.writeHead(200, { "content-type": "application/json" });
       response.end(JSON.stringify({ ok: true, method, code, ms }));
     } catch (error) {
