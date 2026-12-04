@@ -10,11 +10,20 @@ appId: com.openkedai.pos
 - runFlow:
     when:
       platform: Android
+      true: ${(DIRECTION || 'DOWN') != 'UP'}
     commands:
       - scrollUntilVisible:
           element:
             id: ${ID}
-          direction: ${DIRECTION || 'DOWN'}
+- runFlow:
+    when:
+      platform: Android
+      true: ${(DIRECTION || 'DOWN') == 'UP'}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: ${ID}
+          direction: UP
 - runFlow:
     when:
       platform: iOS
