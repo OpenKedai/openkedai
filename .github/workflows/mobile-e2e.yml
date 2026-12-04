@@ -6,9 +6,9 @@ name: Mobile E2E
 # a hub started from this repository's server, printing to a pretend network printer, and a
 # keyboard scanner on Android). Android runs on a phone-sized emulator, iOS on an iPad simulator. Screenshots, screen recordings, device logs and build logs come back as artifacts.
 #
-# Runs on GitHub-hosted runners only, by hand, or on a push to a claude/** branch that touches the
-# app: the push trigger lets the workflow run from a working branch before it is on main. It is
-# heavy (an emulator, a macOS runner), so it must not be added to ci.yml, which stays lean.
+# Runs on GitHub-hosted runners only, and only by hand (Actions, Mobile E2E, Run workflow, on any
+# branch). It is heavy (an emulator, a macOS runner), so it must not be added to ci.yml, which
+# stays lean.
 # Nothing here signs for a store or publishes an app: the APK is a test build signed with the
 # debug key and only lives inside the run.
 on:
@@ -19,19 +19,13 @@ on:
         type: choice
         options: [usual, swapped]
         default: usual
-  push:
-    branches: ["claude/**"]
-    paths:
-      - ".github/workflows/mobile-e2e.yml"
-      - "apps/pos/**"
-      - "packages/**"
 
 permissions:
   contents: read
 
 concurrency:
-  # The sizes are part of the group, so a run started by hand with the other sizes doesn't cancel a
-  # push's run (or the reverse).
+  # The sizes are part of the group, so a run of the other sizes on the same branch doesn't cancel
+  # this one.
   group: mobile-e2e-${{ github.ref }}-${{ inputs.sizes || 'usual' }}
   cancel-in-progress: true
 

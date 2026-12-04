@@ -5,6 +5,17 @@ name: CLA
 # cla-signatures branch. It runs only once the repository is public: until then, only the
 # maintainer contributes. The action never checks out or runs the pull request's code, which is
 # what makes pull_request_target safe here.
+#
+# GitHub blocks pull_request_target on public repositories unless an Actions policy allows it
+# (Settings, Actions, Policies). This workflow needs one that allows pull_request_target and
+# issue_comment for this file; without it every run ends in "startup_failure" before any job starts.
+#
+# A person accepts, never a tool. The action looks only at each commit's author (not at who opened
+# the pull request, and not at Co-Authored-By lines), so an AI agent's account must stay off the
+# allowlist: on it, anyone whose commits that agent made would skip the agreement. Commits an
+# agent's account made are re-authored under the contributor's own account (CONTRIBUTING.md).
+# Pull requests the maintainer opens skip the check: GitHub sets the opener, and whatever is in
+# them the maintainer answers for.
 on:
   issue_comment:
     types: [created]
@@ -22,6 +33,7 @@ jobs:
     name: Contributor licence agreement
     if: >-
       !github.event.repository.private &&
+      (github.event.pull_request.user.login || github.event.issue.user.login) != 'KaiHongTan' &&
       (github.event_name == 'pull_request_target' ||
       github.event.comment.body == 'recheck' ||
       github.event.comment.body == 'I have read the OpenKedai CLA and I accept it')
@@ -46,5 +58,9 @@ jobs:
             the AGPL-3.0. To accept, post a comment with exactly the line below. If you
             contribute for an employer, see the
             [entity agreement](https://github.com/OpenKedai/openkedai/blob/main/CLA-entity.md).
+            If an AI agent's account (such as `claude`) is the author of your commits, it can't
+            accept for you: put the commits under your own account and push again, as
+            [CONTRIBUTING.md](https://github.com/OpenKedai/openkedai/blob/main/CONTRIBUTING.md#contributor-licence-agreement)
+            shows.
           custom-allsigned-prcomment: Every author has accepted the CLA. Thank you.
           lock-pullrequest-aftermerge: false

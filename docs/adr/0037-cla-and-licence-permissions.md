@@ -41,7 +41,10 @@ lawyer. A review of the licence files before that found:
   data passed to it but may not import other OpenKedai packages; section 13 doesn't ask for a
   plugin's source), and the Sunmi printer libraries (included unmodified without their source).
 - **The CLA is collected by the CLA Assistant GitHub Action** (`.github/workflows/cla.yml`),
-  storing signatures on a `cla-signatures` branch.
+  storing signatures on a `cla-signatures` branch. It checks each commit's author, and a person
+  accepts, never a tool: an AI agent's account stays off its allowlist, and commits such an
+  account made are put under the contributor's own account before they are merged. Pull requests
+  the maintainer opens skip the check.
 - **The hub tells its pages where its source is:** `OPENKEDAI_SOURCE_URL`, defaulting to the
   public repository, shown as a **Source code** link in the back office, the kitchen display and
   the guest page.

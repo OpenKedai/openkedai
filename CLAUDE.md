@@ -259,4 +259,4 @@ node packages/escpos/scripts/build-cjk-font.ts unifont.hex  # rebuild the Chines
   images, the resource budget, the stress test, the compatibility test) belongs in
   `release.yml`, which runs on release tags or by hand, not on every push to `main`.
 - `mobile-e2e.yml` builds the POS app for an emulator and a simulator and runs the Maestro flows;
-  it runs by hand, or on a push to a `claude/**` branch that touches the app. Keep it out of `ci.yml`.
+  it runs only by hand, on any branch. Keep it out of `ci.yml`.
