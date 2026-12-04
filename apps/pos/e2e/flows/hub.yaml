@@ -43,3 +43,42 @@ tags:
     visible: "Live updates on"
     timeout: 30000
 - takeScreenshot: 02-connected
+
+# Hubs found on the network by the native discovery module (openkedai-discovery, mDNS), when the
+# hub announces itself (DISCOVERY=1: the iOS simulator shares the machine's network; the Android
+# emulator's doesn't carry multicast). Change hub address lists it with no address typed; tapping
+# it fills in its address, and the device follows the hub there.
+- runFlow:
+    when:
+      true: ${typeof DISCOVERY !== 'undefined' && DISCOVERY == '1'}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: hub-change-address
+      - tapOn:
+          id: hub-change-address
+      - runFlow:
+          when:
+            visible: "Allow"
+          commands:
+            - tapOn: "Allow"
+      - extendedWaitUntil:
+          visible:
+            id: nearby-hub
+          timeout: 30000
+      - assertVisible: "E2E hub"
+      - takeScreenshot: 03-nearby-hub
+      - tapOn:
+          id: nearby-hub
+      - assertVisible:
+          id: hub-new-address
+      - takeScreenshot: 04-nearby-address
+      - tapOn: "Use this address"
+      - extendedWaitUntil:
+          notVisible:
+            id: hub-new-address
+          timeout: 30000
+      - extendedWaitUntil:
+          visible: "Connected to E2E hub"
+          timeout: 30000
+      - takeScreenshot: 05-followed

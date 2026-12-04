@@ -5,6 +5,9 @@
 #   E2E_OUT=/tmp/e2e bash apps/pos/e2e/scripts/ios.sh [path/to/OpenKedai.app]
 #
 # E2E_DEVICE picks the simulator's model (default "iPhone 17 Pro"); the newest iOS runtime is used.
+# The printer flow wants scripts/virtual-printer.ts running on this machine, logging to
+# $E2E_OUT/printer.log, and E2E_PRINTER_HOST (127.0.0.1); without it, the flow is left out.
+# E2E_DISCOVERY=1 has the hub flow find the hub over mDNS too (the hub with E2E_HUB_MDNS=on).
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
@@ -29,18 +32,28 @@ recorder=$!
 sleep 2
 
 # The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE. The
-# camera flows need a camera, which a simulator doesn't have.
-hub=(--exclude-tags hub,camera)
+# camera flows need a camera, which a simulator doesn't have, and the keyboard scanner flow keys
+# pressed from a script, which it can't take.
+excluded=(camera keys)
+args=(-e "DISCOVERY=${E2E_DISCOVERY:-0}")
 if [ -n "${E2E_HUB_URL:-}" ]; then
-  hub=(--exclude-tags camera -e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+  args+=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+else
+  excluded+=(hub)
 fi
+if [ -n "${E2E_PRINTER_HOST:-}" ]; then
+  args+=(-e "PRINTER_HOST=$E2E_PRINTER_HOST")
+else
+  excluded+=(printer)
+fi
+args+=(--exclude-tags "$(IFS=,; echo "${excluded[*]}")")
 
 status=0
 (cd "$out" && maestro --device "$udid" test \
   --format junit --output "$out/junit.xml" \
   --test-output-dir "$out/maestro" \
   --debug-output "$out/maestro-debug" \
-  "${hub[@]}" \
+  "${args[@]}" \
   "$root/apps/pos/e2e/flows") || status=$?
 
 xcrun simctl io "$udid" screenshot "$out/final-screen.png" || true
@@ -49,4 +62,8 @@ wait "$recorder" 2>/dev/null || true
 kill "$logger" 2>/dev/null || true
 # Crash reports for the app, if it crashed.
 find ~/Library/Logs/DiagnosticReports -name 'OpenKedai*' -exec cp {} "$out/" \; 2>/dev/null || true
+# What the printer flow printed: the test page, the kitchen ticket and the receipts.
+if [ -n "${E2E_PRINTER_HOST:-}" ]; then
+  node "$root/apps/pos/e2e/scripts/check-printer.mjs" "$out/printer.log" || status=1
+fi
 exit "$status"

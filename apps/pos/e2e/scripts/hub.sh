@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds this repository's server and starts it in the background as a hub for the hub flow,
-# on port 8080 of this machine, with mDNS off and a fixed set-up code. Its log goes to
+# on port 8080 of this machine, with a fixed set-up code and mDNS off unless E2E_HUB_MDNS=on. Its log goes to
 # $E2E_OUT/hub.log. Waits until it answers.
 #
 #   E2E_OUT=/tmp/e2e bash apps/pos/e2e/scripts/hub.sh
@@ -17,7 +17,7 @@ PORT=8080 \
   OPENKEDAI_DATA_DIR="$data" \
   OPENKEDAI_SETUP_CODE="${E2E_HUB_SETUP_CODE:-E2EH-2345}" \
   OPENKEDAI_HUB_NAME="E2E hub" \
-  OPENKEDAI_MDNS=off \
+  OPENKEDAI_MDNS="${E2E_HUB_MDNS:-off}" \
   nohup node "$root/apps/server/dist/main.js" >"$out/hub.log" 2>&1 &
 
 for _ in $(seq 1 60); do

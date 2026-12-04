@@ -2,6 +2,9 @@
 # Installs the release APK on the running emulator, runs the Maestro flows, and keeps the
 # screenshots, a screen recording, logcat and Maestro's debug output in $E2E_OUT. The camera
 # flows want the emulator started with -camera-back imagefile:<path to e2e/fixtures/ean-*.png>.
+# The printer flow wants scripts/virtual-printer.ts running on this machine, logging to
+# $E2E_OUT/printer.log, and E2E_PRINTER_HOST (10.0.2.2); without it, the flow is left out. The
+# keyboard scanner flow's keys come from keys-server.mjs, started here.
 #
 #   E2E_OUT=/tmp/e2e bash apps/pos/e2e/scripts/android.sh [path/to/app.apk]
 set -euo pipefail
@@ -33,10 +36,24 @@ logcat=$!
 ) &
 recorder=$!
 
+node "$root/apps/pos/e2e/scripts/keys-server.mjs" >"$out/keys.log" 2>&1 &
+keys=$!
+
 # The hub flow needs a hub: E2E_HUB_URL (as the device reaches it) and E2E_HUB_SETUP_CODE.
-hub=(--exclude-tags hub)
+excluded=()
+args=()
 if [ -n "${E2E_HUB_URL:-}" ]; then
-  hub=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+  args+=(-e "HUB_URL=$E2E_HUB_URL" -e "HUB_SETUP_CODE=${E2E_HUB_SETUP_CODE:-}")
+else
+  excluded+=(hub)
+fi
+if [ -n "${E2E_PRINTER_HOST:-}" ]; then
+  args+=(-e "PRINTER_HOST=$E2E_PRINTER_HOST")
+else
+  excluded+=(printer)
+fi
+if [ ${#excluded[@]} -gt 0 ]; then
+  args+=(--exclude-tags "$(IFS=,; echo "${excluded[*]}")")
 fi
 
 status=0
@@ -44,7 +61,7 @@ status=0
   --format junit --output "$out/junit.xml" \
   --test-output-dir "$out/maestro" \
   --debug-output "$out/maestro-debug" \
-  "${hub[@]}" \
+  "${args[@]}" \
   "$root/apps/pos/e2e/flows") || status=$?
 
 kill "$recorder" 2>/dev/null || true
@@ -55,4 +72,9 @@ for file in $(adb shell ls /sdcard/ | tr -d '\r' | grep '^e2e-.*\.mp4$'); do
 done
 adb exec-out screencap -p >"$out/final-screen.png" || true
 kill "$logcat" 2>/dev/null || true
+kill "$keys" 2>/dev/null || true
+# What the printer flow printed: the test page, the kitchen ticket and the receipts.
+if [ -n "${E2E_PRINTER_HOST:-}" ]; then
+  node "$root/apps/pos/e2e/scripts/check-printer.mjs" "$out/printer.log" || status=1
+fi
 exit "$status"

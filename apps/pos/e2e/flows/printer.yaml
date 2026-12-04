@@ -1,0 +1,132 @@
+# Printing through the app's native printer module (openkedai-printer, TCP 9100): a network
+# printer for receipts and kitchen tickets, its test print, then a sale whose kitchen ticket goes
+# out at Charge, whose receipt prints by itself after payment, and again from Print receipt. The
+# printer is scripts/virtual-printer.ts on the machine running the device, at PRINTER_HOST
+# (10.0.2.2 from the Android emulator, 127.0.0.1 from the iOS simulator); after the flows,
+# e2e/scripts/check-printer.mjs reads what it printed and fails the job unless the test page, the
+# kitchen ticket and both receipts arrived with the shop, the items and the total shown here.
+appId: com.openkedai.pos
+name: Print a test page, a kitchen ticket and receipts to a network printer
+tags: [printer]
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible: "Kind of register"
+    timeout: 15000
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Printers
+- extendedWaitUntil:
+    visible: "Print receipts automatically after payment"
+    timeout: 15000
+- tapOn: "Add printer"
+- tapOn:
+    id: printer-name
+- inputText: "Counter"
+- tapOn:
+    id: printer-host
+- inputText: ${PRINTER_HOST}
+- runFlow: ../subflows/hide-keyboard.yaml
+- assertVisible: "9100"
+- scrollUntilVisible:
+    element:
+      id: printer-role-kitchen
+- tapOn:
+    id: printer-role-kitchen
+- takeScreenshot: 01-printer-form
+- tapOn:
+    id: printer-save
+- extendedWaitUntil:
+    visible: ".*${PRINTER_HOST}:9100.*"
+    timeout: 10000
+
+# The test page. iOS may ask once for the local network, though the printer is on this machine.
+- tapOn:
+    id: printer-test-Counter
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Printed"
+    timeout: 20000
+- assertNotVisible: "Failed.*"
+- takeScreenshot: 02-test-printed
+
+# A sale: Charge sends the kitchen ticket, payment prints the receipt by itself.
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 15000
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn: "Kurang manis"
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Charge RM18\\.68"
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- assertVisible: ".*RM18\\.70.*"
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: "Kedai Kopi Aminah"
+- assertVisible: ".*K1-T1-0001.*"
+- assertVisible: "RM18\\.68"
+- assertVisible: "RM18\\.70"
+- takeScreenshot: 03-receipt
+- scrollUntilVisible:
+    element:
+      id: print-receipt
+- tapOn:
+    id: print-receipt
+- extendedWaitUntil:
+    visible: "Sent to the printer\\."
+    timeout: 10000
+- takeScreenshot: 04-print-again
+
+# Every job printed: back in Settings → Printers, none waiting or failed.
+- scrollUntilVisible:
+    element:
+      id: new-order
+- tapOn:
+    id: new-order
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Printers
+- scrollUntilVisible:
+    element: "Recent print jobs"
+- extendedWaitUntil:
+    notVisible: "Waiting"
+    timeout: 20000
+- assertNotVisible: "Failed.*"
+- takeScreenshot: 05-jobs

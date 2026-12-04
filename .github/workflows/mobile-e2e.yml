@@ -2,8 +2,9 @@ name: Mobile E2E
 
 # Builds the POS app for an Android emulator and an iOS simulator, with the JS bundle embedded,
 # and drives it through the Maestro flows in apps/pos/e2e/flows (set-up, sales, shifts, refunds,
-# the shop register, tables and a split bill, dark theme, languages, and a hub started from this
-# repository's server). Android runs on a phone-sized emulator, iOS on an iPad simulator. Screenshots, screen recordings, device logs and build logs come back as artifacts.
+# the shop register, tables and a split bill, discounts and held orders, dark theme, languages,
+# a hub started from this repository's server, printing to a pretend network printer, and a
+# keyboard scanner on Android). Android runs on a phone-sized emulator, iOS on an iPad simulator. Screenshots, screen recordings, device logs and build logs come back as artifacts.
 #
 # Runs on GitHub-hosted runners only, by hand, or on a push to a claude/** branch that touches the
 # app: the push trigger lets the workflow run from a working branch before it is on main. It is
@@ -39,6 +40,8 @@ jobs:
       # The hub flow's hub runs on this machine; the emulator reaches it at 10.0.2.2.
       E2E_HUB_URL: http://10.0.2.2:8080
       E2E_HUB_SETUP_CODE: E2EH-2345
+      # The printer flow's printer (scripts/virtual-printer.ts) runs here too.
+      E2E_PRINTER_HOST: 10.0.2.2
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -123,6 +126,13 @@ jobs:
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
 
+      - name: Start a pretend network printer
+        run: |
+          mkdir -p "$E2E_OUT"
+          nohup node scripts/virtual-printer.ts >"$E2E_OUT/printer.log" 2>&1 &
+          for _ in $(seq 1 30); do grep -q "listening" "$E2E_OUT/printer.log" && break; sleep 1; done
+          cat "$E2E_OUT/printer.log"
+
       - name: Start a hub
         run: bash apps/pos/e2e/scripts/hub.sh
 
@@ -168,6 +178,11 @@ jobs:
       # The hub flow's hub runs on this machine, which the simulator shares.
       E2E_HUB_URL: http://localhost:8080
       E2E_HUB_SETUP_CODE: E2EH-2345
+      # The hub announces itself over mDNS, and the hub flow finds it that way too.
+      E2E_HUB_MDNS: "on"
+      E2E_DISCOVERY: "1"
+      # The printer flow's printer (scripts/virtual-printer.ts) runs here too.
+      E2E_PRINTER_HOST: 127.0.0.1
       # A tablet here, a phone on Android, so both layouts are driven.
       E2E_DEVICE: iPad Air 11-inch (M4)
       # Expo SDK 58 needs Xcode 26.4 or later.
@@ -226,6 +241,13 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Start a pretend network printer
+        run: |
+          mkdir -p "$E2E_OUT"
+          nohup node scripts/virtual-printer.ts >"$E2E_OUT/printer.log" 2>&1 &
+          for _ in $(seq 1 30); do grep -q "listening" "$E2E_OUT/printer.log" && break; sleep 1; done
+          cat "$E2E_OUT/printer.log"
 
       - name: Start a hub
         run: bash apps/pos/e2e/scripts/hub.sh

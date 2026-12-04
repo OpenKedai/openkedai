@@ -1,0 +1,14 @@
+# Puts the on-screen keyboard away. Maestro's hideKeyboard can't close an iPad's; its own key can.
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Hide keyboard"
+    commands:
+      - tapOn: "Hide keyboard"
