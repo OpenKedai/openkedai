@@ -1,0 +1,251 @@
+# Stock on a single shop till (ADR 0040), on one item: Biskut Kelapa tracked with 2 counted, 10
+# received (12), 1 taken off as damaged (11), 2 sold (9), 1 refunded back on the shelf (10), then
+# a stock take that counts 3 (difference −7) and saves it (3), and the price check showing the
+# level.
+appId: com.openkedai.pos
+name: Stock received, adjusted, sold, refunded, counted
+---
+- runFlow:
+    file: ../subflows/setup-shop.yaml
+    env:
+      KIND: retail
+      SHOP: Kedai Runcit Ah Seng
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: register-search
+    timeout: 30000
+
+# Track it, with 2 on the shelf now.
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Menu
+      MARKER: settings-menu
+- scrollUntilVisible:
+    element: "Biskut Kelapa.*"
+- tapOn: "Biskut Kelapa.*"
+- runFlow:
+    file: ../subflows/reveal-above.yaml
+    env:
+      ID: product-track-stock
+      ABOVE: product-save
+- tapOn:
+    id: product-track-stock
+- runFlow:
+    file: ../subflows/reveal-above.yaml
+    env:
+      ID: product-count-now
+      ABOVE: product-save
+- tapOn:
+    id: product-count-now
+- inputText: "2"
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "How many do you have now?"
+- runFlow:
+    file: ../subflows/reveal-above.yaml
+    env:
+      ID: product-low-stock
+      ABOVE: product-save
+- tapOn:
+    id: product-low-stock
+- inputText: "1"
+- runFlow: ../subflows/hide-keyboard.yaml
+- takeScreenshot: 01-track
+- tapOn:
+    id: product-save
+- extendedWaitUntil:
+    visible: ".*2 on hand.*"
+    timeout: 10000
+- tapOn: "Back"
+
+# Receive 10.
+- runFlow: ../subflows/stock-open.yaml
+- tapOn:
+    id: stock-receive
+- tapOn:
+    id: stock-find
+- inputText: "Biskut"
+- tapOn:
+    id: stock-find-Biskut Kelapa
+- tapOn:
+    id: stock-quantity-Biskut Kelapa
+- inputText: "10"
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: stock-supplier
+- tapOn:
+    id: stock-supplier
+- inputText: "Syarikat Biskut"
+- runFlow: ../subflows/hide-keyboard.yaml
+- takeScreenshot: 02-receive
+- tapOn:
+    id: stock-receive-save
+- extendedWaitUntil:
+    visible: "Received 1 item\\."
+    timeout: 10000
+- runFlow:
+    file: ../subflows/stock-level.yaml
+    env:
+      LEVEL: "12"
+
+# Take 1 off, damaged (the reason it starts with).
+- tapOn:
+    id: stock-adjust
+- tapOn:
+    id: stock-find
+- inputText: "Biskut"
+- tapOn:
+    id: stock-find-Biskut Kelapa
+- tapOn:
+    id: stock-quantity-Biskut Kelapa
+- inputText: "1"
+- runFlow: ../subflows/hide-keyboard.yaml
+- assertVisible: "Damaged"
+- takeScreenshot: 03-adjust
+- tapOn:
+    id: stock-adjust-save
+- extendedWaitUntil:
+    visible: "Adjusted 1 item\\."
+    timeout: 10000
+- runFlow:
+    file: ../subflows/stock-level.yaml
+    env:
+      LEVEL: "11"
+- tapOn: "Back"
+
+# Sell 2 (RM9.00, no tax or service charge on the sample goods), for cash.
+- extendedWaitUntil:
+    visible:
+      id: "product-Biskut Kelapa"
+    timeout: 15000
+- tapOn:
+    id: "product-Biskut Kelapa"
+- tapOn:
+    id: "product-Biskut Kelapa"
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Charge RM9\\.00"
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+
+# Refund 1, back on the shelf.
+- scrollUntilVisible:
+    element:
+      id: refund
+- tapOn:
+    id: refund
+- tapOn:
+    id: refund-reason
+- inputText: "Broken packet"
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Reason"
+- tapOn: "\\+"
+- assertVisible:
+    id: stepper-value
+    text: "1"
+- assertVisible: "RM4\\.50"
+- assertVisible: "Back on the shelf"
+- takeScreenshot: 04-refund
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: refund-confirm
+- tapOn:
+    id: refund-confirm
+- extendedWaitUntil:
+    visible: "Refunded RM4\\.50"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: new-order
+- tapOn:
+    id: new-order
+
+# Sold 2, 1 back: 10.
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- runFlow: ../subflows/stock-open.yaml
+- runFlow:
+    file: ../subflows/stock-level.yaml
+    env:
+      LEVEL: "10"
+
+# A stock take: 3 counted, then saved.
+- tapOn:
+    id: stock-take
+- extendedWaitUntil:
+    visible:
+      id: stock-take-search
+    timeout: 10000
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: stock-take-search
+      - inputText: "Biskut"
+      - runFlow: ../subflows/hide-keyboard.yaml
+      - tapOn:
+          id: stock-take-result-Biskut Kelapa
+- extendedWaitUntil:
+    visible:
+      id: stock-take-diff-Biskut Kelapa
+      text: "−7"
+    timeout: 10000
+- takeScreenshot: 05-stock-take
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Stock take"
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: stock-take-finish
+- tapOn:
+    id: stock-take-finish
+- extendedWaitUntil:
+    visible: "Saved 1 count\\..*"
+    timeout: 10000
+- runFlow:
+    file: ../subflows/stock-level.yaml
+    env:
+      LEVEL: "3"
+- takeScreenshot: 06-counted
+- tapOn: "Back"
+
+# The price check says how many are on the shelf.
+- extendedWaitUntil:
+    visible:
+      id: price-check
+    timeout: 15000
+- tapOn:
+    id: price-check
+- tapOn:
+    id: register-search
+- inputText: "Biskut"
+- runFlow: ../subflows/hide-keyboard.yaml
+- tapOn:
+    id: "result-Biskut Kelapa"
+- extendedWaitUntil:
+    visible: "In stock: 3"
+    timeout: 10000
+- takeScreenshot: 07-price-check

@@ -1,0 +1,90 @@
+# Adds a table in Settings, starts an order from the floor plan, splits the bill equally in two
+# and pays each part in cash.
+appId: com.openkedai.pos
+name: A table's order split equally and paid in two parts
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible: "Kind of register"
+    timeout: 15000
+- tapOn: "Tables"
+- tapOn: "Add area"
+- tapOn:
+    id: area-name
+- inputText: "Indoor"
+- tapOn:
+    id: area-save
+- tapOn: "Add table"
+- tapOn:
+    id: table-name
+- inputText: "1"
+- tapOn:
+    id: table-save
+- extendedWaitUntil:
+    notVisible:
+      id: table-save
+    timeout: 15000
+- takeScreenshot: 01-settings-tables
+- tapOn: "Back"
+
+- tapOn:
+    id: tables
+- extendedWaitUntil:
+    visible:
+      id: table-1
+    timeout: 15000
+- takeScreenshot: 02-floor
+- tapOn:
+    id: table-1
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: ".*Table 1.*"
+- takeScreenshot: 03-order
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+
+- tapOn:
+    id: checkout-split
+- tapOn:
+    id: split-by-equal
+- extendedWaitUntil:
+    visible:
+      id: split-preview
+    timeout: 15000
+- takeScreenshot: 04-split
+- tapOn:
+    id: split-save
+- extendedWaitUntil:
+    visible:
+      id: parts
+    timeout: 15000
+- takeScreenshot: 05-parts
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible: "Part 1 is paid\\."
+    timeout: 15000
+- takeScreenshot: 06-part-paid
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*Part 2 of 2.*"
+- takeScreenshot: 07-receipt

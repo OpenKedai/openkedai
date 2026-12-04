@@ -1,0 +1,273 @@
+name: Mobile E2E
+
+# Builds the POS app for an Android emulator and an iOS simulator, with the JS bundle embedded,
+# and drives it through the Maestro flows in apps/pos/e2e/flows (set-up, sales, shifts, refunds,
+# the shop register, tables and a split bill, discounts and held orders, dark theme, languages,
+# a hub started from this repository's server, printing to a pretend network printer, and a
+# keyboard scanner on Android). Android runs on a phone-sized emulator, iOS on an iPad simulator. Screenshots, screen recordings, device logs and build logs come back as artifacts.
+#
+# Runs on GitHub-hosted runners only, by hand, or on a push to a claude/** branch that touches the
+# app: the push trigger lets the workflow run from a working branch before it is on main. It is
+# heavy (an emulator, a macOS runner), so it must not be added to ci.yml, which stays lean.
+# Nothing here signs for a store or publishes an app: the APK is a test build signed with the
+# debug key and only lives inside the run.
+on:
+  workflow_dispatch:
+    inputs:
+      sizes:
+        description: "usual: a phone emulator and an iPad simulator; swapped: an Android tablet and an iPhone"
+        type: choice
+        options: [usual, swapped]
+        default: usual
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/mobile-e2e.yml"
+      - "apps/pos/**"
+      - "packages/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  # The sizes are part of the group, so a run started by hand with the other sizes doesn't cancel a
+  # push's run (or the reverse).
+  group: mobile-e2e-${{ github.ref }}-${{ inputs.sizes || 'usual' }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CI: "1"
+      E2E_OUT: ${{ github.workspace }}/e2e-out
+      MAESTRO_VERSION: 2.13.0
+      MAESTRO_CLI_NO_ANALYTICS: "1"
+      # The hub flow's hub runs on this machine; the emulator reaches it at 10.0.2.2.
+      E2E_HUB_URL: http://10.0.2.2:8080
+      E2E_HUB_SETUP_CODE: E2EH-2345
+      # The printer flow's printer (scripts/virtual-printer.ts) runs here too.
+      E2E_PRINTER_HOST: 10.0.2.2
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pnpm install --frozen-lockfile
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'apps/pos/app.json', 'apps/pos/package.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Prebuild
+        working-directory: apps/pos
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build the release APK (x86_64, debug-signed)
+        working-directory: apps/pos/android
+        run: |
+          mkdir -p "$E2E_OUT"
+          set -o pipefail
+          build() {
+            ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace 2>&1 | tee -a "$E2E_OUT/gradle.log"
+          }
+          # Maven repositories and the Gradle plugin portal sometimes refuse a burst of downloads;
+          # a second attempt starts from what the first one fetched. A real build error fails both.
+          build || { echo "::warning::The Gradle build failed; trying once more"; build; }
+          # R8's renames, to read obfuscated class names in logcat.
+          cp app/build/outputs/mapping/release/mapping.txt "$E2E_OUT/r8-mapping.txt" || true
+
+      - name: Test the camera scanner module (JVM)
+        working-directory: apps/pos/android
+        run: |
+          set -o pipefail
+          ./gradlew :openkedai-scanner:testDebugUnitTest --no-daemon 2>&1 | tee -a "$E2E_OUT/gradle-scanner-tests.log"
+          mkdir -p "$E2E_OUT/scanner-tests"
+          find ../modules/openkedai-scanner -path '*/test-results/testDebugUnitTest/*.xml' -exec cp {} "$E2E_OUT/scanner-tests/" \;
+          ls "$E2E_OUT/scanner-tests"
+
+      - name: Check the APK's permissions and that it carries no Google Play services or ML Kit
+        working-directory: apps/pos/android
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+          "$aapt2" dump permissions "$apk" | tee "$E2E_OUT/permissions.txt"
+          if grep -E "RECORD_AUDIO|SYSTEM_ALERT_WINDOW" "$E2E_OUT/permissions.txt"; then
+            echo "::error::The release APK asks for a permission it shouldn't"
+            exit 1
+          fi
+          if ! grep -q "android.permission.CAMERA" "$E2E_OUT/permissions.txt"; then
+            echo "::error::The release APK no longer asks for the camera, which scanning needs"
+            exit 1
+          fi
+          # The classes in the APK's dex files, by their names before R8 renamed them (ADR 0043:
+          # the camera scanner decodes with ZXing, without Play services, ML Kit or Firebase).
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" dex packages --defined-only \
+            --proguard-mappings app/build/outputs/mapping/release/mapping.txt "$apk" >"$E2E_OUT/dex-packages.txt"
+          grep -c '^C ' "$E2E_OUT/dex-packages.txt"
+          if grep -E '^C .*[[:space:]]com\.google\.(android\.gms|mlkit|android\.datatransport|firebase)\.' "$E2E_OUT/dex-packages.txt" | head -20 | grep .; then
+            echo "::error::The release APK carries Google Play services, ML Kit or Firebase classes"
+            exit 1
+          fi
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Start a pretend network printer
+        run: |
+          mkdir -p "$E2E_OUT"
+          nohup node scripts/virtual-printer.ts >"$E2E_OUT/printer.log" 2>&1 &
+          for _ in $(seq 1 30); do grep -q "listening" "$E2E_OUT/printer.log" && break; sleep 1; done
+          cat "$E2E_OUT/printer.log"
+
+      - name: Start a hub
+        run: bash apps/pos/e2e/scripts/hub.sh
+
+      - name: Run the flows on an emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: ${{ inputs.sizes == 'swapped' && 'pixel_tablet' || 'pixel_6' }}
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          # The back camera shows a sample item's barcode, for the camera flows.
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+            -camera-back imagefile:${{ github.workspace }}/apps/pos/e2e/fixtures/ean-0400000000022.png
+          script: bash apps/pos/e2e/scripts/android.sh
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-e2e
+          path: e2e-out
+          retention-days: 7
+          if-no-files-found: warn
+
+  ios:
+    name: iOS simulator
+    # macOS 26 has the Xcode 26.4+ that Expo SDK 58 needs (macOS 15's stops at 26.3). Arm64 runners
+    # are sometimes not picked up for want of capacity; macos-26-intel is the other standard one.
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      CI: "1"
+      E2E_OUT: ${{ github.workspace }}/e2e-out
+      MAESTRO_VERSION: 2.13.0
+      MAESTRO_CLI_NO_ANALYTICS: "1"
+      # Maestro's XCTest driver is built and started on the simulator first, which takes minutes
+      # on a hosted runner (milliseconds).
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
+      # The hub flow's hub runs on this machine, which the simulator shares.
+      E2E_HUB_URL: http://localhost:8080
+      E2E_HUB_SETUP_CODE: E2EH-2345
+      # Not E2E_HUB_MDNS=on and E2E_DISCOVERY=1: on a hosted macOS runner the hub's mDNS
+      # announcements fail (EHOSTUNREACH to 224.0.0.251:5353), so there is nothing to find.
+      # The printer flow's printer (scripts/virtual-printer.ts) runs here too.
+      E2E_PRINTER_HOST: 127.0.0.1
+      # A tablet here, a phone on Android, so both layouts are driven (the other way round when
+      # started by hand with sizes: swapped).
+      E2E_DEVICE: ${{ inputs.sizes == 'swapped' && 'iPhone 17 Pro' || 'iPad Air 11-inch (M4)' }}
+      # Expo SDK 58 needs Xcode 26.4 or later.
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: xcodebuild -version && pod --version
+
+      - name: Prebuild
+        working-directory: apps/pos
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Install pods
+        working-directory: apps/pos/ios
+        run: pod install
+
+      - name: Build for the simulator (Release, no signing)
+        working-directory: apps/pos/ios
+        run: |
+          mkdir -p "$E2E_OUT"
+          build() {
+            xcodebuild -workspace OpenKedai.xcworkspace -scheme OpenKedai \
+              -configuration Release -sdk iphonesimulator \
+              -destination 'generic/platform=iOS Simulator' ARCHS="$(uname -m)" \
+              -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+              build >>"$E2E_OUT/xcodebuild.log" 2>&1
+          }
+          # Expo's scan for module classes has a fixed 5-second limit, which a busy runner can
+          # miss; its error says to build again, which then reuses the first build's work.
+          build || {
+            grep -q "Scanning for @ExpoModule classes didn't complete" "$E2E_OUT/xcodebuild.log" &&
+              echo "::warning::Expo's module scan timed out; building again" && build
+          } || {
+            # The full log is an artifact; print its errors here.
+            grep -E -B2 -A6 'error:|\*\* BUILD FAILED' "$E2E_OUT/xcodebuild.log" | head -300
+            exit 1
+          }
+          tail -5 "$E2E_OUT/xcodebuild.log"
+
+      - name: Check the app asks for no microphone
+        working-directory: apps/pos/ios/build/Build/Products/Release-iphonesimulator/OpenKedai.app
+        run: |
+          plutil -convert xml1 -o "$E2E_OUT/Info.plist" Info.plist
+          if /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" Info.plist; then
+            echo "::error::The app's Info.plist asks for the microphone"
+            exit 1
+          fi
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Start a pretend network printer
+        run: |
+          mkdir -p "$E2E_OUT"
+          nohup node scripts/virtual-printer.ts >"$E2E_OUT/printer.log" 2>&1 &
+          for _ in $(seq 1 30); do grep -q "listening" "$E2E_OUT/printer.log" && break; sleep 1; done
+          cat "$E2E_OUT/printer.log"
+
+      - name: Start a hub
+        run: bash apps/pos/e2e/scripts/hub.sh
+
+      - name: Run the flows on a simulator
+        run: bash apps/pos/e2e/scripts/ios.sh
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-e2e
+          path: e2e-out
+          retention-days: 7
+          if-no-files-found: warn

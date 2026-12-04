@@ -1,0 +1,50 @@
+# Chooses the dark theme in Settings (the device itself stays light), then rings up an order and
+# pays for it, in dark.
+appId: com.openkedai.pos
+name: Dark theme
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible: "Kind of register"
+    timeout: 15000
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Language
+      MARKER: theme-dark
+- tapOn:
+    id: theme-dark
+- takeScreenshot: 01-settings-dark
+- tapOn: "Back"
+
+- extendedWaitUntil:
+    visible:
+      id: "product-Teh Tarik"
+    timeout: 15000
+- takeScreenshot: 02-register-dark
+- tapOn:
+    id: "product-Teh Tarik"
+- takeScreenshot: 03-item-dark
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- takeScreenshot: 04-order-dark
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- takeScreenshot: 05-checkout-dark
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- takeScreenshot: 06-receipt-dark

@@ -1,0 +1,65 @@
+# A new standalone shop (no hub), then a cash sale: the same path as the browser smoke
+# (scripts/web-smoke.mjs). Works on a phone or a tablet: the phone's cart opens from its bar.
+appId: com.openkedai.pos
+name: Set up a shop and sell for cash
+---
+- runFlow: ../subflows/setup-shop.yaml
+- takeScreenshot: 03-pin
+- runFlow: ../subflows/pin.yaml
+
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 30000
+- takeScreenshot: 04-register
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn: "Kurang manis"
+- takeScreenshot: 05-item
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- takeScreenshot: 06-order
+- tapOn:
+    id: charge
+
+# No shift yet: checkout asks for one before it offers a way to pay.
+- extendedWaitUntil:
+    visible:
+      id: checkout-open-shift
+    timeout: 15000
+- assertNotVisible: "Exact .*"
+- takeScreenshot: 07-checkout-no-shift
+- tapOn:
+    id: checkout-open-shift
+- tapOn:
+    id: opening-float
+- inputText: "200"
+- tapOn: "No shift is open on this device."
+- takeScreenshot: 08-open-shift
+- tapOn:
+    id: open-shift
+- extendedWaitUntil:
+    visible:
+      id: close-shift
+    timeout: 15000
+- tapOn:
+    id: shift-done
+
+- extendedWaitUntil:
+    visible: "Cash due \\(rounded\\)"
+    timeout: 15000
+- takeScreenshot: 09-checkout
+- tapOn: "Exact .*"
+
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*K1-T1-0001.*"
+- assertVisible: ".*RM18\\.70.*"
+- takeScreenshot: 10-receipt

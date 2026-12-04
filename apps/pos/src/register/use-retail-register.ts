@@ -3,7 +3,13 @@ import type { Catalog, Product } from "@openkedai/db";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform } from "react-native";
-import { acceptCameraScan, type CameraScanState, NO_CAMERA_SCAN } from "../pos/camera-scan";
+import {
+  acceptCameraSighting,
+  type CameraScanState,
+  type CameraSighting,
+  cameraScanSwitched,
+  NO_CAMERA_SCAN,
+} from "../pos/camera-scan";
 import type { PosContext } from "../pos/context";
 import { entryQuantity } from "../pos/quantity-entry";
 import { findReceiptByCode, type ReceiptFound } from "../pos/receipt-lookup";
@@ -321,10 +327,11 @@ export function useRetailRegister({
 
   /** A barcode the camera saw, on every frame it's in view: counts once per sighting. */
   const cameraCode = useCallback(
-    (raw: string) => {
-      const seen = acceptCameraScan(camera.current, raw, Date.now());
+    (sighting: CameraSighting) => {
+      // The frame's time where the scanner gives one (Android), so a late burst counts once.
+      const seen = acceptCameraSighting(camera.current, sighting, Date.now());
       camera.current = seen.state;
-      if (seen.accept) void receiveScan(raw);
+      if (seen.accept) void receiveScan(sighting.data);
     },
     [receiveScan],
   );
@@ -334,9 +341,10 @@ export function useRetailRegister({
   useEffect(() => {
     if (Platform.OS !== "web") return;
     const target = globalThis as { openkedaiCameraScan?: (code: string) => void };
-    target.openkedaiCameraScan = cameraCode;
+    const scanned = (code: string) => cameraCode({ data: code });
+    target.openkedaiCameraScan = scanned;
     return () => {
-      if (target.openkedaiCameraScan === cameraCode) delete target.openkedaiCameraScan;
+      if (target.openkedaiCameraScan === scanned) delete target.openkedaiCameraScan;
     };
   }, [cameraCode]);
 
@@ -364,7 +372,7 @@ export function useRetailRegister({
     chooseVariant: setVariantFor,
     scanning,
     setScanning: (on: boolean) => {
-      camera.current = NO_CAMERA_SCAN;
+      camera.current = cameraScanSwitched(camera.current, on);
       setScanning(on);
     },
   };

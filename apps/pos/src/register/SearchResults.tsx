@@ -31,6 +31,9 @@ export function SearchResults({
       data={results}
       keyExtractor={(product) => product.id}
       keyboardShouldPersistTaps="handled"
+      // Dragging the results puts the keyboard away; on iOS the last ones scroll above it.
+      keyboardDismissMode="on-drag"
+      automaticallyAdjustKeyboardInsets
       contentContainerStyle={[styles.list, { paddingBottom: space.md + bottomInset }]}
       ListEmptyComponent={
         <Text style={styles.empty} testID="search-empty">

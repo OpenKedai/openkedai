@@ -1,11 +1,13 @@
 import { formatPairingCode, parsePairingLink } from "@openkedai/sync";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
+import { PAIRING_SCAN_TYPES } from "../pos/camera-scan";
 import { hubErrorMessage } from "../pos/hub-messages";
 import { NearbyHubs } from "../settings/hub/NearbyHubs";
 import { usePos } from "../state/pos-provider";
+import { CodeScanner } from "../ui/CodeScanner";
 import { Button, Field, Screen, useShared } from "../ui/components";
 import { Text, type TextInputRef } from "../ui/text";
 import { radius, space } from "../ui/theme";
@@ -66,11 +68,11 @@ export default function Join() {
         <Text style={shared.title}>{t("join.title")}</Text>
         <Text style={shared.subtitle}>{t("join.intro")}</Text>
         {scanning ? (
-          <View style={styles.camera}>
-            <CameraView
+          <View style={styles.camera} testID="join-camera">
+            <CodeScanner
               style={StyleSheet.absoluteFill}
-              barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
-              onBarcodeScanned={({ data }) => scanned(data)}
+              types={PAIRING_SCAN_TYPES}
+              onCode={({ data }) => scanned(data)}
             />
           </View>
         ) : null}

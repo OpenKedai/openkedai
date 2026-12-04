@@ -25,7 +25,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -55,12 +56,20 @@
           }
         }
       ],
+      "./camera-scanners.js",
       [
         "expo-camera",
         {
           "cameraPermission": "OpenKedai uses the camera to scan the QR code that pairs this device with your shop's hub, and product barcodes at the register.",
           "microphonePermission": false,
           "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OpenKedai opens your photos so you can choose your shop's DuitNow QR image.",
+          "microphonePermission": false
         }
       ],
       "./release-signing.js",

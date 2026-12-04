@@ -35,6 +35,7 @@ apps/server/data/
 npm-debug.*
 .DS_Store
 apps/pos/.smoke/
+apps/pos/.e2e/
 apps/web/.smoke/
 
 # docs screenshots: the POS web export and pictures of failed steps (scripts/docs-shots.ts)

@@ -1,0 +1,94 @@
+# Moves the shop on this device to a real hub (this repository's server, started by the
+# workflow) with the hub's set-up code, and sees it connected, synced and live. HUB_URL is how the
+# device reaches the hub: http://10.0.2.2:8080 from the Android emulator, http://localhost:8080
+# from the iOS simulator; the hub's set-up code is HUB_SETUP_CODE.
+appId: com.openkedai.pos
+name: Move the shop to a hub
+tags:
+  - hub
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible: "Kind of register"
+    timeout: 15000
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Hub
+      MARKER: hub-address
+- tapOn:
+    id: hub-address
+- inputText: ${HUB_URL}
+- tapOn:
+    id: hub-setup-code
+- inputText: ${HUB_SETUP_CODE}
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow:
+    file: ../subflows/tap-away.yaml
+    env:
+      LABEL: "Hub address"
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: hub-move
+- takeScreenshot: 01-hub-form
+- tapOn:
+    id: hub-move
+- extendedWaitUntil:
+    visible: "Connected to E2E hub"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Up to date"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Live updates on"
+    timeout: 30000
+- takeScreenshot: 02-connected
+
+# Hubs found on the network by the native discovery module (openkedai-discovery, mDNS), when the
+# hub announces itself (DISCOVERY=1: the iOS simulator shares the machine's network; the Android
+# emulator's doesn't carry multicast). Change hub address lists it with no address typed; tapping
+# it fills in its address, and the device follows the hub there.
+- runFlow:
+    when:
+      true: ${typeof DISCOVERY !== 'undefined' && DISCOVERY == '1'}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: hub-change-address
+      - tapOn:
+          id: hub-change-address
+      - runFlow:
+          when:
+            visible: "Allow"
+          commands:
+            - tapOn: "Allow"
+      - extendedWaitUntil:
+          visible:
+            id: nearby-hub
+          timeout: 30000
+      - assertVisible: "E2E hub"
+      - takeScreenshot: 03-nearby-hub
+      - tapOn:
+          id: nearby-hub
+      - assertVisible:
+          id: hub-new-address
+      - takeScreenshot: 04-nearby-address
+      - tapOn: "Use this address"
+      - extendedWaitUntil:
+          notVisible:
+            id: hub-new-address
+          timeout: 30000
+      - extendedWaitUntil:
+          visible: "Connected to E2E hub"
+          timeout: 30000
+      - takeScreenshot: 05-followed

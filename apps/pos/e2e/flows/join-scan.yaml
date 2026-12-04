@@ -1,0 +1,47 @@
+# The pairing screen's QR scanner on Android (the openkedai-scanner module, ADR 0043): the camera
+# view opens and Cancel closes it. The emulator's camera shows an EAN-13, which the pairing
+# scanner (QR codes only) must ignore. Tagged camera: an iOS simulator has no camera.
+appId: com.openkedai.pos
+name: Pairing screen's QR scanner opens and cancels
+tags: [camera]
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 120000
+- scrollUntilVisible:
+    element:
+      id: setup-join
+- tapOn:
+    id: setup-join
+- extendedWaitUntil:
+    visible: "Join a hub"
+    timeout: 15000
+- takeScreenshot: 01-join
+
+- tapOn:
+    id: join-scan
+- extendedWaitUntil:
+    visible:
+      id: join-camera
+    timeout: 15000
+- assertVisible: "Cancel"
+# The camera takes several seconds to start on the emulator; wait before the screenshot.
+- extendedWaitUntil:
+    visible: "Nothing shows this text"
+    timeout: 10000
+    optional: true
+- takeScreenshot: 02-join-scanning
+# Frames with a barcode the pairing scanner doesn't read leave it on this screen, camera open.
+- assertVisible:
+    id: join-camera
+- assertVisible: "Join a hub"
+
+- tapOn: "Cancel"
+- extendedWaitUntil:
+    notVisible:
+      id: join-camera
+    timeout: 10000
+- assertVisible: "Scan QR code"
+- takeScreenshot: 03-join-cancelled

@@ -1,36 +1,30 @@
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { useCameraPermissions } from "expo-camera";
 import { StyleSheet, View } from "react-native";
+import { type CameraSighting, GOODS_SCAN_TYPES } from "../pos/camera-scan";
 import { usePos } from "../state/pos-provider";
+import { CodeScanner } from "../ui/CodeScanner";
 import { Button } from "../ui/components";
 import { Text } from "../ui/text";
 import { font, radius, space } from "../ui/theme";
 import { makeStyles } from "../ui/use-theme";
 
-/** The barcodes shops' goods carry (ADR 0038): EAN-13, EAN-8, UPC-A and Code 128. */
-const BARCODE_TYPES = ["ean13", "ean8", "upc_a", "code128"] as const;
-
 /**
  * The rear camera reading barcodes, as a strip over the products. Every frame with a code calls
- * `onCode`; `acceptCameraScan` (through the register's hook) counts each sighting once. Never
+ * `onCode`; `acceptCameraSighting` (through the screen's hook) counts each sighting once. Never
  * rendered on the web build, which has no camera here.
  */
 export function CameraScanner({
   onCode,
   height,
 }: {
-  onCode: (code: string) => void;
+  onCode: (sighting: CameraSighting) => void;
   height: number;
 }) {
   const styles = useStyles();
   const { t } = usePos();
   return (
     <View style={[styles.strip, { height }]} testID="camera-scanner">
-      <CameraView
-        style={StyleSheet.absoluteFill}
-        facing="back"
-        barcodeScannerSettings={{ barcodeTypes: [...BARCODE_TYPES] }}
-        onBarcodeScanned={({ data }) => onCode(data)}
-      />
+      <CodeScanner style={StyleSheet.absoluteFill} types={GOODS_SCAN_TYPES} onCode={onCode} />
       <View style={styles.aim} pointerEvents="none" />
       <Text style={styles.hint}>{t("register.scanHint")}</Text>
     </View>
@@ -83,10 +77,16 @@ const useStyles = makeStyles((c) => ({
     backgroundColor: c.primary,
     opacity: 0.9,
   },
+  // On its own dark pill: straight on the picture, light text is lost over a light subject.
   hint: {
     position: "absolute",
     bottom: space.sm,
     fontSize: font.small,
     color: c.onCamera,
+    backgroundColor: c.camera,
+    borderRadius: radius.md,
+    overflow: "hidden",
+    paddingHorizontal: space.sm,
+    paddingVertical: space.xs,
   },
 }));

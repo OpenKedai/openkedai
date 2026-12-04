@@ -1,0 +1,83 @@
+# A bill split by item: the nasi lemak on part 1, the teh tarik on part 2, the canned drink
+# shared, each part paid in cash. The figures are packages/core's for these inputs (orderParts on
+# an items split; dine-in, service charge 10% before tax):
+#   Nasi Lemak 12.90 (SR6), Teh Tarik 3.20 (SR6), Canned drink 2.50 (SR8): total 21.63.
+#   Part 1 16.45 (cash 16.45), part 2 5.18 (cash 5.20).
+appId: com.openkedai.pos
+name: A bill split by item and paid in two parts
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 30000
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn:
+    id: item-add
+- scrollUntilVisible:
+    element:
+      id: "product-Canned drink"
+- tapOn:
+    id: "product-Canned drink"
+- runFlow:
+    when:
+      visible:
+        id: item-add
+    commands:
+      - tapOn:
+          id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Charge RM21\\.63"
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+
+- tapOn:
+    id: checkout-split
+- tapOn:
+    id: split-by-items
+# Every item starts on part 1: the teh tarik to part 2, the canned drink shared.
+- tapOn:
+    text: "P2"
+    index: 1
+- tapOn:
+    text: "Share"
+    index: 2
+- extendedWaitUntil:
+    visible:
+      id: split-preview
+    timeout: 10000
+- assertVisible: "RM16\\.45"
+- assertVisible: "RM5\\.18"
+- takeScreenshot: 01-split
+- scrollUntilVisible:
+    element:
+      id: split-save
+- tapOn:
+    id: split-save
+- extendedWaitUntil:
+    visible:
+      id: parts
+    timeout: 15000
+- takeScreenshot: 02-parts
+- assertVisible: ".*RM16\\.45.*"
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible: "Part 1 is paid\\."
+    timeout: 15000
+- assertVisible: ".*RM5\\.20.*"
+- takeScreenshot: 03-part-paid
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*Part 2 of 2.*"
+- assertVisible: "RM5\\.18"
+- takeScreenshot: 04-receipt

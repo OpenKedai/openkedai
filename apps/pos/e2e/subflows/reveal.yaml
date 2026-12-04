@@ -1,0 +1,52 @@
+# Brings the element with id ID into the part of its page or sheet that takes taps, scrolling down
+# (or up, with DIRECTION: UP). On Android, scrollUntilVisible does it. On iOS an element scrolled
+# out of a sheet's view, or under the keyboard, or under a page's header, still counts as visible,
+# so scrollUntilVisible stops at once and the tap lands on whatever is drawn there (a sheet's
+# buttons, a keyboard key, the status bar). There the page is dragged towards its end (or start)
+# instead, from just above where an iPhone's keyboard begins: every element this is used for sits
+# near that end. Put a keyboard away first where it would hide the element.
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: Android
+      true: ${(DIRECTION || 'DOWN') != 'UP'}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: ${ID}
+- runFlow:
+    when:
+      platform: Android
+      true: ${(DIRECTION || 'DOWN') == 'UP'}
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: ${ID}
+          direction: UP
+- runFlow:
+    when:
+      platform: iOS
+      true: ${(DIRECTION || 'DOWN') != 'UP'}
+    commands:
+      - repeat:
+          times: 2
+          commands:
+            - swipe:
+                start: 50%, 55%
+                end: 50%, 20%
+                duration: 500
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+      true: ${(DIRECTION || 'DOWN') == 'UP'}
+    commands:
+      - repeat:
+          times: 2
+          commands:
+            - swipe:
+                start: 50%, 30%
+                end: 50%, 75%
+                duration: 500
+      - waitForAnimationToEnd

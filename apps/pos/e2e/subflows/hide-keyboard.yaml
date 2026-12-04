@@ -1,0 +1,24 @@
+# Puts the on-screen keyboard away. Maestro's hideKeyboard can't close an iPad's; its own key can.
+# Only run it while a field has the keyboard up: on Android, with no keyboard shown, hideKeyboard
+# presses Back, which leaves the app at the register. An iPhone's keyboard has no such key: the
+# flows tap outside the field or scroll what they need into view (subflows/reveal.yaml).
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+# iOS's first-use tip about sliding to type, if it shows, covers half the screen.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Speed up your typing.*"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Hide keyboard"
+    commands:
+      - tapOn: "Hide keyboard"

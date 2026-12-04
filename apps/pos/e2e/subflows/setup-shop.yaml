@@ -1,0 +1,78 @@
+# A new standalone shop (no hub), from a cleared app to the PIN pad. KIND is "restaurant" (the
+# default, with the sample café menu) or "retail" (sample goods).
+# (Defaults are written inline: a flow's own env block would override what the caller passes.)
+appId: com.openkedai.pos
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Set up your shop"
+    timeout: 120000
+- tapOn:
+    id: setup-outlet-name
+- inputText: ${SHOP || 'Kedai Kopi Aminah'}
+- tapOn:
+    id: setup-owner-name
+- inputText: "Aminah"
+# On to the PIN with the keyboard's Next key, as a person would. On iOS the keyboard can cover the
+# PIN field, which still counts as visible there, so a tap on it would land on a key. On Android
+# (a landscape tablet's keyboard covers it too) the page scrolls up to it.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: setup-pin
+      - tapOn:
+          id: setup-pin
+- inputText: "1234"
+# The number pad covers the fields below and has no key to close it on an iPhone: tap outside
+# the fields to put it away, as a person would (subflows/setup-away.yaml), then scroll down.
+- runFlow: setup-away.yaml
+- scrollUntilVisible:
+    element:
+      id: setup-sst
+- tapOn:
+    id: setup-sst
+- inputText: "W10-1808-32000123"
+- runFlow: setup-away.yaml
+- scrollUntilVisible:
+    element:
+      id: setup-kind-${KIND || 'restaurant'}
+- tapOn:
+    id: setup-kind-${KIND || 'restaurant'}
+- scrollUntilVisible:
+    element:
+      id: setup-start
+# Start selling stays disabled until the form is complete. On an iOS simulator Maestro's typing
+# into the PIN's secure field has once timed out with nothing typed: type it again if so.
+- runFlow:
+    when:
+      visible:
+        id: setup-start
+        enabled: false
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: setup-pin
+          direction: UP
+      - tapOn:
+          id: setup-pin
+      - eraseText: 8
+      - inputText: "1234"
+      - runFlow: setup-away.yaml
+      - scrollUntilVisible:
+          element:
+            id: setup-start
+- takeScreenshot: setup
+- tapOn:
+    id: setup-start
+- extendedWaitUntil:
+    visible: "Enter your PIN"
+    timeout: 30000

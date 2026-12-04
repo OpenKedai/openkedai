@@ -87,6 +87,7 @@ export default function SettingsRoute() {
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.tabs}
+            testID="settings-sections"
           >
             {sections.map((value) => (
               <Chip

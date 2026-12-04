@@ -1,0 +1,12 @@
+# Puts an iPhone's keyboard away as a person would: a tap on LABEL, text inside the page or sheet
+# that isn't a button or field (its scroll view lets such a tap close the keyboard). An iPhone's
+# number pad has no key to close it. Android and an iPad use their keys (hide-keyboard.yaml).
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: iOS
+      visible: ${LABEL}
+    commands:
+      - tapOn: ${LABEL}
+      - waitForAnimationToEnd

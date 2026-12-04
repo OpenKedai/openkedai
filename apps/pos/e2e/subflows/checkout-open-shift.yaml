@@ -1,0 +1,24 @@
+# From checkout with no shift open: open one with a float of RM200 and come back to checkout.
+appId: com.openkedai.pos
+---
+- extendedWaitUntil:
+    visible:
+      id: checkout-open-shift
+    timeout: 15000
+- tapOn:
+    id: checkout-open-shift
+- tapOn:
+    id: opening-float
+- inputText: "200"
+- tapOn: "No shift is open on this device."
+- tapOn:
+    id: open-shift
+- extendedWaitUntil:
+    visible:
+      id: close-shift
+    timeout: 15000
+- tapOn:
+    id: shift-done
+- extendedWaitUntil:
+    visible: "Cash due \\(rounded\\)"
+    timeout: 15000

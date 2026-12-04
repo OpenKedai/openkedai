@@ -1,0 +1,36 @@
+# Brings the element with id ID into view above the element with id ABOVE (a sheet's fixed
+# buttons, under its scrolling part), for an element in the middle of a long sheet. Android:
+# scrollUntilVisible. iOS: an element clipped at the bottom of a sheet's scrolling part still
+# counts as visible there (subflows/reveal.yaml), so the sheet is dragged up in short steps until
+# the element sits above ABOVE, then a little more, clear of the scrolling part's edge.
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: ${ID}
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - repeat:
+          times: 8
+          while:
+            notVisible:
+              id: ${ID}
+              above:
+                id: ${ABOVE}
+          commands:
+            - swipe:
+                start: 50%, 60%
+                end: 50%, 45%
+                duration: 400
+            - waitForAnimationToEnd
+      - swipe:
+          start: 50%, 60%
+          end: 50%, 50%
+          duration: 400
+      - waitForAnimationToEnd

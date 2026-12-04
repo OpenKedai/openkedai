@@ -189,6 +189,8 @@ export function StockTake() {
         data={take.lines ?? []}
         keyExtractor={(line) => line.product.id}
         keyboardShouldPersistTaps="handled"
+        // iOS: let the list scroll its last lines and Finish above the keyboard.
+        automaticallyAdjustKeyboardInsets
         contentContainerStyle={[styles.page, { paddingBottom: space.lg + bottom }]}
         ListHeaderComponent={top}
         ListEmptyComponent={

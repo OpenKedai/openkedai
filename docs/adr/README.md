@@ -46,5 +46,6 @@ Decisions that are hard to reverse. Each record says what was decided and why. T
 | 0040 | [Stock](0040-stock.md) | Accepted |
 | 0041 | [The customer-facing display](0041-customer-display.md) | Accepted |
 | 0042 | [Receipt barcodes, shop-made barcodes and labels](0042-receipt-barcodes-and-labels.md) | Accepted |
+| 0043 | [Android camera scanning without Google's ML Kit](0043-android-camera-scanning-without-ml-kit.md) | Accepted |
 
 New records use the next number and the same sections: Status, Date, Context, Decision, Consequences.

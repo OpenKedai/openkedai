@@ -1,0 +1,112 @@
+# A keyboard barcode scanner on Android, read by the app's native keys module (openkedai-keys,
+# ADR 0038): with no field focused, codes arrive as key presses ending with Enter, which
+# e2e/scripts/keys-server.mjs sends with adb (asked by e2e/scripts/scan-keys.js). First Settings →
+# Scanner's test, sent both ways adb can type (one `input keyevent` per code, and `input text`
+# then Enter), to see which reads as a scan; then the shop register: a sample item scanned once,
+# again (two), and a code no item has. Tagged keys: Android only (an iOS simulator has no way to
+# press hardware keys from a script).
+appId: com.openkedai.pos
+name: Keyboard scanner adds items and names an unknown code
+tags: [keys]
+---
+- runFlow:
+    file: ../subflows/setup-shop.yaml
+    env:
+      KIND: retail
+      SHOP: Kedai Runcit Ah Seng
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: register-search
+    timeout: 30000
+
+# Settings → Scanner's test: what each way of typing reads as.
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Scanner
+      MARKER: scanner-enabled
+- extendedWaitUntil:
+    visible: "Nothing scanned yet\\."
+    timeout: 15000
+- runScript:
+    file: ../scripts/scan-keys.js
+    env:
+      CODE: "0400000000015"
+      METHOD: text
+- extendedWaitUntil:
+    notVisible: "Nothing scanned yet\\."
+    timeout: 5000
+- takeScreenshot: 01-settings-input-text
+- runScript:
+    file: ../scripts/scan-keys.js
+    env:
+      CODE: "0400000000022"
+- extendedWaitUntil:
+    visible: "Read: 0400000000022"
+    timeout: 5000
+- assertVisible: "13 keys in .*"
+- takeScreenshot: 02-settings-keyevent
+# adb's keys are not a scanner's: one `input keyevent` call has stalled for over 50 ms between
+# keys on a busy emulator, and `input text` sends Enter as a second command, 50 to 200 ms after the
+# digits. Either way the app rightly takes the code as typing, into the search. So the register's
+# scans use the setting the app offers for slow scanners, 120 ms between keys.
+- scrollUntilVisible:
+    element: "120 ms"
+- tapOn: "120 ms"
+- tapOn: "Back"
+
+# The register: Air Mineral 500ml (RM1.80) scanned once, then again, a key press per digit.
+- extendedWaitUntil:
+    visible:
+      id: register-search
+    timeout: 15000
+- runScript:
+    file: ../scripts/scan-keys.js
+    env:
+      CODE: "0400000000015"
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "1"
+      TOTAL: "1\\.80"
+- takeScreenshot: 03-scanned-once
+- runScript:
+    file: ../scripts/scan-keys.js
+    env:
+      CODE: "0400000000015"
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "2"
+      TOTAL: "3\\.60"
+# Nothing was typed into the search: the keys went to the scanner, not to a field.
+- assertVisible: "Search or scan"
+- takeScreenshot: 04-scanned-twice
+
+# A code no item has: the register says so, and adds nothing.
+- runScript:
+    file: ../scripts/scan-keys.js
+    env:
+      CODE: "9556001234568"
+- extendedWaitUntil:
+    visible: "No item has barcode 9556001234568\\."
+    timeout: 10000
+- assertVisible:
+    id: scan-notice-add
+- runFlow:
+    file: ../subflows/order-shows.yaml
+    env:
+      ITEMS: "2"
+      TOTAL: "3\\.60"
+- takeScreenshot: 05-unknown-code
+- tapOn:
+    id: scan-notice-close
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: ".*2 × Air Mineral 500ml.*"
+- assertVisible: "Charge RM3\\.60"
+- takeScreenshot: 06-order

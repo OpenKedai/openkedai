@@ -1,0 +1,105 @@
+# The shop's register (sample goods): finds an item by search, sells three of another with the
+# Qty pad, weighs bananas, and takes cash.
+appId: com.openkedai.pos
+name: Shop register with search, a quantity and a weighed item
+---
+- runFlow:
+    file: ../subflows/setup-shop.yaml
+    env:
+      KIND: retail
+      SHOP: Kedai Runcit Ah Seng
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: register-search
+    timeout: 30000
+- takeScreenshot: 01-register
+
+# Search: a part of the name finds it; a tap adds it.
+- tapOn:
+    id: register-search
+- inputText: "air"
+- extendedWaitUntil:
+    visible:
+      id: "result-Air Mineral 500ml"
+    timeout: 15000
+- takeScreenshot: 02-search
+- tapOn:
+    id: "result-Air Mineral 500ml"
+# The search keeps its text, and the keyboard, after a tap; its clear button shows every item
+# again. (The field is on screen and wide enough on an iPad in portrait too, with its tools on
+# the row under it.)
+- assertVisible:
+    id: register-search
+- tapOn:
+    id: register-search-clear
+- extendedWaitUntil:
+    notVisible:
+      id: "result-Air Mineral 500ml"
+    timeout: 10000
+# The keyboard would cover the grid on a phone, and Charge on an iPad. (Maestro's hideKeyboard
+# can't close the iPad's; its own key can. An iPhone's has none: the tiles below are scrolled
+# above it instead.)
+- runFlow: ../subflows/hide-keyboard.yaml
+
+# The Qty pad, then a tap on a tile: three packets of biscuits.
+- tapOn:
+    id: register-qty
+- tapOn:
+    id: qty-key-3
+- takeScreenshot: 03-qty-pad
+- tapOn:
+    id: qty-set
+- tapOn:
+    id: "product-Biskut Kelapa"
+
+# Sold by weight: the weight sheet asks for kilograms. On a phone the tile is further down.
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-Bananas
+- tapOn:
+    id: product-Bananas
+- tapOn:
+    id: weight-amount
+- inputText: "0.75"
+- takeScreenshot: 04-weight
+- tapOn:
+    id: weight-add
+
+# The register gives its search the focus again for keyboard scanners, so on an iPad the keyboard
+# is back over Charge.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Hide keyboard"
+    commands:
+      - tapOn: "Hide keyboard"
+# On an iPhone it covers View order, and its keyboard has no key to close it: a drag on the items
+# puts it away, as a person would.
+- runFlow:
+    when:
+      platform: iOS
+      visible:
+        id: view-cart
+    commands:
+      - swipe:
+          start: 50%, 44%
+          end: 50%, 56%
+          duration: 400
+      - waitForAnimationToEnd
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: ".*Air Mineral 500ml.*"
+- assertVisible: ".*3 × Biskut Kelapa.*"
+- assertVisible: ".*Bananas.*"
+- takeScreenshot: 05-order
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*0\\.750 kg.*"
+- takeScreenshot: 06-receipt

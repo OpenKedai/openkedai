@@ -1,0 +1,11 @@
+# On a phone the order is behind the bar at the bottom; on a tablet it is already beside the
+# products.
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      visible:
+        id: view-cart
+    commands:
+      - tapOn:
+          id: view-cart

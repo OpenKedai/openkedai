@@ -1,0 +1,11 @@
+# Puts the set-up screen's keyboard away: Android's key, an iPad's key, or on an iPhone (whose
+# number pad has none) a tap on the page's title, outside the fields, as a person would.
+appId: com.openkedai.pos
+---
+- runFlow: hide-keyboard.yaml
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Set up your shop"
+    commands:
+      - tapOn: "Set up your shop"
