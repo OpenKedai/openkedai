@@ -67,6 +67,17 @@ If you used an AI tool to write a substantial part of a contribution, say so in 
 and make sure you've reviewed what it produced. Likewise, say where any code you didn't write
 comes from and what its licence is.
 
+A person accepts the agreement, never a tool, so every commit in your pull request needs to be
+under your own GitHub account. An AI tool as co-author (a `Co-Authored-By` line) is fine. Some
+tools that work in the cloud commit under their own account instead, and the bot then asks that
+account to accept, which it can't. Put those commits under your name and push again (with
+`git config user.email` set to an address on your GitHub account):
+
+```sh
+git rebase main --exec 'git commit --amend --no-edit --reset-author'
+git push --force-with-lease
+```
+
 ## License
 
 By contributing, you agree that your contribution is licensed under the
