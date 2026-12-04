@@ -1,0 +1,18 @@
+# Checks Biskut Kelapa's level on the Stock screen is LEVEL: its row opens its detail (beside the
+# list on a tablet, in a sheet on a phone, closed again after).
+appId: com.openkedai.pos
+---
+- tapOn:
+    id: stock-row-Biskut Kelapa
+- extendedWaitUntil:
+    visible:
+      id: product-stock-on-hand
+      text: ${LEVEL}
+    timeout: 10000
+- runFlow:
+    when:
+      visible:
+        id: product-stock-close
+    commands:
+      - tapOn:
+          id: product-stock-close

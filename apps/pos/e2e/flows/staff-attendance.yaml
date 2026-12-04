@@ -1,0 +1,143 @@
+# A second staff member: a cashier with her own PIN added in Settings, the till locked and opened
+# with her PIN, her hours (clocked in, a sale served by her, clocked out), then the owner back.
+appId: com.openkedai.pos
+name: A cashier added, signed in by PIN, clocked in and out, then the owner back
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 30000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: settings
+- runFlow:
+    file: ../subflows/settings-section.yaml
+    env:
+      SECTION: Staff
+- tapOn: "Add staff"
+- tapOn:
+    id: staff-name
+- inputText: "Siti"
+- tapOn:
+    id: staff-role-cashier
+- tapOn:
+    id: staff-pin
+- inputText: "5678"
+- runFlow: ../subflows/hide-keyboard.yaml
+- takeScreenshot: 01-new-staff
+- tapOn:
+    id: staff-save
+- extendedWaitUntil:
+    visible: "Siti.*"
+    timeout: 10000
+- tapOn: "Back"
+
+# Lock, and open the till with her PIN.
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: lock
+- extendedWaitUntil:
+    visible: "Enter your PIN"
+    timeout: 15000
+- tapOn:
+    id: pin-5
+- tapOn:
+    id: pin-6
+- tapOn:
+    id: pin-7
+- tapOn:
+    id: pin-8
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- tapOn:
+    id: staff-menu
+- assertVisible: "Siti"
+# A cashier doesn't get Settings.
+- assertNotVisible:
+    id: settings
+- tapOn:
+    id: clock
+- tapOn:
+    id: clock-in
+- extendedWaitUntil:
+    visible: "Siti, you're clocked in since .*"
+    timeout: 10000
+- takeScreenshot: 02-clocked-in
+- tapOn:
+    id: hours-done
+
+# A sale, served by her.
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 15000
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: "Served by Siti"
+- takeScreenshot: 03-served-by
+- scrollUntilVisible:
+    element:
+      id: new-order
+- tapOn:
+    id: new-order
+
+# Clock out: the day's hours list her.
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: clock
+- tapOn:
+    id: clock-out
+- extendedWaitUntil:
+    visible: "Siti, you're not clocked in\\."
+    timeout: 10000
+- assertVisible:
+    id: attendance-day
+- takeScreenshot: 04-clocked-out
+- tapOn:
+    id: hours-done
+
+# The owner back with her own PIN.
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: lock
+- extendedWaitUntil:
+    visible: "Enter your PIN"
+    timeout: 15000
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: staff-menu
+    timeout: 15000
+- tapOn:
+    id: staff-menu
+- assertVisible: "Aminah"
+- assertVisible:
+    id: settings
+- takeScreenshot: 05-owner-back

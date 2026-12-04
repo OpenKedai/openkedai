@@ -1,0 +1,112 @@
+# A shop sale with a weighed line, found again by its receipt number, reprinted with no printer
+# set up, then part of the weighed line refunded. The figures are packages/core's for these inputs
+# (sample goods: no tax or service charge; cashDue with the Malaysia pack's 5 sen):
+#   Air Mineral 500ml 1.80 + Bananas 0.750 kg at 5.90/kg (4.43): total 6.23, cash 6.25.
+#   0.250 kg of the bananas back (refundLines, refundTotal): 1.48, cash given back 1.50.
+appId: com.openkedai.pos
+name: Receipt found by its number, reprinted, and part of a weighed line refunded
+---
+- runFlow:
+    file: ../subflows/setup-shop.yaml
+    env:
+      KIND: retail
+      SHOP: Kedai Runcit Ah Seng
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: "product-Air Mineral 500ml"
+    timeout: 30000
+- tapOn:
+    id: "product-Air Mineral 500ml"
+- scrollUntilVisible:
+    element:
+      id: product-Bananas
+- tapOn:
+    id: product-Bananas
+- tapOn:
+    id: weight-amount
+- inputText: "0.75"
+- tapOn:
+    id: weight-add
+- runFlow: ../subflows/hide-keyboard.yaml
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Charge RM6\\.23"
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- assertVisible: ".*RM6\\.25.*"
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: new-order
+- tapOn:
+    id: new-order
+
+# Open orders → Paid: the receipt by its number.
+- extendedWaitUntil:
+    visible:
+      id: open-orders
+    timeout: 15000
+- tapOn:
+    id: open-orders
+- tapOn:
+    id: orders-tab-paid
+- tapOn:
+    id: receipt-search
+- inputText: "0001"
+- extendedWaitUntil:
+    visible:
+      id: receipt-result
+    timeout: 10000
+- assertVisible: ".*K1-T1-0001.*"
+- assertVisible: ".*RM6\\.23.*"
+- takeScreenshot: 01-found
+- tapOn:
+    id: receipt-result
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: ".*K1-T1-0001.*"
+- assertVisible: ".*0\\.750 kg.*"
+
+# Reprint: no printer here, and the till says so.
+- scrollUntilVisible:
+    element:
+      id: print-receipt
+- tapOn:
+    id: print-receipt
+- extendedWaitUntil:
+    visible: "No receipt printer is set up\\..*"
+    timeout: 10000
+- takeScreenshot: 02-reprint
+
+# A quarter of a kilo of the bananas back.
+- scrollUntilVisible:
+    element:
+      id: refund
+- tapOn:
+    id: refund
+- tapOn:
+    id: refund-reason
+- inputText: "Bruised"
+- tapOn:
+    id: refund-weight
+- inputText: "0.25"
+- runFlow: ../subflows/hide-keyboard.yaml
+- scrollUntilVisible:
+    element:
+      id: refund-confirm
+- assertVisible: "RM1\\.48"
+- assertVisible: "RM1\\.50"
+- takeScreenshot: 03-refund
+- tapOn:
+    id: refund-confirm
+- extendedWaitUntil:
+    visible: "Refunded RM1\\.50"
+    timeout: 15000
+- takeScreenshot: 04-refunded

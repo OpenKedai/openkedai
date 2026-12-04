@@ -39,7 +39,8 @@ name: Bill discount, a voided line, a held order and a cancelled one
 - assertVisible: "Charge RM20\\.81"
 
 # Void the roti canai, with a reason.
-- tapOn: "1 × Roti Canai"
+# (".*": iOS reads a cart line as one element, its options and amount included.)
+- tapOn: "1 × Roti Canai.*"
 - tapOn: "Void item"
 - tapOn:
     id: void-reason
@@ -114,9 +115,10 @@ name: Bill discount, a voided line, a held order and a cancelled one
     id: "product-Teh Tarik"
 - tapOn:
     id: item-add
-- runFlow: ../subflows/open-cart.yaml
+# (The count is in the header, which a phone's order sheet covers.)
 - assertVisible: "Open orders \\(1\\)"
-- tapOn: "1 × Teh Tarik"
+- runFlow: ../subflows/open-cart.yaml
+- tapOn: "1 × Teh Tarik.*"
 - tapOn: "Void item"
 - tapOn:
     id: void-reason

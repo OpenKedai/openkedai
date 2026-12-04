@@ -1,0 +1,11 @@
+# Opens Stock from the register's staff menu.
+appId: com.openkedai.pos
+---
+- tapOn:
+    id: staff-menu
+- tapOn:
+    id: stock
+- extendedWaitUntil:
+    visible:
+      id: stock-receive
+    timeout: 15000

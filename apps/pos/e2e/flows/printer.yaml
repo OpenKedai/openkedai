@@ -37,12 +37,21 @@ tags: [printer]
     id: printer-host
 - inputText: ${PRINTER_HOST}
 - runFlow: ../subflows/hide-keyboard.yaml
+# The sheet moves back down once the keyboard has gone: let it settle before tapping in it.
+- waitForAnimationToEnd
+- takeScreenshot: 01-printer-host
 - assertVisible: "9100"
-- scrollUntilVisible:
-    element:
-      id: printer-role-kitchen
+- runFlow:
+    when:
+      notVisible:
+        id: printer-role-kitchen
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: printer-role-kitchen
 - tapOn:
     id: printer-role-kitchen
+- waitForAnimationToEnd
 - takeScreenshot: 01-printer-form
 - tapOn:
     id: printer-save

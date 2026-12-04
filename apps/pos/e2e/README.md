@@ -17,6 +17,16 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 - `till-discount-hold.yaml`: a voided line, a 10% bill discount (each figure as
   `packages/core` computes it), the order held and recalled from Open orders, cash with rounding;
   then an order emptied by voiding and cancelled.
+- `split-items.yaml`: a bill split by item (one item each, one shared), each part's total as
+  `packages/core` computes it, paid in two cash parts.
+- `refund-weighed.yaml`: a shop sale with a weighed line, found again by its receipt number
+  under Open orders → Paid, reprinted (no printer: the till says so), then 0.250 kg of the
+  0.750 kg refunded, the amount and the cash given back as `packages/core` computes them.
+- `stock.yaml`: one item's stock on a single till: tracked from the item's form, received,
+  adjusted, sold, refunded back on the shelf, counted in a stock take, and its level at each
+  step, then the price check showing it.
+- `staff-attendance.yaml`: a cashier added in Settings, the till locked and opened with her PIN,
+  clocked in, a sale served by her, clocked out, then the owner back with hers.
 - `dark-theme.yaml`: the app's dark theme chosen in Settings, then a sale in dark.
 - `languages.yaml`: the set-up screen in Malay and Chinese.
 - `camera-scan.yaml` (tag `camera`, Android): the shop register's camera scanner: the camera
@@ -31,8 +41,9 @@ One flow per feature, each starting from a cleared app with a new standalone sho
   an Android emulator, `http://localhost:8080` from an iOS simulator) with `E2E_HUB_SETUP_CODE`
   (`E2EH-2345` by default in `hub.sh`). With `E2E_DISCOVERY=1` (and the hub started with
   `E2E_HUB_MDNS=on`) it then finds the hub over mDNS with the discovery module, under Change hub
-  address, and follows it there: the iOS job does this, as the simulator shares the machine's
-  network; an Android emulator's network carries no multicast.
+  address, and follows it there. Neither job does: an Android emulator's network carries no
+  multicast, and on a hosted macOS runner the hub's announcements fail (`EHOSTUNREACH` to
+  224.0.0.251:5353), so it is for a Mac with a working network.
 - `printer.yaml` (tag `printer`): a network printer added in Settings, its test print, then a
   sale's kitchen ticket (at Charge) and its receipt (by itself after payment, then from Print
   receipt), through the native printer module over TCP 9100 to `scripts/virtual-printer.ts`

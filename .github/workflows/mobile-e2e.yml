@@ -13,6 +13,12 @@ name: Mobile E2E
 # debug key and only lives inside the run.
 on:
   workflow_dispatch:
+    inputs:
+      sizes:
+        description: "usual: a phone emulator and an iPad simulator; swapped: an Android tablet and an iPhone"
+        type: choice
+        options: [usual, swapped]
+        default: usual
   push:
     branches: ["claude/**"]
     paths:
@@ -142,7 +148,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ inputs.sizes == 'swapped' && 'pixel_tablet' || 'pixel_6' }}
           cores: 4
           ram-size: 4096M
           disable-animations: true
@@ -178,13 +184,13 @@ jobs:
       # The hub flow's hub runs on this machine, which the simulator shares.
       E2E_HUB_URL: http://localhost:8080
       E2E_HUB_SETUP_CODE: E2EH-2345
-      # The hub announces itself over mDNS, and the hub flow finds it that way too.
-      E2E_HUB_MDNS: "on"
-      E2E_DISCOVERY: "1"
+      # Not E2E_HUB_MDNS=on and E2E_DISCOVERY=1: on a hosted macOS runner the hub's mDNS
+      # announcements fail (EHOSTUNREACH to 224.0.0.251:5353), so there is nothing to find.
       # The printer flow's printer (scripts/virtual-printer.ts) runs here too.
       E2E_PRINTER_HOST: 127.0.0.1
-      # A tablet here, a phone on Android, so both layouts are driven.
-      E2E_DEVICE: iPad Air 11-inch (M4)
+      # A tablet here, a phone on Android, so both layouts are driven (the other way round when
+      # started by hand with sizes: swapped).
+      E2E_DEVICE: ${{ inputs.sizes == 'swapped' && 'iPhone 17 Pro' || 'iPad Air 11-inch (M4)' }}
       # Expo SDK 58 needs Xcode 26.4 or later.
       DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
     steps:
