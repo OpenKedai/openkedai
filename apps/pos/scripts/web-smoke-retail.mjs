@@ -10,7 +10,8 @@
  * milliseconds. Screenshots go to `.smoke/screens/retail-*`.
  *
  * Run by `web-smoke.mjs`, after the web build and the server are built; alone (reusing
- * `.smoke/web` from the last full run) with `node scripts/web-smoke-retail.mjs`.
+ * `.smoke/web` from the last full run) with `node scripts/web-smoke-retail.mjs`, in dark with
+ * `SMOKE_SCHEME=dark` (screenshots in `.smoke/screens/dark/`).
  */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -24,6 +25,8 @@ import { scannerFlow } from "./web-smoke-scanner.mjs";
 
 const SIZES = [
   ["retail-tablet", 1280, 800],
+  // A tablet in portrait (an 11-inch iPad's): a wide window with a narrow product column.
+  ["retail-tablet-portrait", 820, 1180],
   ["retail-phone", 390, 844],
 ];
 export const SETUP_CODE = "SMKR-2345";
@@ -554,12 +557,17 @@ export async function retailSmoke({ browser, dist, shots, port = 8094, hubPort =
 if (import.meta.url === `file://${process.argv[1]}`) {
   const app = new URL("..", import.meta.url).pathname;
   const dist = join(app, ".smoke", "web");
-  const shots = join(app, ".smoke", "screens");
+  const dark = process.env.SMOKE_SCHEME === "dark";
+  const shots = join(app, ".smoke", "screens", ...(dark ? ["dark"] : []));
   if (!existsSync(dist))
     throw new Error("No .smoke/web: run pnpm --filter @openkedai/pos smoke:web first");
   mkdirSync(shots, { recursive: true });
   const { chromium } = createRequire(import.meta.url)("playwright");
   const browser = await chromium.launch();
+  if (dark) {
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = (options = {}) => newContext({ colorScheme: "dark", ...options });
+  }
   const failures = await retailSmoke({ browser, dist, shots });
   await browser.close();
   if (failures.length > 0) {

@@ -1,5 +1,7 @@
 import type { Catalog, Product } from "@openkedai/db";
+import { useState } from "react";
 import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
+import { searchToolsBeside } from "../pos/search-row";
 import { WIDE_BREAKPOINT } from "../ui/theme";
 import { CameraScanner } from "./CameraScanner";
 import { PriceCheckCard } from "./PriceCheckCard";
@@ -49,12 +51,15 @@ export function ProductSide({
   bottomInset: number;
 }) {
   const { height, width } = useWindowDimensions();
-  const small = width < WIDE_BREAKPOINT;
+  // The column's own width, not the window's: a tablet in portrait is wide, but the order
+  // beside the products leaves too little room for the search with its tools beside it.
+  const [sideWidth, setSideWidth] = useState(0);
+  const beside = searchToolsBeside(width >= WIDE_BREAKPOINT, sideWidth);
   const showSearch = retail || searchOpen;
   // "3*" alone searches nothing: the grid stays for a tap.
   const searching = showSearch && search.entry.search.trim() !== "";
   return (
-    <View style={styles.side}>
+    <View style={styles.side} onLayout={(e) => setSideWidth(e.nativeEvent.layout.width)}>
       {showSearch ? (
         <SearchBar
           query={search.query}
@@ -67,12 +72,12 @@ export function ProductSide({
               onSearchOpen(false);
             },
           })}
-          {...(!small && {
+          {...(beside && {
             trailing: <SearchTools search={search} small={false} onQty={onQty} />,
           })}
         />
       ) : null}
-      {showSearch && small ? <SearchTools search={search} small onQty={onQty} /> : null}
+      {showSearch && !beside ? <SearchTools search={search} small onQty={onQty} /> : null}
       {showSearch ? <SearchState search={search} /> : null}
       {CAN_SCAN && search.scanning ? (
         // About a third of the screen: room to aim, and the results still show under it.
