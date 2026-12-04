@@ -54,7 +54,9 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 - `keyboard-scanner.yaml` (tag `keys`, Android): a keyboard scanner through the native keys module:
   key presses and Enter sent with adb by `scripts/keys-server.mjs` (which `android.sh` starts; the
   flow asks it from `scripts/scan-keys.js`). Settings → Scanner's test with `input text` and with
-  `input keyevent`, then a sample item scanned twice at the shop register and a code no item has.
+  `input keyevent`, then a sample item scanned twice at the shop register and a code no item has
+  (sent with `input text`, whose keys arrive together: one `input keyevent` call on a busy emulator
+  can leave more than 50 ms between keys, and the app then takes the code as typing).
   Left out on iOS: a simulator takes no hardware key presses from a script.
 
 Not covered, because a simulator can't do it: the camera on iOS (the `camera` flows are left out

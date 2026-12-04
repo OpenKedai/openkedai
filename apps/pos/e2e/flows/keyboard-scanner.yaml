@@ -52,7 +52,9 @@ tags: [keys]
 - takeScreenshot: 02-settings-keyevent
 - tapOn: "Back"
 
-# The register: Air Mineral 500ml (RM1.80) scanned once, then again.
+# The register: Air Mineral 500ml (RM1.80) scanned once, then again. Sent with `input text`, whose
+# keys arrive together: on a busy emulator one `input keyevent` call can leave more than the
+# scanner's 50 ms between keys, and the app then rightly takes the code as typing, into the search.
 - extendedWaitUntil:
     visible:
       id: register-search
@@ -61,6 +63,7 @@ tags: [keys]
     file: ../scripts/scan-keys.js
     env:
       CODE: "0400000000015"
+      METHOD: text
 - extendedWaitUntil:
     visible: "View order · 1 items · RM1\\.80"
     timeout: 10000
@@ -69,6 +72,7 @@ tags: [keys]
     file: ../scripts/scan-keys.js
     env:
       CODE: "0400000000015"
+      METHOD: text
 - extendedWaitUntil:
     visible: "View order · 2 items · RM3\\.60"
     timeout: 10000
@@ -81,6 +85,7 @@ tags: [keys]
     file: ../scripts/scan-keys.js
     env:
       CODE: "9556001234568"
+      METHOD: text
 - extendedWaitUntil:
     visible: "No item has barcode 9556001234568\\."
     timeout: 10000
