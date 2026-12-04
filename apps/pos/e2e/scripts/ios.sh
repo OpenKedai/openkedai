@@ -4,7 +4,9 @@
 #
 #   E2E_OUT=/tmp/e2e bash apps/pos/e2e/scripts/ios.sh [path/to/OpenKedai.app]
 #
-# E2E_DEVICE picks the simulator's model (default "iPhone 17 Pro"); the newest iOS runtime is used.
+# E2E_DEVICE picks the simulator's model (default "iPhone 17 Pro"); the newest iOS runtime is used
+# unless E2E_RUNTIME names one (an identifier from `xcrun simctl list runtimes`), for a machine whose
+# newest runtime doesn't offer that model.
 # The printer flow wants scripts/virtual-printer.ts running on this machine, logging to
 # $E2E_OUT/printer.log, and E2E_PRINTER_HOST (127.0.0.1); without it, the flow is left out.
 # E2E_DISCOVERY=1 has the hub flow find the hub over mDNS too (the hub with E2E_HUB_MDNS=on).
@@ -16,8 +18,8 @@ out=${E2E_OUT:-$root/apps/pos/.e2e}
 device=${E2E_DEVICE:-iPhone 17 Pro}
 mkdir -p "$out"
 
-runtime=$(xcrun simctl list runtimes --json |
-  jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')
+runtime=${E2E_RUNTIME:-$(xcrun simctl list runtimes --json |
+  jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')}
 echo "Simulator: $device on $runtime"
 udid=$(xcrun simctl create openkedai-e2e "$device" "$runtime")
 xcrun simctl boot "$udid"

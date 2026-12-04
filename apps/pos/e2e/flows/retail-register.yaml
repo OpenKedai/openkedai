@@ -75,6 +75,19 @@ name: Shop register with search, a quantity and a weighed item
       visible: "Hide keyboard"
     commands:
       - tapOn: "Hide keyboard"
+# On an iPhone it covers View order, and its keyboard has no key to close it: a drag on the items
+# puts it away, as a person would.
+- runFlow:
+    when:
+      platform: iOS
+      visible:
+        id: view-cart
+    commands:
+      - swipe:
+          start: 50%, 44%
+          end: 50%, 56%
+          duration: 400
+      - waitForAnimationToEnd
 - runFlow: ../subflows/open-cart.yaml
 - assertVisible: ".*Air Mineral 500ml.*"
 - assertVisible: ".*3 × Biskut Kelapa.*"

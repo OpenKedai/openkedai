@@ -30,15 +30,17 @@ name: Stock received, adjusted, sold, refunded, counted
     element: "Biskut Kelapa.*"
 - tapOn: "Biskut Kelapa.*"
 - runFlow:
-    file: ../subflows/reveal.yaml
+    file: ../subflows/reveal-above.yaml
     env:
       ID: product-track-stock
+      ABOVE: product-save
 - tapOn:
     id: product-track-stock
 - runFlow:
-    file: ../subflows/reveal.yaml
+    file: ../subflows/reveal-above.yaml
     env:
       ID: product-count-now
+      ABOVE: product-save
 - tapOn:
     id: product-count-now
 - inputText: "2"
@@ -48,9 +50,10 @@ name: Stock received, adjusted, sold, refunded, counted
     env:
       LABEL: "How many do you have now?"
 - runFlow:
-    file: ../subflows/reveal.yaml
+    file: ../subflows/reveal-above.yaml
     env:
       ID: product-low-stock
+      ABOVE: product-save
 - tapOn:
     id: product-low-stock
 - inputText: "1"

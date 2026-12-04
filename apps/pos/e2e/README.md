@@ -75,6 +75,9 @@ iPhone). Traps the subflows step around:
   sheet's buttons, a keyboard key, the status bar). `subflows/reveal.yaml` drags the page there
   instead (`scrollUntilVisible` on Android). An iPhone's number pad has no key to put it away, so
   `subflows/tap-away.yaml` taps a label on the page, which puts the keyboard away as a person would.
+  For an element in the middle of a long sheet, `subflows/reveal-above.yaml` drags in short steps
+  until it sits above the sheet's fixed buttons. On the set-up screen the keyboard's Next key takes
+  the name field to the PIN, as a person would, rather than a tap on a PIN field it may cover.
 - The order bar differs by size: a phone shows "View order · n items", a tablet its order beside
   the register with "Charge". `subflows/order-shows.yaml` waits for whichever is there.
 - On a phone, Settings' sections are chips in a row that scrolls sideways; a chip half off the edge
@@ -113,7 +116,10 @@ bash e2e/scripts/ios.sh       # creates and boots a simulator, installs, runs th
 ```
 
 `E2E_DEVICE` picks the simulator (default `iPhone 17 Pro`; the workflow uses an iPad unless
-started with `sizes: swapped`).
+started with `sizes: swapped`). The newest iOS runtime is used; `E2E_RUNTIME` names another (an
+identifier from `xcrun simctl list runtimes`) when the newest doesn't offer that model.
+`maestro check-syntax <file>` checks a flow without a device: Maestro reads some values, such as a
+scroll's direction, before any variable is filled in, so those can't come from `${…}`.
 
 Both scripts put screenshots, a recording, the device's log and Maestro's debug output in
 `apps/pos/.e2e/` (or `$E2E_OUT`). With an app already installed,
