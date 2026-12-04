@@ -150,7 +150,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: ${{ (inputs.sizes || 'swapped') == 'swapped' && 'pixel_tablet' || 'pixel_6' }}
+          profile: ${{ inputs.sizes == 'swapped' && 'pixel_tablet' || 'pixel_6' }}
           cores: 4
           ram-size: 4096M
           disable-animations: true
@@ -192,7 +192,7 @@ jobs:
       E2E_PRINTER_HOST: 127.0.0.1
       # A tablet here, a phone on Android, so both layouts are driven (the other way round when
       # started by hand with sizes: swapped).
-      E2E_DEVICE: ${{ (inputs.sizes || 'swapped') == 'swapped' && 'iPhone 17 Pro' || 'iPad Air 11-inch (M4)' }}
+      E2E_DEVICE: ${{ inputs.sizes == 'swapped' && 'iPhone 17 Pro' || 'iPad Air 11-inch (M4)' }}
       # Expo SDK 58 needs Xcode 26.4 or later.
       DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
     steps:
