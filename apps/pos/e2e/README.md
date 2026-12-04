@@ -43,7 +43,7 @@ One flow per feature, each starting from a cleared app with a new standalone sho
   `E2E_HUB_MDNS=on`) it then finds the hub over mDNS with the discovery module, under Change hub
   address, and follows it there. Neither job does: an Android emulator's network carries no
   multicast, and on a hosted macOS runner the hub's announcements fail (`EHOSTUNREACH` to
-  224.0.0.251:5353), so it is for a Mac with a working network.
+  224.0.0.251:5353), so it needs a network that carries multicast: run it on a Mac of your own.
 - `printer.yaml` (tag `printer`): a network printer added in Settings, its test print, then a
   sale's kitchen ticket (at Charge) and its receipt (by itself after payment, then from Print
   receipt), through the native printer module over TCP 9100 to `scripts/virtual-printer.ts`
@@ -60,6 +60,12 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 Not covered, because a simulator can't do it: the camera on iOS (the `camera` flows are left out
 there), a keyboard scanner on iOS, a hub found over mDNS from an Android emulator, a real printer
 (Bluetooth, USB or Sunmi), card readers and haptics.
+
+Two traps the subflows step around. On Android, `hideKeyboard` presses Back when no keyboard is up,
+which leaves the app at the register, so `subflows/hide-keyboard.yaml` follows a typed field only.
+On iOS, a field scrolled out of a sheet's view still counts as visible, so `scrollUntilVisible`
+doesn't move and a tap lands on whatever is drawn there; `subflows/sheet-scroll.yaml` swipes the
+sheet up first.
 
 The Android job also runs the scanner module's JVM tests and checks the release APK (R8, the build
 the flows drive): it must ask for the camera and not the microphone or the overlay, and its dex

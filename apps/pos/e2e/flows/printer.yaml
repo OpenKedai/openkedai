@@ -41,6 +41,7 @@ tags: [printer]
 - waitForAnimationToEnd
 - takeScreenshot: 01-printer-host
 - assertVisible: "9100"
+- runFlow: ../subflows/sheet-scroll.yaml
 - runFlow:
     when:
       notVisible:

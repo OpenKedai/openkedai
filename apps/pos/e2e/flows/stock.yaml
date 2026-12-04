@@ -40,6 +40,7 @@ name: Stock received, adjusted, sold, refunded, counted
     id: product-count-now
 - inputText: "2"
 - runFlow: ../subflows/hide-keyboard.yaml
+- runFlow: ../subflows/sheet-scroll.yaml
 - scrollUntilVisible:
     element:
       id: product-low-stock
@@ -67,6 +68,10 @@ name: Stock received, adjusted, sold, refunded, counted
 - tapOn:
     id: stock-quantity-Biskut Kelapa
 - inputText: "10"
+- runFlow: ../subflows/hide-keyboard.yaml
+- scrollUntilVisible:
+    element:
+      id: stock-supplier
 - tapOn:
     id: stock-supplier
 - inputText: "Syarikat Biskut"

@@ -1,0 +1,13 @@
+# Scrolls an iPad's sheet up by a swipe. On iOS a field scrolled out of a sheet's view still counts
+# as visible, so scrollUntilVisible doesn't move and the tap lands on what is drawn there instead.
+appId: com.openkedai.pos
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: 50%, 65%
+          end: 50%, 25%
+          duration: 600
+      - waitForAnimationToEnd

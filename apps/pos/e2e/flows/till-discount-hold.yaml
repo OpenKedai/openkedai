@@ -80,7 +80,7 @@ name: Bill discount, a voided line, a held order and a cancelled one
 - takeScreenshot: 03-held
 - tapOn:
     id: open-orders
-- tapOn: "Opened .*"
+- tapOn: ".*Opened .*"
 - runFlow: ../subflows/open-cart.yaml
 - extendedWaitUntil:
     visible: "Charge RM16\\.13"
