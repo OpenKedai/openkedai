@@ -72,6 +72,14 @@ name: Shop register with search, a quantity and a weighed item
 - tapOn:
     id: weight-add
 
+# The register gives its search the focus again for keyboard scanners, so on an iPad the keyboard
+# is back over Charge.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Hide keyboard"
+    commands:
+      - tapOn: "Hide keyboard"
 - runFlow: ../subflows/open-cart.yaml
 - assertVisible: ".*Air Mineral 500ml.*"
 - assertVisible: ".*3 × Biskut Kelapa.*"
