@@ -14,6 +14,9 @@ One flow per feature, each starting from a cleared app with a new standalone sho
 - `refund.yaml`: a cash sale refunded in full from its receipt.
 - `retail-register.yaml`: the shop register: search, the Qty pad, a weighed item, cash.
 - `tables-split.yaml`: a table added in Settings, its order split equally, two cash parts.
+- `till-discount-hold.yaml`: a voided line, a 10% bill discount (each figure as
+  `packages/core` computes it), the order held and recalled from Open orders, cash with rounding;
+  then an order emptied by voiding and cancelled.
 - `dark-theme.yaml`: the app's dark theme chosen in Settings, then a sale in dark.
 - `languages.yaml`: the set-up screen in Malay and Chinese.
 - `camera-scan.yaml` (tag `camera`, Android): the shop register's camera scanner: the camera
@@ -26,11 +29,26 @@ One flow per feature, each starting from a cleared app with a new standalone sho
   `scripts/hub.sh` builds and starts this repository's server on port 8080, and the scripts below
   run the flow only when `E2E_HUB_URL` says how the device reaches it (`http://10.0.2.2:8080` from
   an Android emulator, `http://localhost:8080` from an iOS simulator) with `E2E_HUB_SETUP_CODE`
-  (`E2EH-2345` by default in `hub.sh`).
+  (`E2EH-2345` by default in `hub.sh`). With `E2E_DISCOVERY=1` (and the hub started with
+  `E2E_HUB_MDNS=on`) it then finds the hub over mDNS with the discovery module, under Change hub
+  address, and follows it there: the iOS job does this, as the simulator shares the machine's
+  network; an Android emulator's network carries no multicast.
+- `printer.yaml` (tag `printer`): a network printer added in Settings, its test print, then a
+  sale's kitchen ticket (at Charge) and its receipt (by itself after payment, then from Print
+  receipt), through the native printer module over TCP 9100 to `scripts/virtual-printer.ts`
+  running on the machine. Run when `E2E_PRINTER_HOST` says how the device reaches it (`10.0.2.2`
+  from an Android emulator, `127.0.0.1` from an iOS simulator) and the printer logs to
+  `$E2E_OUT/printer.log`; afterwards `scripts/check-printer.mjs` fails the run unless that log has
+  the test page, the kitchen ticket and both receipts with the shop, items and total.
+- `keyboard-scanner.yaml` (tag `keys`, Android): a keyboard scanner through the native keys module:
+  key presses and Enter sent with adb by `scripts/keys-server.mjs` (which `android.sh` starts; the
+  flow asks it from `scripts/scan-keys.js`). Settings → Scanner's test with `input text` and with
+  `input keyevent`, then a sample item scanned twice at the shop register and a code no item has.
+  Left out on iOS: a simulator takes no hardware key presses from a script.
 
 Not covered, because a simulator can't do it: the camera on iOS (the `camera` flows are left out
-there), a hub found over mDNS on a shop's network, printing to a real printer, card readers and
-haptics.
+there), a keyboard scanner on iOS, a hub found over mDNS from an Android emulator, a real printer
+(Bluetooth, USB or Sunmi), card readers and haptics.
 
 The Android job also runs the scanner module's JVM tests and checks the release APK (R8, the build
 the flows drive): it must ask for the camera and not the microphone or the overlay, and its dex

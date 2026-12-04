@@ -1,0 +1,142 @@
+# The till's money on the café menu: a voided line, a 10% bill discount, holding the order and
+# recalling it from Open orders, cash with rounding; then an order emptied by voiding and
+# cancelled. The figures are packages/core's for these inputs (calculateBill, cashDue with the
+# Malaysia pack: dine-in, service charge 10% before tax):
+#   With Roti Canai 2.50 (SR6) too: total 20.81.
+#   Nasi Lemak 12.90 (SR6) + Canned drink 2.50 (SR8): total 17.91.
+#   With 10% off the bill: discount 1.54, service charge 1.39, SST SR6 0.70 on 11.61,
+#   SST SR8 0.18 on 2.25, total 16.13; cash due 16.15 (rounding +0.02).
+appId: com.openkedai.pos
+name: Bill discount, a voided line, a held order and a cancelled one
+---
+- runFlow: ../subflows/setup-shop.yaml
+- runFlow: ../subflows/pin.yaml
+- extendedWaitUntil:
+    visible:
+      id: "product-Nasi Lemak"
+    timeout: 30000
+- tapOn:
+    id: "product-Nasi Lemak"
+- tapOn:
+    id: item-add
+- tapOn:
+    id: "product-Roti Canai"
+- tapOn:
+    id: item-add
+- scrollUntilVisible:
+    element:
+      id: "product-Canned drink"
+- tapOn:
+    id: "product-Canned drink"
+- runFlow:
+    when:
+      visible:
+        id: item-add
+    commands:
+      - tapOn:
+          id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Charge RM20\\.81"
+
+# Void the roti canai, with a reason.
+- tapOn: "1 × Roti Canai"
+- tapOn: "Void item"
+- tapOn:
+    id: void-reason
+- inputText: "Wrong item"
+- runFlow: ../subflows/hide-keyboard.yaml
+- tapOn: "Void item"
+- extendedWaitUntil:
+    visible: "Charge RM17\\.91"
+    timeout: 10000
+- takeScreenshot: 01-voided-line
+
+# 10% off the bill.
+- tapOn: "Bill discount"
+- inputText: "10"
+- tapOn: "Confirm"
+- extendedWaitUntil:
+    visible: "Charge RM16\\.13"
+    timeout: 10000
+- assertVisible: "RM15\\.40"
+- assertVisible: "−RM1\\.54"
+- assertVisible: "RM1\\.39"
+- assertVisible: "RM0\\.70"
+- assertVisible: "RM0\\.18"
+- takeScreenshot: 02-discounted
+
+# Hold it, then recall it from Open orders with its discount.
+- tapOn: "Hold"
+# A phone's order sheet, if it stays open.
+- runFlow:
+    when:
+      visible: "Done"
+    commands:
+      - tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Open orders \\(1\\)"
+    timeout: 10000
+- takeScreenshot: 03-held
+- tapOn:
+    id: open-orders
+- tapOn: "Opened .*"
+- runFlow: ../subflows/open-cart.yaml
+- extendedWaitUntil:
+    visible: "Charge RM16\\.13"
+    timeout: 10000
+- takeScreenshot: 04-recalled
+- tapOn:
+    id: charge
+- runFlow: ../subflows/checkout-open-shift.yaml
+- assertVisible: ".*RM16\\.15.*"
+- takeScreenshot: 05-checkout
+- tapOn: "Exact .*"
+- extendedWaitUntil:
+    visible:
+      id: receipt
+    timeout: 15000
+- assertVisible: "RM16\\.13"
+- assertVisible: "RM16\\.15"
+- assertVisible: "RM0\\.02"
+- takeScreenshot: 06-receipt
+
+# An order emptied by voiding its only item, then cancelled.
+- scrollUntilVisible:
+    element:
+      id: new-order
+- tapOn:
+    id: new-order
+- extendedWaitUntil:
+    visible:
+      id: "product-Teh Tarik"
+    timeout: 15000
+- tapOn:
+    id: "product-Teh Tarik"
+- tapOn:
+    id: item-add
+- runFlow: ../subflows/open-cart.yaml
+- assertVisible: "Open orders \\(1\\)"
+- tapOn: "1 × Teh Tarik"
+- tapOn: "Void item"
+- tapOn:
+    id: void-reason
+- inputText: "Changed mind"
+- runFlow: ../subflows/hide-keyboard.yaml
+- tapOn: "Void item"
+- extendedWaitUntil:
+    visible:
+      id: order-actions
+    timeout: 10000
+- tapOn:
+    id: order-actions
+- tapOn:
+    id: action-cancel
+- runFlow:
+    when:
+      visible: "Done"
+    commands:
+      - tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Open orders \\(0\\)"
+    timeout: 10000
+- takeScreenshot: 07-cancelled
