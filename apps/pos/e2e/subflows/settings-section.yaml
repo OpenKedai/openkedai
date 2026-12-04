@@ -1,14 +1,34 @@
-# Opens one of Settings' sections (SECTION, its label). A tablet shows them all in one row; a phone
-# shows them as chips in a row that scrolls sideways, so swipe it until the section shows.
+# Opens one of Settings' sections: SECTION is its label, MARKER the id of something only that
+# section shows. A tablet shows the sections in one row; a phone shows them as chips in a row that
+# scrolls sideways. There, a chip half off the edge still counts as visible on iOS and a tap at its
+# middle misses, so: tap the chip, and until the section shows, drag the row a little (slowly, so
+# it doesn't fling past the chip) and tap again.
 appId: com.openkedai.pos
 ---
 - repeat:
     while:
-      notVisible: ${SECTION}
-    times: 6
+      notVisible:
+        id: ${MARKER}
+    times: 8
     commands:
-      - swipe:
-          from:
-            id: settings-sections
-          direction: LEFT
-- tapOn: ${SECTION}
+      - runFlow:
+          when:
+            visible: ${SECTION}
+          commands:
+            - tapOn: ${SECTION}
+            - waitForAnimationToEnd
+      - runFlow:
+          when:
+            notVisible:
+              id: ${MARKER}
+            visible:
+              id: settings-sections
+          commands:
+            - swipe:
+                from:
+                  id: settings-sections
+                direction: LEFT
+                duration: 1500
+            - waitForAnimationToEnd
+- assertVisible:
+    id: ${MARKER}

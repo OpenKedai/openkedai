@@ -23,6 +23,13 @@ udid=$(xcrun simctl create openkedai-e2e "$device" "$runtime")
 xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$app"
+# iOS's keyboard shows a first-use tip (sliding to type) over half an iPhone's screen: mark it as
+# seen. The flows also close it if it shows anyway (subflows/hide-keyboard.yaml).
+for domain in com.apple.keyboard.preferences com.apple.Preferences; do
+  for key in DidShowContinuousPathIntroduction DidShowGestureKeyboardIntroduction KeyboardDidShowProductivityTutorial; do
+    xcrun simctl spawn "$udid" defaults write "$domain" "$key" -bool true || true
+  done
+done
 
 xcrun simctl spawn "$udid" log stream --level info --style compact \
   --predicate 'process == "OpenKedai"' >"$out/simulator.log" 2>&1 &

@@ -63,11 +63,21 @@ Not covered, because a simulator can't do it: the camera on iOS (the `camera` fl
 there), a keyboard scanner on iOS, a hub found over mDNS from an Android emulator, a real printer
 (Bluetooth, USB or Sunmi), card readers and haptics.
 
-Two traps the subflows step around. On Android, `hideKeyboard` presses Back when no keyboard is up,
-which leaves the app at the register, so `subflows/hide-keyboard.yaml` follows a typed field only.
-On iOS, a field scrolled out of a sheet's view still counts as visible, so `scrollUntilVisible`
-doesn't move and a tap lands on whatever is drawn there; `subflows/sheet-scroll.yaml` swipes the
-sheet up first.
+The same flows run on all four sizes: a phone and a tablet on each platform (the workflow's
+`sizes` input: `usual` is an Android phone and an iPad, `swapped` an Android tablet and an
+iPhone). Traps the subflows step around:
+
+- On Android, `hideKeyboard` presses Back when no keyboard is up, which leaves the app at the
+  register, so `subflows/hide-keyboard.yaml` follows a typed field only. It also closes iOS's
+  first-use keyboard tip, which `ios.sh` marks as seen too.
+- On iOS, an element scrolled out of a sheet's view, or under the keyboard, still counts as
+  visible, so `scrollUntilVisible` doesn't move and a tap lands on whatever is drawn there (a
+  sheet's buttons, a keyboard key). `subflows/reveal.yaml` scrolls it to the middle of the screen
+  first. An iPhone's number pad has no key to put it away.
+- On a phone, Settings' sections are chips in a row that scrolls sideways; a chip half off the edge
+  counts as visible but a tap at its middle misses. `subflows/settings-section.yaml` drags the row
+  slowly until the section (its `MARKER` id) shows.
+- A scroll still gliding takes the next tap as a stop: wait for it to settle before tapping.
 
 The Android job also runs the scanner module's JVM tests and checks the release APK (R8, the build
 the flows drive): it must ask for the camera and not the microphone or the overlay, and its dex
@@ -99,7 +109,8 @@ npx expo prebuild --platform ios
 bash e2e/scripts/ios.sh       # creates and boots a simulator, installs, runs the flows
 ```
 
-`E2E_DEVICE` picks the simulator (default `iPhone 17 Pro`; the workflow uses an iPad).
+`E2E_DEVICE` picks the simulator (default `iPhone 17 Pro`; the workflow uses an iPad unless
+started with `sizes: swapped`).
 
 Both scripts put screenshots, a recording, the device's log and Maestro's debug output in
 `apps/pos/.e2e/` (or `$E2E_OUT`). With an app already installed,

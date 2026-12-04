@@ -38,18 +38,9 @@ name: Shop register with search, a quantity and a weighed item
       id: "result-Air Mineral 500ml"
     timeout: 10000
 # The keyboard would cover the grid on a phone, and Charge on an iPad. (Maestro's hideKeyboard
-# can't close the iPad's; its own key can.)
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - hideKeyboard
-- runFlow:
-    when:
-      platform: iOS
-      visible: "Hide keyboard"
-    commands:
-      - tapOn: "Hide keyboard"
+# can't close the iPad's; its own key can. An iPhone's has none: the tiles below are scrolled
+# above it instead.)
+- runFlow: ../subflows/hide-keyboard.yaml
 
 # The Qty pad, then a tap on a tile: three packets of biscuits.
 - tapOn:
@@ -63,9 +54,10 @@ name: Shop register with search, a quantity and a weighed item
     id: "product-Biskut Kelapa"
 
 # Sold by weight: the weight sheet asks for kilograms. On a phone the tile is further down.
-- scrollUntilVisible:
-    element:
-      id: product-Bananas
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-Bananas
 - tapOn:
     id: product-Bananas
 - tapOn:

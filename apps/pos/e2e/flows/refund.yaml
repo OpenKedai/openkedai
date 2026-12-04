@@ -34,9 +34,10 @@ name: Refund a cash sale
 - inputText: "Too spicy"
 - tapOn: "Everything"
 - takeScreenshot: 02-refund
-- scrollUntilVisible:
-    element:
-      id: refund-confirm
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: refund-confirm
 - tapOn:
     id: refund-confirm
 - extendedWaitUntil:

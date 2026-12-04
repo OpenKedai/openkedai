@@ -1,0 +1,14 @@
+# Scrolls the element with id ID to the middle of the screen, or as near as its page goes. On iOS
+# an element scrolled out of a sheet's view, or under the keyboard, still counts as visible, so a
+# plain scrollUntilVisible stops at once and the tap lands on whatever is drawn there (a sheet's
+# buttons, a keyboard key). Optional: an element near the end of its page can't reach the middle,
+# and is then as far up as it goes.
+appId: com.openkedai.pos
+---
+- scrollUntilVisible:
+    element:
+      id: ${ID}
+    centerElement: true
+    timeout: 8000
+    optional: true
+- waitForAnimationToEnd

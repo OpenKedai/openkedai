@@ -17,6 +17,7 @@ name: A cashier added, signed in by PIN, clocked in and out, then the owner back
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Staff
+      MARKER: clock-in-required
 - tapOn: "Add staff"
 - tapOn:
     id: staff-name

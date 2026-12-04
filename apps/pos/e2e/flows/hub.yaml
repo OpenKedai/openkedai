@@ -24,6 +24,7 @@ tags:
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Hub
+      MARKER: hub-address
 - tapOn:
     id: hub-address
 - inputText: ${HUB_URL}

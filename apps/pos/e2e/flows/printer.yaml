@@ -26,6 +26,7 @@ tags: [printer]
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Printers
+      MARKER: printer-receipt-barcode
 - extendedWaitUntil:
     visible: "Print receipts automatically after payment"
     timeout: 15000
@@ -41,15 +42,10 @@ tags: [printer]
 - waitForAnimationToEnd
 - takeScreenshot: 01-printer-host
 - assertVisible: "9100"
-- runFlow: ../subflows/sheet-scroll.yaml
 - runFlow:
-    when:
-      notVisible:
-        id: printer-role-kitchen
-    commands:
-      - scrollUntilVisible:
-          element:
-            id: printer-role-kitchen
+    file: ../subflows/reveal.yaml
+    env:
+      ID: printer-role-kitchen
 - tapOn:
     id: printer-role-kitchen
 - waitForAnimationToEnd
@@ -140,6 +136,7 @@ tags: [printer]
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Printers
+      MARKER: printer-receipt-barcode
 - scrollUntilVisible:
     element: "Recent print jobs"
 - extendedWaitUntil:

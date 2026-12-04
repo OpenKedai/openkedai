@@ -20,6 +20,7 @@ name: Dark theme
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Language
+      MARKER: theme-dark
 - tapOn:
     id: theme-dark
 - takeScreenshot: 01-settings-dark

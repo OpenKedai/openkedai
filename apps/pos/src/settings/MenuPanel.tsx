@@ -57,7 +57,7 @@ export function MenuPanel() {
   const categoryName = new Map(catalog.categories.map((category) => [category.id, category.name]));
 
   return (
-    <View style={styles.panel}>
+    <View style={styles.panel} testID="settings-menu">
       {conflicts.length > 0 ? (
         <View style={styles.conflicts} testID="code-conflicts">
           <Text style={styles.sectionTitle}>{t("menu.codeConflicts")}</Text>

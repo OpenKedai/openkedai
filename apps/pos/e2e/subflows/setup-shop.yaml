@@ -14,19 +14,23 @@ appId: com.openkedai.pos
 - tapOn:
     id: setup-owner-name
 - inputText: "Aminah"
+# On a landscape tablet the keyboard covers the PIN field: the page scrolls up to it.
+- scrollUntilVisible:
+    element:
+      id: setup-pin
 - tapOn:
     id: setup-pin
 - inputText: "1234"
-# The number pad covers the fields below and has no key to close it (iOS): tap outside the
-# fields to put it away, as a person would, then scroll down.
-- tapOn: "Set up your shop"
+# The number pad covers the fields below and has no key to close it on an iPhone: tap outside
+# the fields to put it away, as a person would (subflows/setup-away.yaml), then scroll down.
+- runFlow: setup-away.yaml
 - scrollUntilVisible:
     element:
       id: setup-sst
 - tapOn:
     id: setup-sst
 - inputText: "W10-1808-32000123"
-- tapOn: "Set up your shop"
+- runFlow: setup-away.yaml
 - scrollUntilVisible:
     element:
       id: setup-kind-${KIND || 'restaurant'}
@@ -51,7 +55,7 @@ appId: com.openkedai.pos
           id: setup-pin
       - eraseText: 8
       - inputText: "1234"
-      - tapOn: "Set up your shop"
+      - runFlow: setup-away.yaml
       - scrollUntilVisible:
           element:
             id: setup-start

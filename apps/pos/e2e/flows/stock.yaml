@@ -25,25 +25,28 @@ name: Stock received, adjusted, sold, refunded, counted
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Menu
+      MARKER: settings-menu
 - scrollUntilVisible:
     element: "Biskut Kelapa.*"
 - tapOn: "Biskut Kelapa.*"
-- scrollUntilVisible:
-    element:
-      id: product-track-stock
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-track-stock
 - tapOn:
     id: product-track-stock
-- scrollUntilVisible:
-    element:
-      id: product-count-now
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-count-now
 - tapOn:
     id: product-count-now
 - inputText: "2"
 - runFlow: ../subflows/hide-keyboard.yaml
-- runFlow: ../subflows/sheet-scroll.yaml
-- scrollUntilVisible:
-    element:
-      id: product-low-stock
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-low-stock
 - tapOn:
     id: product-low-stock
 - inputText: "1"
@@ -69,9 +72,10 @@ name: Stock received, adjusted, sold, refunded, counted
     id: stock-quantity-Biskut Kelapa
 - inputText: "10"
 - runFlow: ../subflows/hide-keyboard.yaml
-- scrollUntilVisible:
-    element:
-      id: stock-supplier
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: stock-supplier
 - tapOn:
     id: stock-supplier
 - inputText: "Syarikat Biskut"
@@ -149,9 +153,10 @@ name: Stock received, adjusted, sold, refunded, counted
 - assertVisible: "RM4\\.50"
 - assertVisible: "Back on the shelf"
 - takeScreenshot: 04-refund
-- scrollUntilVisible:
-    element:
-      id: refund-confirm
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: refund-confirm
 - tapOn:
     id: refund-confirm
 - extendedWaitUntil:
@@ -196,6 +201,10 @@ name: Stock received, adjusted, sold, refunded, counted
       text: "−7"
     timeout: 10000
 - takeScreenshot: 05-stock-take
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: stock-take-finish
 - tapOn:
     id: stock-take-finish
 - extendedWaitUntil:

@@ -18,9 +18,10 @@ name: Receipt found by its number, reprinted, and part of a weighed line refunde
     timeout: 30000
 - tapOn:
     id: "product-Air Mineral 500ml"
-- scrollUntilVisible:
-    element:
-      id: product-Bananas
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: product-Bananas
 - tapOn:
     id: product-Bananas
 - tapOn:
@@ -97,9 +98,10 @@ name: Receipt found by its number, reprinted, and part of a weighed line refunde
     id: refund-weight
 - inputText: "0.25"
 - runFlow: ../subflows/hide-keyboard.yaml
-- scrollUntilVisible:
-    element:
-      id: refund-confirm
+- runFlow:
+    file: ../subflows/reveal.yaml
+    env:
+      ID: refund-confirm
 - assertVisible: "RM1\\.48"
 - assertVisible: "RM1\\.50"
 - takeScreenshot: 03-refund

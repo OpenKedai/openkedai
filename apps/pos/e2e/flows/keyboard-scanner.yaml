@@ -29,6 +29,7 @@ tags: [keys]
     file: ../subflows/settings-section.yaml
     env:
       SECTION: Scanner
+      MARKER: scanner-enabled
 - extendedWaitUntil:
     visible: "Nothing scanned yet\\."
     timeout: 15000

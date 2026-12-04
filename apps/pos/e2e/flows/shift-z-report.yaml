@@ -47,8 +47,14 @@ name: Open and close a shift with a Z-report
     element:
       id: close-shift
     direction: UP
+# A scroll still gliding takes the next tap as a stop: let it settle before tapping.
+- waitForAnimationToEnd
 - tapOn:
     id: close-shift
+- extendedWaitUntil:
+    visible:
+      id: counted-cash
+    timeout: 10000
 - tapOn:
     id: counted-cash
 - inputText: "187.50"
