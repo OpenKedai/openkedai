@@ -1,4 +1,6 @@
 # Puts the on-screen keyboard away. Maestro's hideKeyboard can't close an iPad's; its own key can.
+# Only run it while a field has the keyboard up: on Android, with no keyboard shown, hideKeyboard
+# presses Back, which leaves the app at the register.
 appId: com.openkedai.pos
 ---
 - runFlow:

@@ -28,7 +28,6 @@ name: Receipt found by its number, reprinted, and part of a weighed line refunde
 - inputText: "0.75"
 - tapOn:
     id: weight-add
-- runFlow: ../subflows/hide-keyboard.yaml
 - runFlow: ../subflows/open-cart.yaml
 - assertVisible: "Charge RM6\\.23"
 - tapOn:

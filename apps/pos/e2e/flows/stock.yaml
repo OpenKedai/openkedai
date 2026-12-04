@@ -39,6 +39,10 @@ name: Stock received, adjusted, sold, refunded, counted
 - tapOn:
     id: product-count-now
 - inputText: "2"
+- runFlow: ../subflows/hide-keyboard.yaml
+- scrollUntilVisible:
+    element:
+      id: product-low-stock
 - tapOn:
     id: product-low-stock
 - inputText: "1"
@@ -178,9 +182,9 @@ name: Stock received, adjusted, sold, refunded, counted
       - tapOn:
           id: stock-take-search
       - inputText: "Biskut"
+      - runFlow: ../subflows/hide-keyboard.yaml
       - tapOn:
           id: stock-take-result-Biskut Kelapa
-- runFlow: ../subflows/hide-keyboard.yaml
 - extendedWaitUntil:
     visible:
       id: stock-take-diff-Biskut Kelapa
@@ -209,9 +213,9 @@ name: Stock received, adjusted, sold, refunded, counted
 - tapOn:
     id: register-search
 - inputText: "Biskut"
+- runFlow: ../subflows/hide-keyboard.yaml
 - tapOn:
     id: "result-Biskut Kelapa"
-- runFlow: ../subflows/hide-keyboard.yaml
 - extendedWaitUntil:
     visible: "In stock: 3"
     timeout: 10000
