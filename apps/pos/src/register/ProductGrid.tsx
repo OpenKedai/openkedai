@@ -87,6 +87,8 @@ export function ProductGrid({
           keyExtractor={(product) => product.id}
           // One tap adds an item even while the table-number keyboard is up.
           keyboardShouldPersistTaps="handled"
+          // iOS: the search's keyboard stays up after a tap; let the last rows scroll above it.
+          automaticallyAdjustKeyboardInsets
           // Thousands of items in a shop (ADR 0038): render a screenful and a little more.
           initialNumToRender={columns * 6}
           maxToRenderPerBatch={columns * 4}
