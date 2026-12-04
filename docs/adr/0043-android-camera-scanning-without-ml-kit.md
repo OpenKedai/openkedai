@@ -85,6 +85,12 @@ rejected: a fork of a dependency to carry on every Expo upgrade.
   read nothing more on those frames and doubled the time spent on a frame with no code, so it is
   off; the global binarizer read two more of the small blurred QR cases at no measurable cost.
   A frame with no code costs about 1 ms for goods and 5 ms for QR on a desktop JVM (both ways up).
+  When nothing reads at full resolution, the decoder tries the frame again at half resolution
+  (2 × 2 blocks averaged). An emulator's camera showed a large, clean EAN-13 whose bars' edges
+  had been resampled into a two-pixel grey step; ZXing sharpens each row before thresholding it,
+  which turned the step into false one-pixel bars on every row, and half resolution has no step.
+  On a slower, busier machine the pass added about 0.5 ms to a 1280 × 960 frame of goods with no
+  code (1.0 to 1.5 ms) and 2 ms for QR (19 to 21 ms), well inside a frame's 33 ms.
 - Android and iOS now scan with different code. A change to what the camera reads (a new barcode
   type) is made in `src/pos/camera-scan.ts` and must be supported by both; ZXing reads every type
   expo-camera names.
