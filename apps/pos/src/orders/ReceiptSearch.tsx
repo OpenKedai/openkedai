@@ -169,6 +169,7 @@ export function ReceiptSearch({ children }: { children: ReactNode }) {
         <FlatList
           data={found}
           keyExtractor={(entry) => `${entry.order.id}:${entry.partId ?? ""}`}
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={[styles.list, bottomSpace]}
           ListEmptyComponent={
             <Text style={shared.subtitle}>
