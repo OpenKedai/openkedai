@@ -35,6 +35,26 @@ appId: com.openkedai.pos
 - scrollUntilVisible:
     element:
       id: setup-start
+# Start selling stays disabled until the form is complete. On an iOS simulator Maestro's typing
+# into the PIN's secure field has once timed out with nothing typed: type it again if so.
+- runFlow:
+    when:
+      visible:
+        id: setup-start
+        enabled: false
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: setup-pin
+          direction: UP
+      - tapOn:
+          id: setup-pin
+      - eraseText: 8
+      - inputText: "1234"
+      - tapOn: "Set up your shop"
+      - scrollUntilVisible:
+          element:
+            id: setup-start
 - takeScreenshot: setup
 - tapOn:
     id: setup-start
