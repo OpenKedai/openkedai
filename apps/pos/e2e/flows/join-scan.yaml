@@ -27,6 +27,11 @@ tags: [camera]
       id: join-camera
     timeout: 15000
 - assertVisible: "Cancel"
+# The camera takes several seconds to start on the emulator; wait before the screenshot.
+- extendedWaitUntil:
+    visible: "Nothing shows this text"
+    timeout: 10000
+    optional: true
 - takeScreenshot: 02-join-scanning
 # Frames with a barcode the pairing scanner doesn't read leave it on this screen, camera open.
 - assertVisible:
